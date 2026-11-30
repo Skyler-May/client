@@ -90,10 +90,6 @@ end
 
 function _module:RenderHand(tiles)
     self._hand = tiles or {};
-    print("[ZM] RenderHand n=" .. tostring(#self._hand)
-        .. " parent=" .. tostring(self._handParent ~= nil)
-        .. " tpl=" .. tostring(self._cardTemplate ~= nil)
-        .. " t1=" .. tostring(type(self._hand[1])));
     if (self._handParent == nil or self._cardTemplate == nil) then
         return;
     end
@@ -110,17 +106,6 @@ function _module:RenderHand(tiles)
         local go = CS.UnityEngine.GameObject.Instantiate(self._cardTemplate, t);
         go:SetActive(true);
         Cards.ApplyTile(go, tile);
-        if (i == 1 and self._posLogged ~= true) then
-            self._posLogged = true;
-            local rt = go:GetComponent(typeof(CS.UnityEngine.RectTransform));
-            local prt = t:GetComponent(typeof(CS.UnityEngine.RectTransform));
-            print("[ZM] card pos=" .. tostring(rt.position.x) .. "," .. tostring(rt.position.y)
-                .. " local=" .. tostring(rt.localPosition.x) .. "," .. tostring(rt.localPosition.y)
-                .. " scale=" .. tostring(rt.localScale.x)
-                .. " | hand pos=" .. tostring(prt.position.x) .. "," .. tostring(prt.position.y)
-                .. " size=" .. tostring(prt.rect.width) .. "x" .. tostring(prt.rect.height)
-                .. " sibling=" .. tostring(t.childCount));
-        end
     end
 end
 
@@ -180,7 +165,6 @@ function _module:OnMessage(msgType, json)
             .. (msg.kingCard ~= nil and (" 财神 " .. tostring(Cards.TileText(msg.kingCard))) or ""));
 
     elseif (msgType == "MsgZhejiangMahjongHandCard") then
-        print("[ZM] HandCard hand=" .. tostring(msg.hand ~= nil) .. " n=" .. tostring(msg.hand ~= nil and #msg.hand or -1));
         self:RenderHand(msg.hand);
 
     elseif (msgType == "MsgZhejiangMahjongDraw") then

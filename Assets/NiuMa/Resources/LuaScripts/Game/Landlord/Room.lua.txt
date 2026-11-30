@@ -221,7 +221,6 @@ function _module:OnSyncClick()
 end
 
 function _module:OnMessage(msgType, json)
-	print("[LL] msg=" .. tostring(msgType));
     local msg = rapidjson.decode(json or "{}");
     if (msgType == "MsgLandlordSyncResp") then
         self._venueId = msg.venueId or self._venueId;
@@ -265,7 +264,6 @@ function _module:OnMessage(msgType, json)
                 if (id ~= nil) then
                     local body = rapidjson.encode({ venueId = CS.NiuMa.GameManager.Instance.VenueId, cardIds = { id } });
                     CS.NiuMa.NetworkManager.Instance:SendMessage("MsgLandlordPlayCard", body, true);
-                    print("[LL] 自动出牌 id=" .. tostring(id) .. " 座位=" .. tostring(msg.seat));
                 end
             end
         else
@@ -347,7 +345,6 @@ function _module:Update()
             if (id ~= nil) then
                 local json = rapidjson.encode({ venueId = CS.NiuMa.GameManager.Instance.VenueId, cardIds = { id } });
                 CS.NiuMa.NetworkManager.Instance:SendMessage("MsgLandlordPlayCard", json, true);
-                print("[LL] 自动出牌 id=" .. tostring(id));
                 self._myTurn = false;
             end
         end
