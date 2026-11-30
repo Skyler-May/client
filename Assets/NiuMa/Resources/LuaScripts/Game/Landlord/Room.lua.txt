@@ -205,4 +205,27 @@ function _module:OnMessage(msgType, json)
     end
 end
 
+
+-- 联调：进入牌桌后自动「准备」并周期性请求同步，直到拿到手牌。
+-- 正式版应改为点击「准备」按钮触发。
+function _module:Start()
+	self._autoReadyElapsed = 0;
+	self._readySent = false;
+	print("[Landlord] Room.Start");
+end
+
+function _module:Update()
+	self._autoReadyElapsed = (self._autoReadyElapsed or 0) + CS.UnityEngine.Time.unscaledDeltaTime;
+	if (self._readySent ~= true and self._autoReadyElapsed > 1.0) then
+		self._readySent = true;
+		CS.NiuMa.NetworkManager.Instance:SendInnerMessage("MsgPlayerReady");
+		print("[Landlord] 已发送准备");
+	end
+	if (self._autoReadyElapsed > 3.0) then
+		self._autoReadyElapsed = 0;
+		if (self._hand == nil or #self._hand == 0) then
+			CS.NiuMa.NetworkManager.Instance:SendInnerMessage("MsgLandlordSync");
+		end
+	end
+end
 return _module;

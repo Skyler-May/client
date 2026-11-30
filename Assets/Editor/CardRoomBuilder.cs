@@ -69,8 +69,11 @@ namespace NiuMa.EditorTools
             foreach (var cfg in Configs)
             {
                 var root = new GameObject("Room", typeof(RectTransform));
-                // 【关键】挂 LuaBehaviour，牌桌逻辑才会执行
-                var lua = root.AddComponent<NiuMa.LuaBehaviour>();
+                // 【关键】牌桌必须挂 LuaMessageBehaviour（LuaBehaviour 的子类）：
+                // 它才会读取 Lua 模块里的 messages 列表并注册消息处理器；
+                // 只挂基类 LuaBehaviour 的话，Start 能跑但所有 Msg* 都会
+                // 报 "has no handler"，手牌/出牌全部无响应。
+                var lua = root.AddComponent<NiuMa.LuaMessageBehaviour>();
                 lua._luaScript = "Game." + cfg.Game + ".Room";
                 // 跟随父容器自适应
                 var rt = root.GetComponent<RectTransform>();

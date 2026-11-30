@@ -8,7 +8,7 @@ local rapidjson = require('rapidjson');
 local _module = setmetatable({}, { __index = base });
 
 _module.BundleName = "prefabs/niuniu.ab";
-_module.RoomsPath = "/api/h5/rooms?gameType=1024";
+_module.RoomsPath = "/player/game/niu-niu/public";
 
 function _module:Awake()
     local obj = self.gameObject;
@@ -109,7 +109,18 @@ function _module.OnGetRoomsResponse(code, text)
             CS.UnityEngine.Object.Destroy(extra.gameObject);
         end
     end
-    self._itemList = tmpList;
+        -- 手动排列条目（不使用 LayoutGroup，避免被压成 0 宽/0 高）
+    for idx, it in ipairs(tmpList) do
+        local itemRt = it.gameObject:GetComponent(typeof(CS.UnityEngine.RectTransform));
+        if (itemRt ~= nil) then
+            itemRt.anchorMin = CS.UnityEngine.Vector2(0, 1);
+            itemRt.anchorMax = CS.UnityEngine.Vector2(1, 1);
+            itemRt.pivot = CS.UnityEngine.Vector2(0.5, 1);
+            itemRt.sizeDelta = CS.UnityEngine.Vector2(0, 96);
+            itemRt.anchoredPosition = CS.UnityEngine.Vector2(0, -(idx - 1) * 104);
+        end
+    end
+self._itemList = tmpList;
 	self:_TryAutoEnter();   -- 联调：自动进第一个房间
 end
 

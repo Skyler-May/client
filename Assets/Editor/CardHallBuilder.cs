@@ -104,7 +104,7 @@ namespace NiuMa.EditorTools
                 var panelRt = panelGo.GetComponent<RectTransform>();
                 panelRt.anchorMin = Vector2.zero;
                 panelRt.anchorMax = Vector2.one;
-                panelRt.offsetMin = new Vector2(70f, 120f);
+                panelRt.offsetMin = new Vector2(70f, 250f);
                 panelRt.offsetMax = new Vector2(-70f, -110f);
 
                 // 注意：RoomList 必须挂在根节点下（Hall.lua 用 transform:Find("RoomList") 直接查），
@@ -114,7 +114,7 @@ namespace NiuMa.EditorTools
                 var listRt = listGo.GetComponent<RectTransform>();
                 listRt.anchorMin = Vector2.zero;
                 listRt.anchorMax = Vector2.one;
-                listRt.offsetMin = new Vector2(94f, 189f);    // 与面板(70,165)+24 边距对齐
+                listRt.offsetMin = new Vector2(94f, 274f);    // 与面板(70,165)+24 边距对齐
                 listRt.offsetMax = new Vector2(-94f, -134f);
 
                 var viewport = new GameObject("Viewport", typeof(RectTransform), typeof(RectMask2D));
@@ -130,15 +130,8 @@ namespace NiuMa.EditorTools
                 cRt.pivot = new Vector2(0.5f, 1f);
                 cRt.anchoredPosition = Vector2.zero;
                 cRt.sizeDelta = new Vector2(0f, 0f);
-                var vlg = content.AddComponent<VerticalLayoutGroup>();
-                vlg.childForceExpandHeight = false;
-                vlg.childForceExpandWidth = true;
-                vlg.childControlHeight = false;
-                vlg.childControlWidth = true;
-                vlg.spacing = 12f;
-                vlg.padding = new RectOffset(6, 6, 6, 6);
-                var fitter = content.AddComponent<ContentSizeFitter>();
-                fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+                // 不用 LayoutGroup：条目位置由 RoomList.lua 手动排列，
+                // 避免布局组把条目压成 0 宽/0 高导致列表看不见。
 
                 // ---- 空列表提示 ----
                 var empty = MakeText("EmptyTip", root.transform, font, "暂无房间，点右下角「创建」开一桌", 34,
@@ -155,7 +148,7 @@ namespace NiuMa.EditorTools
                 barRt.anchorMax = new Vector2(1f, 0f);
                 barRt.pivot = new Vector2(0.5f, 0f);
                 barRt.sizeDelta = new Vector2(-40f, 100f);
-                barRt.anchoredPosition = new Vector2(0f, 6f);
+                barRt.anchoredPosition = new Vector2(0f, 140f);
 
                 MakeButton("BtnBack", barGo.transform, btn, white, font, "返回", new Vector2(0f, 0.5f), new Vector2(20f, 0f), new Vector2(150f, 66f), false);
                 MakeButton("BtnRefresh", barGo.transform, btn, white, font, "刷新", new Vector2(0f, 0.5f), new Vector2(190f, 0f), new Vector2(150f, 66f), false);

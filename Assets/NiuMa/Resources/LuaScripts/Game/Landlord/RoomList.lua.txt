@@ -1,4 +1,4 @@
--- 描述：斗地主公开房列表（走厂商匿名接口 /api/h5/rooms?gameType=1031）
+-- 描述：斗地主公开房列表（走厂商匿名接口 /player/game/landlord/public）
 local base = require 'BehaviourBase';
 local RoomItem = require "Game.Landlord.RoomItem";
 local CommonUtils = require 'Common.CommonUtils';
@@ -53,7 +53,7 @@ function _module:RefreshList()
         return;
     end
     self._requesting = true;
-    CS.NiuMa.GameManager.Instance:AuthGet("/api/h5/rooms?gameType=1031", self.OnGetRoomsResponse);
+    CS.NiuMa.GameManager.Instance:AuthGet("/player/game/landlord/public", self.OnGetRoomsResponse);
 end
 
 function _module.OnGetRoomsResponse(code, text)
@@ -105,7 +105,27 @@ function _module.OnGetRoomsResponse(code, text)
             CS.UnityEngine.Object.Destroy(extra.gameObject);
         end
     end
-    self._itemList = tmpList;
+        -- 手动排列条目（不使用 LayoutGroup，避免被压成 0 宽/0 高）
+    for idx, it in ipairs(tmpList) do
+        local itemRt = it.gameObject:GetComponent(typeof(CS.UnityEngine.RectTransform));
+        if (itemRt ~= nil) then
+            itemRt.anchorMin = CS.UnityEngine.Vector2(0, 1);
+            itemRt.anchorMax = CS.UnityEngine.Vector2(1, 1);
+            itemRt.pivot = CS.UnityEngine.Vector2(0.5, 1);
+            itemRt.sizeDelta = CS.UnityEngine.Vector2(0, 96);
+            itemRt.anchoredPosition = CS.UnityEngine.Vector2(0, -(idx - 1) * 104);
+        end
+    end
+if (#tmpList > 0) then
+		local r = self.gameObject:GetComponent(typeof(CS.UnityEngine.RectTransform));
+		local c = self._itemParent:GetComponent(typeof(CS.UnityEngine.RectTransform));
+		local i0 = tmpList[1].gameObject:GetComponent(typeof(CS.UnityEngine.RectTransform));
+		print("[Rect] roomList=" .. tostring(r.rect.width) .. "x" .. tostring(r.rect.height)
+			.. " content=" .. tostring(c.rect.width) .. "x" .. tostring(c.rect.height)
+			.. " item0=" .. tostring(i0.rect.width) .. "x" .. tostring(i0.rect.height)
+			.. " pos=" .. tostring(i0.anchoredPosition.x) .. "," .. tostring(i0.anchoredPosition.y));
+	end
+	self._itemList = tmpList;
 	self:_TryAutoEnter();   -- 联调：自动进第一个房间
 end
 
