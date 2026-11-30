@@ -131,24 +131,14 @@ namespace NiuMa.EditorTools
                 var tplRt = tpl.GetComponent<RectTransform>();
                 tplRt.sizeDelta = new Vector2(CardW, CardH);
 
-                // 白色牌背底：麻将牌面素材（Tiles/*）是透明底的字形，
-                // 没有底色在红桌面上几乎看不见，所以每张牌底下垫一层白底。
-                var tplBg = new GameObject("Bg", typeof(RectTransform));
-                tplBg.transform.SetParent(tpl.transform, false);
-                var tplBgRt = tplBg.GetComponent<RectTransform>();
-                Stretch(tplBgRt);
-                var tplBgImg = tplBg.AddComponent<Image>();
-                var whiteSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/NiuMa/Game/Common/ui_white.png");
-                if (whiteSprite != null) tplBgImg.sprite = whiteSprite;
-                tplBgImg.color = new Color(1f, 1f, 1f, 0.97f);
-                tplBgImg.raycastTarget = false;
-                tplBg.transform.SetAsFirstSibling();
-
+                // 注意：曾经在这里给牌模板加过一层白色底（Bg 子节点），
+                // 但 UI 的绘制顺序是「父节点自身 → 子节点」，白色底会盖住牌面，
+                // 导致所有牌都看不见。麻将的透明字形改用文字兜底显示。
                 var tplImg = tpl.AddComponent<Image>();
                 tplImg.sprite = cardBack;
                 tplImg.preserveAspect = true;
                 tplImg.raycastTarget = false;
-                var lbl = MakeText("Text", tpl.transform, font, "", 26, Color.black);
+                var lbl = MakeText("Text", tpl.transform, font, "", 26, Color.white);
                 Stretch(lbl.GetComponent<RectTransform>());
                 tpl.SetActive(false);
 

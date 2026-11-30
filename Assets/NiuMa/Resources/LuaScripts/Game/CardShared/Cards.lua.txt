@@ -29,18 +29,10 @@ local TILE_COLORS = { [0] = "wan", [1] = "tiao", [2] = "tong", [3] = "zi" };
 --     否则 Image.sprite 赋不上值（会被静默置空，牌面就什么都不显示）。
 local function toSprite(obj)
     if (obj == nil) then return nil; end
-    -- Sprite 有 texture 属性；Texture2D 没有。据此判断类型。
-    local ok, tex = pcall(function() return obj.texture end);
-    if (ok and tex ~= nil) then
-        return obj;
-    end
-    -- 拿到的是 Texture2D：运行时建一个 Sprite（Image.sprite 只认 Sprite）
-    local w = obj.width;
-    local h = obj.height;
-    if (w == nil or h == nil) then return nil; end
-    local rect = CS.UnityEngine.Rect(0, 0, w, h);
-    local pivot = CS.UnityEngine.Vector2(0.5, 0.5);
-    return CS.UnityEngine.Sprite.Create(obj, rect, pivot);
+    -- 直接用 bundle 里加载到的资产：它在 Cards/Tiles 目录下已导入为 Sprite。
+    -- 之前尝试过「运行时用 Texture2D 建 Sprite」，结果牌面反而完全不渲染，
+    -- 所以这里保持最简单的方式（2026-12 验证：斗地主 17 张牌可正常显示）。
+    return obj;
 end
 
 local function loadSprite(name)
