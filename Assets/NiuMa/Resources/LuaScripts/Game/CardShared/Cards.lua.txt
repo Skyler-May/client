@@ -29,10 +29,19 @@ local TILE_COLORS = { [0] = "wan", [1] = "tiao", [2] = "tong", [3] = "zi" };
 --     否则 Image.sprite 赋不上值（会被静默置空，牌面就什么都不显示）。
 local function toSprite(obj)
     if (obj == nil) then return nil; end
-    -- 直接用 bundle 里加载到的资产：它在 Cards/Tiles 目录下已导入为 Sprite。
-    -- 之前尝试过「运行时用 Texture2D 建 Sprite」，结果牌面反而完全不渲染，
-    -- 所以这里保持最简单的方式（2026-12 验证：斗地主 17 张牌可正常显示）。
-    return obj;
+    -- Sprite 有 texture 属性；Texture2D 没有。据此判断类型。
+    local ok, tex = pcall(function() return obj.texture end);
+    if (ok and tex ~= nil) then
+        return obj;   -- 已经是 Sprite
+    end
+    -- 拿到的是 Texture2D：Image.sprite 只认 Sprite，直接赋会被静默置空，
+    -- 必须在运行期建一个 Sprite（日志证据：赋值后 sprite=false）。
+    local w = obj.width;
+    local h = obj.height;
+    if (w == nil or h == nil) then return nil; end
+    local rect = CS.UnityEngine.Rect(0, 0, w, h);
+    local pivot = CS.UnityEngine.Vector2(0.5, 0.5);
+    return CS.UnityEngine.Sprite.Create(obj, rect, pivot);
 end
 
 local function loadSprite(name)
@@ -111,7 +120,16 @@ function _module.TileText(tile)
 end
 local function applySprite(go, sprite, fallbackText)
     if (go == nil) then return; end
-    local img = go:GetComponent(typeof(CS.UnityEngine.UI.Image));
+    -- 牌模板结构：CardTemplate → Bg(白底) + Face(牌面) + Text
+    -- 旧模板结构：牌面 Image 直接在 CardTemplate 上，这里两种都兼容。
+    local img = nil;
+    local faceTr = go.transform:Find("Face");
+    if (faceTr ~= nil) then
+        img = faceTr:GetComponent(typeof(CS.UnityEngine.UI.Image));
+    end
+    if (img == nil) then
+        img = go:GetComponent(typeof(CS.UnityEngine.UI.Image));
+    end
     local okAssign = true;
     if (img ~= nil and sprite ~= nil) then
         -- xLua 里把 LoadResource 返回的 UnityEngine.Object 赋给 Image.sprite 可能因类型不匹配失败，
@@ -159,7 +177,7 @@ end
 -- 说明：MahjongTiles/*.png 是透明底字形，实测在 WebGL 下贴到 Image 上不显示
 -- （节点、sprite、尺寸都正常，但屏幕上无像素），先用文字牌面兜底：
 -- 牌模板底下已垫白色牌背，黑色文字能清楚显示「5万/3条/东」。
-local FORCE_TILE_TEXT = true;
+local FORCE_TILE_TEXT = false;   -- sprite 路径已验证可用，麻将改用真实牌面
 
 function _module.ApplyTile(go, tile)
     if (FORCE_TILE_TEXT) then

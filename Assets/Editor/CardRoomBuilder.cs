@@ -131,14 +131,35 @@ namespace NiuMa.EditorTools
                 var tplRt = tpl.GetComponent<RectTransform>();
                 tplRt.sizeDelta = new Vector2(CardW, CardH);
 
-                // 注意：曾经在这里给牌模板加过一层白色底（Bg 子节点），
-                // 但 UI 的绘制顺序是「父节点自身 → 子节点」，白色底会盖住牌面，
-                // 导致所有牌都看不见。麻将的透明字形改用文字兜底显示。
-                var tplImg = tpl.AddComponent<Image>();
+                // 牌模板分两层（顺序很重要）：
+                //   Bg   —— 白色牌背，先绘制（麻将牌面是透明底字形，必须垫底色）
+                //   Face —— 牌面图，后绘制并盖在 Bg 上
+                // 注意：不能把 Bg 放在「有 Image 的父节点」下面，那种写法 Bg 会盖住牌面。
+                var tplBg = new GameObject("Bg", typeof(RectTransform));
+                tplBg.transform.SetParent(tpl.transform, false);
+                var tplBgRt = tplBg.GetComponent<RectTransform>();
+                tplBgRt.anchorMin = Vector2.zero;
+                tplBgRt.anchorMax = Vector2.one;
+                tplBgRt.offsetMin = Vector2.zero;
+                tplBgRt.offsetMax = Vector2.zero;
+                var tplBgImg = tplBg.AddComponent<Image>();
+                var whiteSp = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/NiuMa/Game/Common/ui_white.png");
+                if (whiteSp != null) tplBgImg.sprite = whiteSp;
+                tplBgImg.color = new Color(1f, 1f, 1f, 0.96f);
+                tplBgImg.raycastTarget = false;
+
+                var tplFace = new GameObject("Face", typeof(RectTransform));
+                tplFace.transform.SetParent(tpl.transform, false);
+                var tplFaceRt = tplFace.GetComponent<RectTransform>();
+                tplFaceRt.anchorMin = Vector2.zero;
+                tplFaceRt.anchorMax = Vector2.one;
+                tplFaceRt.offsetMin = Vector2.zero;
+                tplFaceRt.offsetMax = Vector2.zero;
+                var tplImg = tplFace.AddComponent<Image>();
                 tplImg.sprite = cardBack;
                 tplImg.preserveAspect = true;
                 tplImg.raycastTarget = false;
-                var lbl = MakeText("Text", tpl.transform, font, "", 26, Color.white);
+                var lbl = MakeText("Text", tpl.transform, font, "", 26, Color.black);
                 Stretch(lbl.GetComponent<RectTransform>());
                 tpl.SetActive(false);
 

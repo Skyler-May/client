@@ -106,8 +106,12 @@ function _module:ClearHand()
         return;
     end
     local t = self._handParent.transform;
+    -- 跳过 CardTemplate：销毁它会毁掉牌模板，后续牌就再也生成不出来
     for i = t.childCount - 1, 0, -1 do
-        CS.UnityEngine.Object.Destroy(t:GetChild(i).gameObject);
+        local c = t:GetChild(i);
+        if (c.name ~= "CardTemplate") then
+            CS.UnityEngine.Object.Destroy(c.gameObject);
+        end
     end
 end
 
@@ -127,8 +131,12 @@ function _module:RenderHand(cards)
     if (lg ~= nil) then
         lg.enabled = false;
     end
+    -- 跳过 CardTemplate：销毁它会毁掉牌模板，后续牌就再也生成不出来
     for i = t.childCount - 1, 0, -1 do
-        CS.UnityEngine.Object.Destroy(t:GetChild(i).gameObject);
+        local c = t:GetChild(i);
+        if (c.name ~= "CardTemplate") then
+            CS.UnityEngine.Object.Destroy(c.gameObject);
+        end
     end
     for i, cardId in ipairs(self._hand) do
         local go = CS.UnityEngine.GameObject.Instantiate(self._cardTemplate, t);

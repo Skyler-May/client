@@ -78,8 +78,13 @@ function _module:RenderHand(cards)
         return;
     end
     local t = self._handParent.transform;
+    -- 注意：只销毁已生成的牌，必须跳过 CardTemplate 本身，
+    -- 否则第一次渲染就把模板销毁了，后续 Instantiate 得到空对象 → 牌面全部消失。
     for i = t.childCount - 1, 0, -1 do
-        CS.UnityEngine.Object.Destroy(t:GetChild(i).gameObject);
+        local c = t:GetChild(i);
+        if (c.name ~= "CardTemplate") then
+            CS.UnityEngine.Object.Destroy(c.gameObject);
+        end
     end
     for i, card in ipairs(self._hand) do
         local go = CS.UnityEngine.GameObject.Instantiate(self._cardTemplate, t);
