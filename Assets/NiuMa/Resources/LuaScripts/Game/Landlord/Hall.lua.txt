@@ -1,5 +1,6 @@
 -- 描述：斗地主大厅脚本（网狐规则移植，美术后续替换）
 local base = require 'BehaviourBase';
+local rapidjson = require('rapidjson');
 local RoomList = require "Game.Landlord.RoomList";
 local com_def = require 'Common.Defines';
 
@@ -56,6 +57,13 @@ function _module:Start()
     print("[LL] Hall.Start 执行 roomList=" .. tostring(self._roomList ~= nil));
     if (self._roomList ~= nil) then
         self._roomList:Start();
+
+    -- 联调：autoroom=create 时直接建房进桌
+    if (CS.NiuMa.GameManager.AutoRoom == "create") then
+        CS.NiuMa.GameManager.AutoRoom = "";
+        print("[Debug] autoroom=create -> 建房");
+        _module.OnCreateClick();
+    end
     end
 end
 
@@ -77,10 +85,30 @@ function _module.OnBackClick()
 end
 
 function _module.OnCreateClick()
-    local self = _module;
-    if (self._dlgCreate ~= nil) then
-        self._dlgCreate:SetActive(true);
-    end
+	-- 用默认参数建房：斗地主 底注 1（服务端接受 diZhu 1~1000）
+	local gm = CS.NiuMa.GameManager.Instance;
+	local params = rapidjson.encode({ diZhu = 1 });
+	local body = rapidjson.encode({ gameType = 1031, base64 = CS.NiuMa.Utility.EncodeBase64(params) });
+	print("[Debug] 创建房间 gameType=1031");
+	gm:AuthPost("/player/game/create", body, _module.OnCreateResponse);
+end
+
+-- 建房回调：成功则直接进桌
+function _module.OnCreateResponse(code, text)
+	local gm = CS.NiuMa.GameManager.Instance;
+	if (code ~= 200) then
+		print("[Debug] 创建房间失败 " .. tostring(code) .. " " .. tostring(text));
+		gm:ShowPromptDialog("创建房间失败：" .. tostring(text));
+		return;
+	end
+	local t = rapidjson.decode(text or "{}");
+	local venueId = tostring(t.venueId or "");
+	local addr = t.address or t.wsAddress;
+	print("[Debug] 创建成功 venue=" .. venueId .. " addr=" .. tostring(addr));
+	if (venueId == "") then
+		return;
+	end
+	gm:EnterVenue(addr, venueId, 1031, _module.OnEnterVenue);
 end
 
 function _module.OnJoinClick()

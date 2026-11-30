@@ -7,7 +7,8 @@ local rapidjson = require('rapidjson');
 local _module = setmetatable({}, { __index = base });
 
 _module.messages = "MsgLandlordSyncResp,MsgLandlordDealCard,MsgLandlordHandCard," ..
-    "MsgLandlordTurn,MsgLandlordPlayCardResp,MsgLandlordGameOver";
+    "MsgLandlordTurn,MsgLandlordPlayCardResp,MsgLandlordGameOver," ..
+    "MsgAddAvatar,MsgRemoveAvatar,MsgPlayerReadyResp,MsgEnterVenueResp";
 
 _module.GameState = { Waiting = 0, Dealing = 1, Playing = 2 };
 
@@ -46,7 +47,11 @@ function _module:Awake()
     if (child ~= nil) then
         self._handParent = child.gameObject;
     end
+    -- 牌模板可能在根节点，也可能挂在 Hand 下面（我们的 Room 预制体是后者）
     child = obj.transform:Find("CardTemplate");
+    if (child == nil) then
+        child = obj.transform:Find("Hand/CardTemplate");
+    end
     if (child ~= nil) then
         self._cardTemplate = child.gameObject;
         self._cardTemplate:SetActive(false);
@@ -105,6 +110,10 @@ end
 
 function _module:RenderHand(cards)
     self._hand = cards or {};
+    print("[LL] RenderHand n=" .. tostring(#self._hand)
+        .. " parent=" .. tostring(self._handParent ~= nil)
+        .. " tpl=" .. tostring(self._cardTemplate ~= nil)
+        .. " t1=" .. tostring(type(self._hand[1])));
     self._selected = {};
     if (self._handParent == nil or self._cardTemplate == nil) then
         return;
@@ -170,6 +179,7 @@ function _module:OnSyncClick()
 end
 
 function _module:OnMessage(msgType, json)
+	print("[LL] msg=" .. tostring(msgType));
     local msg = rapidjson.decode(json or "{}");
     if (msgType == "MsgLandlordSyncResp") then
         self._venueId = msg.venueId or self._venueId;

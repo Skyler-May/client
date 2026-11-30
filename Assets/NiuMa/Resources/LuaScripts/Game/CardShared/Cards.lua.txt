@@ -39,11 +39,22 @@ local function loadSprite(name)
     return sprite;
 end
 
+-- 解出 point/suit：服务端下发的是 PokerCard 对象 {point,suit,id}；
+-- 兼容只有整数 id 的旧接口（id = (point << 8) | suit）。
+local function decodeCard(card)
+    if (card == nil) then return nil, nil; end
+    if (type(card) == "table") then
+        return tonumber(card.point), tonumber(card.suit);
+    end
+    local id = tonumber(card);
+    if (id == nil) then return nil, nil; end
+    return math.floor(id / 256) % 256, id % 256;
+end
+
 --- 扑克牌 → Sprite；失败返回 nil
-function _module.CardSprite(cardId)
-    if (cardId == nil) then return nil; end
-    local point = math.floor(cardId / 256) % 256;
-    local suit = cardId % 256;
+function _module.CardSprite(card)
+    local point, suit = decodeCard(card);
+    if (point == nil or suit == nil) then return nil; end
     if (point == 14) then
         if (suit == 5) then return loadSprite("Cards/joker_little"); end
         if (suit == 6) then return loadSprite("Cards/joker_big"); end
@@ -70,9 +81,9 @@ function _module.TileSprite(tile)
 end
 
 --- 扑克牌文字（图片缺失时的兜底）
-function _module.CardText(cardId)
-    local point = math.floor(cardId / 256) % 256;
-    local suit = cardId % 256;
+function _module.CardText(card)
+    local point, suit = decodeCard(card);
+    if (point == nil) then return "?"; end
     if (point == 14) then
         return (suit == 5) and "小王" or "大王";
     end
