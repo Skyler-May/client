@@ -83,7 +83,13 @@ namespace NiuMa
                 Debug.Log("[Merchant] auto game: " + autoGame + " room: " + (autoRoom ?? ""));
             }
 
-            Debug.Log("[Merchant] login ok, entering hall");
+            if (GetQueryParam(search, "autoplay") == "1")
+    {
+        GameManager.AutoPlay = true;
+        Debug.Log("[Merchant] autoplay 已开启");
+    }
+
+    Debug.Log("[Merchant] login ok, entering hall");
             InstallExitBeacon(GetQueryParam(search, "exitToken"));
             InstallDebugOverlay(search);
         login.OnMerchantToken(token);

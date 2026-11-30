@@ -16,6 +16,8 @@ namespace NiuMa
 
         /// <summary>鑱旇皟鐢細杩涘叆娓告垙澶у巺鍚庤嚜鍔ㄨ繘鍏ョ殑鎴块棿锛圙uanDan: beginner/moderate/advanced/master/practice锛?</summary>
         public static string AutoRoom = "";
+    // 联调：URL 带 autoplay=1 时，轮到自己就自动出一张牌（用于无点击验证）
+    public static bool AutoPlay = false;
 
         /// <summary>褰撳墠鎵?鍦ㄧ殑娓告垙锛圡ahjong/NiuNiu100/BiJi/Lackey/GuanDan锛夛紝鐢ㄤ簬杩囨护鍏朵粬娓告垙鐨勬秷鎭?</summary>
         public static string CurrentGame = "";

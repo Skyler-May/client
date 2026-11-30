@@ -2,6 +2,9 @@
 -- 协议：与服务端 MsgLandlord* 对齐
 local base = require 'BehaviourBase';
 local Cards = require 'Game.CardShared.Cards';
+
+-- 联调开关：轮到自己自动出一张牌，用于无点击验证出牌链路（正式版改 false）
+local AUTO_PLAY = true;
 local rapidjson = require('rapidjson');
 
 local _module = setmetatable({}, { __index = base });
@@ -150,8 +153,23 @@ end
 
 function _module:SelectedCards()
     local list = {};
-    for i, cardId in pairs(self._selected) do
-        table.insert(list, cardId);
+    for i, card in pairs(self._selected) do
+        -- 服务端 cardIds 是 std::vector<int>，用 PokerCard::fromInt32 解码：
+        --   id = (point << 8) | suit
+        -- 注意不能用 card.id：那是牌在牌堆里的序号，不是编码值。
+        local id = nil;
+        if (type(card) == "table") then
+            local p = tonumber(card.point) or 0;
+            local s = tonumber(card.suit) or 0;
+            if (p > 0 and s > 0) then
+                id = p * 256 + s;
+            end
+        else
+            id = tonumber(card);
+        end
+        if (id ~= nil) then
+            table.insert(list, id);
+        end
     end
     return list;
 end
@@ -174,7 +192,8 @@ function _module:OnPassClick()
 end
 
 function _module:OnSyncClick()
-    CS.NiuMa.NetworkManager.Instance:SendInnerMessage("MsgLandlordSync");
+    local syncBody = rapidjson.encode({ venueId = _module._venueId or "" });
+    CS.NiuMa.NetworkManager.Instance:SendMessage("MsgLandlordSync", syncBody, true);
     print("[Landlord] 请求同步");
 end
 
@@ -195,10 +214,34 @@ function _module:OnMessage(msgType, json)
     elseif (msgType == "MsgLandlordHandCard") then
         self:RenderHand(msg.cards);
     elseif (msgType == "MsgLandlordTurn") then
-        self._myTurn = (msg.seat == self._mySeat);
+        self._mySeat = self._mySeat or 0;
+        print("[LL] turn seat=" .. tostring(msg.seat) .. " my=" .. tostring(self._mySeat) .. " must=" .. tostring(msg.mustPlay));
+        local seatNum = tonumber(msg.seat) or -1;
+        local myNum = tonumber(self._mySeat) or 0;
+        self._myTurn = (seatNum == myNum);
+        print("[LL] myTurn=" .. tostring(self._myTurn) .. " hand=" .. tostring(self._hand ~= nil and #self._hand or -1));
         self:EnableButtons(self._myTurn);
         if (self._myTurn) then
-            self:SetInfo(msg.mustPlay and "轮到你（必须出牌）" or "轮到你");
+            self:SetInfo("轮到你");
+            -- 联调：autoplay=1 时立即打出第一张牌，用于验证出牌链路
+            -- （不能靠 Update：ILuaBehaviour 没有 Update 回调）
+            if (AUTO_PLAY and self._hand ~= nil and #self._hand > 0) then
+                local card = self._hand[1];
+                local id = nil;
+                if (type(card) == "table") then
+                    -- 编码：id = (point << 8) | suit（不要用 card.id，那是序号）
+                    local p = tonumber(card.point) or 0;
+                    local s = tonumber(card.suit) or 0;
+                    if (p > 0 and s > 0) then id = p * 256 + s; end
+                else
+                    id = tonumber(card);
+                end
+                if (id ~= nil) then
+                    local body = rapidjson.encode({ venueId = self._venueId or "", cardIds = { id } });
+                    CS.NiuMa.NetworkManager.Instance:SendMessage("MsgLandlordPlayCard", body, true);
+                    print("[LL] 自动出牌 id=" .. tostring(id) .. " 座位=" .. tostring(msg.seat));
+                end
+            end
         else
             self:SetInfo("等待座位 " .. tostring(msg.seat));
         end
@@ -222,9 +265,40 @@ function _module:Start()
 	self._autoReadyElapsed = 0;
 	self._readySent = false;
 	print("[Landlord] Room.Start");
+	-- 商户登录路径不会主动拉取消息签名密钥（仅签名报错时才拉），
+	-- 空密钥会导致出牌等带负载的消息被服务端静默丢弃。启动时主动取一次。
+	CS.NiuMa.GameManager.Instance:AuthGet("/player/message/secret", function(code, text)
+		if (code ~= 200) then
+			print("[LL] 消息密钥获取失败 code=" .. tostring(code));
+			return;
+		end
+		-- 注意：自己传回调会绕过官方的 OnGetMessageSecret，必须自己把 Secret 写回去，
+		-- 否则签名一直是空密钥，带负载的消息会被服务端静默丢弃。
+		local t = rapidjson.decode(text or "{}");
+		local secret = (t ~= nil) and t.secret or nil;
+		if (secret ~= nil) then
+			CS.NiuMa.GameManager.Instance.Secret = tostring(secret);
+			print("[LL] 已设置签名密钥 len=" .. tostring(#tostring(secret)));
+		end
+	end);
 end
 
 function _module:Update()
+    -- 联调：autoplay=1 时轮到自己就自动出第一张牌（用于无点击验证出牌链路）
+    if (CS.NiuMa.GameManager.AutoPlay and self._myTurn and self._hand ~= nil and #self._hand > 0) then
+        self._autoPlayElapsed = (self._autoPlayElapsed or 0) + CS.UnityEngine.Time.unscaledDeltaTime;
+        if (self._autoPlayElapsed > 2.0) then
+            self._autoPlayElapsed = 0;
+            local card = self._hand[1];
+            local id = (type(card) == "table") and tonumber(card.id) or tonumber(card);
+            if (id ~= nil) then
+                local json = rapidjson.encode({ venueId = self._venueId or "", cardIds = { id } });
+                CS.NiuMa.NetworkManager.Instance:SendMessage("MsgLandlordPlayCard", json, true);
+                print("[LL] 自动出牌 id=" .. tostring(id));
+                self._myTurn = false;
+            end
+        end
+    end
 	self._autoReadyElapsed = (self._autoReadyElapsed or 0) + CS.UnityEngine.Time.unscaledDeltaTime;
 	if (self._readySent ~= true and self._autoReadyElapsed > 1.0) then
 		self._readySent = true;
@@ -234,7 +308,8 @@ function _module:Update()
 	if (self._autoReadyElapsed > 3.0) then
 		self._autoReadyElapsed = 0;
 		if (self._hand == nil or #self._hand == 0) then
-			CS.NiuMa.NetworkManager.Instance:SendInnerMessage("MsgLandlordSync");
+			local syncBody = rapidjson.encode({ venueId = _module._venueId or "" });
+    CS.NiuMa.NetworkManager.Instance:SendMessage("MsgLandlordSync", syncBody, true);
 		end
 	end
 end
