@@ -1,0 +1,1424 @@
+### Assets/NiuMa/Resources/Prefabs/Game/GuanDan/Hall.prefab
+- Hall  size=0x0  raw=1
+  - DistrictTable  size=1434x634  raw=1
+    - Title  size=220x56  text="经 典 掼 蛋" fontSize=36
+    - ScrollRect  size=-40x494  img=(null) type=Simple
+      - Viewport  size=0x0  img=(null) type=Simple
+        - Content  size=0x0
+          - DistrictFriend  size=310x487  img=district_frame type=Simple
+            - Image  size=0x0  img=district_friend type=Simple
+          - DistrictPractice  size=310x487  img=district_frame type=Simple
+            - Image  size=0x0  img=district_practice type=Simple
+            - Tip  size=132x50  img=district_tip_bg type=Simple
+              - Text  size=130x40  text="单机模式" fontSize=30
+          - DistrictBeginner  size=310x487  img=district_frame type=Simple
+            - Image  size=0x0  img=district_beginner type=Simple
+            - TextDiFen  size=100x36  text="200" fontSize=30
+            - Gold  size=30x30  img=Gold type=Simple
+            - TextRenShu  size=68x36  text="0" fontSize=22
+          - DistrictModerate  size=310x487  img=district_frame type=Simple
+            - Image  size=0x0  img=district_moderate type=Simple
+            - TextDiFen  size=100x36  text="500" fontSize=30
+            - Gold  size=30x30  img=Gold type=Simple
+            - TextRenShu  size=68x36  text="0" fontSize=22
+          - DistrictAdvanced  size=310x487  img=district_frame type=Simple
+            - Image  size=0x0  img=district_advanced type=Simple
+            - TextDiFen  size=100x36  text="1000" fontSize=30
+            - Gold  size=30x30  img=Gold type=Simple
+            - TextRenShu  size=68x36  text="0" fontSize=22
+          - DistrictMaster  size=310x487  img=district_frame type=Simple
+            - Image  size=0x0  img=district_master type=Simple
+            - TextDiFen  size=100x36  text="2000" fontSize=30
+            - Gold  size=30x30  img=Gold type=Simple
+            - TextRenShu  size=68x36  text="0" fontSize=22
+  - BottomBar  size=1530x83  img=bottom_bar type=Simple
+    - Back  size=116x64  img=button_bottom type=Simple
+      - BtnBack  size=77x90  img=button_back type=Simple
+    - More  size=116x64  img=button_bottom type=Simple
+      - BtnMore  size=77x90  img=button_more type=Simple
+  - Friend [inactive]  size=0x0  img=(null) type=Simple
+    - DialogChose  size=360x400  img=dialog_bg1 type=Sliced
+      - BtnClose  size=77x76  img=button_close type=Simple
+      - BtnCreateRoom  size=293x77  img=button_bg type=Simple
+        - Text  size=200x56  text="创建房间" fontSize=42
+      - BtnJoinRoom  size=293x77  img=button_bg type=Simple
+        - Text  size=200x56  text="加入房间" fontSize=42
+    - DialogJoinRoom [inactive]  size=719x572  raw=1
+      - Title  size=393x75  img=Title type=Simple
+        - Image  size=194x52  img=TitleText type=Simple
+      - Frame  size=0x0
+        - BtnClose  size=77x76  img=button_close type=Simple
+        - Number  size=555x81  img=NumberBottom type=Simple
+        - num1  size=64x64
+          - Text  size=64x64  text="" fontSize=1
+        - num2  size=64x64
+          - Text  size=64x64  text="" fontSize=1
+        - num3  size=64x64
+          - Text  size=64x64  text="" fontSize=1
+        - num4  size=64x64
+          - Text  size=64x64  text="" fontSize=1
+        - num5  size=64x64
+          - Text  size=64x64  text="" fontSize=1
+        - num6  size=64x64
+          - Text  size=64x64  text="" fontSize=1
+        - Btn1  size=168x76  img=Btn01 type=Simple
+        - Btn2  size=168x76  img=Btn02 type=Simple
+        - Btn3  size=168x76  img=Btn03 type=Simple
+        - Btn4  size=168x76  img=Btn04 type=Simple
+        - Btn5  size=168x76  img=Btn05 type=Simple
+        - Btn6  size=168x76  img=Btn06 type=Simple
+        - Btn7  size=168x76  img=Btn07 type=Simple
+        - Btn8  size=168x76  img=Btn08 type=Simple
+        - Btn9  size=168x76  img=Btn09 type=Simple
+        - Btn0  size=168x76  img=Btn00 type=Simple
+        - BtnReinput  size=168x76  img=BtnReinput type=Simple
+        - BtnDelete  size=168x76  img=BtnDelete type=Simple
+
+### Assets/NiuMa/Resources/Prefabs/Game/GuanDan/Room.prefab
+- Room  size=0x0  raw=1
+  - Sounds  size=100x100
+    - Game1  size=100x100
+    - Game2  size=100x100
+    - Game3  size=100x100
+    - Game4  size=100x100
+    - Phrase1  size=100x100
+    - Phrase2  size=100x100
+    - Phrase3  size=100x100
+    - Phrase4  size=100x100
+    - Share  size=100x100
+    - Loop  size=100x100
+  - Seat  size=0x0
+    - BtnStartGame [inactive]  size=202x73  img=BtnStart type=Simple
+    - BtnVoice [inactive]  size=100x100  img=btn_yu_yin type=Simple
+    - SpectatorFlag  size=235x127  img=Watch type=Simple
+    - SeatEast  size=290x389  img=player_info_frame type=Simple
+      - Team  size=255x50  img=team_yellow type=Simple
+      - Dir  size=154x168  img=dir_east type=Simple
+      - Head [inactive]  size=180x150  raw=1
+      - Offline [inactive]  size=210x60  img=offline_bottom type=Simple
+        - Text  size=200x48  text="已离线" fontSize=36
+      - Ready [inactive]  size=88x50  img=ready type=Simple
+      - Self [inactive]  size=92x92  img=self_flag type=Simple
+      - Owner [inactive]  size=60x90  img=owner_flag type=Simple
+      - TextID  size=140x36  text="" fontSize=22
+      - TextName  size=140x36  text="" fontSize=22
+      - TextWinRate  size=140x36  text="" fontSize=22
+      - Chat  size=100x100
+        - ChatMeme [inactive]  size=130x130  img=chat_bubble type=Sliced
+          - Meme  size=119x119  img=(null) type=Simple
+        - ChatText [inactive]  size=120x64  img=chat_bubble type=Sliced
+          - Text  size=312x32  text="" fontSize=24
+        - ChatEmoji [inactive]  size=120x120  img=chat_bubble type=Sliced
+        - ChatTalk [inactive]  size=83x50  img=lucency type=Simple
+      - Menu [inactive]  size=280x378  img=menu_bottom type=Simple
+        - BtnPlayerInfo  size=240x62  img=button_menu type=Simple
+          - Text  size=180x46  text="个人信息" fontSize=32
+        - BtnKickOut  size=240x62  img=button_menu type=Simple
+          - Text  size=180x46  text="请他离开" fontSize=32
+        - BtnClose  size=78x77  img=button_close type=Simple
+    - SeatNorth  size=290x389  img=player_info_frame type=Simple
+      - Team  size=255x50  img=team_blue type=Simple
+      - Dir  size=154x168  img=dir_north type=Simple
+      - Head [inactive]  size=180x150  raw=1
+      - Offline [inactive]  size=210x60  img=offline_bottom type=Simple
+        - Text  size=200x48  text="已离线" fontSize=36
+      - Ready [inactive]  size=88x50  img=ready type=Simple
+      - Self [inactive]  size=92x92  img=self_flag type=Simple
+      - Owner [inactive]  size=60x90  img=owner_flag type=Simple
+      - TextID  size=140x36  text="" fontSize=22
+      - TextName  size=140x36  text="" fontSize=22
+      - TextWinRate  size=140x36  text="" fontSize=22
+      - Chat  size=100x100
+        - ChatMeme [inactive]  size=130x130  img=chat_bubble type=Sliced
+          - Meme  size=119x119  img=(null) type=Simple
+        - ChatText [inactive]  size=120x64  img=chat_bubble type=Sliced
+          - Text  size=312x32  text="" fontSize=24
+        - ChatEmoji [inactive]  size=120x120  img=chat_bubble type=Sliced
+        - ChatTalk [inactive]  size=83x50  img=lucency type=Simple
+      - Menu [inactive]  size=280x378  img=menu_bottom type=Simple
+        - BtnPlayerInfo  size=240x62  img=button_menu type=Simple
+          - Text  size=180x46  text="个人信息" fontSize=32
+        - BtnKickOut  size=240x62  img=button_menu type=Simple
+          - Text  size=180x46  text="请他离开" fontSize=32
+        - BtnClose  size=78x77  img=button_close type=Simple
+    - SeatWest  size=290x389  img=player_info_frame type=Simple
+      - Team  size=255x50  img=team_yellow type=Simple
+      - Dir  size=154x168  img=dir_west type=Simple
+      - Head [inactive]  size=180x150  raw=1
+      - Offline [inactive]  size=210x60  img=offline_bottom type=Simple
+        - Text  size=200x48  text="已离线" fontSize=36
+      - Ready [inactive]  size=88x50  img=ready type=Simple
+      - Self [inactive]  size=92x92  img=self_flag type=Simple
+      - Owner [inactive]  size=60x90  img=owner_flag type=Simple
+      - TextID  size=140x36  text="" fontSize=22
+      - TextName  size=140x36  text="" fontSize=22
+      - TextWinRate  size=140x36  text="" fontSize=22
+      - Chat  size=100x100
+        - ChatMeme [inactive]  size=130x130  img=chat_bubble type=Sliced
+          - Meme  size=119x119  img=(null) type=Simple
+        - ChatText [inactive]  size=120x64  img=chat_bubble type=Sliced
+          - Text  size=312x32  text="" fontSize=24
+        - ChatEmoji [inactive]  size=120x120  img=chat_bubble type=Sliced
+        - ChatTalk [inactive]  size=83x50  img=lucency type=Simple
+      - Menu [inactive]  size=280x378  img=menu_bottom type=Simple
+        - BtnPlayerInfo  size=240x62  img=button_menu type=Simple
+          - Text  size=180x46  text="个人信息" fontSize=32
+        - BtnKickOut  size=240x62  img=button_menu type=Simple
+          - Text  size=180x46  text="请他离开" fontSize=32
+        - BtnClose  size=78x77  img=button_close type=Simple
+    - SeatSouth  size=290x389  img=player_info_frame type=Simple
+      - Team  size=255x50  img=team_blue type=Simple
+      - Dir  size=154x168  img=dir_south type=Simple
+      - Head [inactive]  size=180x150  raw=1
+      - Offline [inactive]  size=210x60  img=offline_bottom type=Simple
+        - Text  size=200x48  text="已离线" fontSize=36
+      - Ready [inactive]  size=88x50  img=ready type=Simple
+      - Self [inactive]  size=92x92  img=self_flag type=Simple
+      - Owner [inactive]  size=60x90  img=owner_flag type=Simple
+      - TextID  size=140x36  text="" fontSize=22
+      - TextName  size=140x36  text="" fontSize=22
+      - TextWinRate  size=140x36  text="" fontSize=22
+      - Chat  size=100x100
+        - ChatMeme [inactive]  size=130x130  img=chat_bubble type=Sliced
+          - Meme  size=119x119  img=(null) type=Simple
+        - ChatText [inactive]  size=120x64  img=chat_bubble type=Sliced
+          - Text  size=312x32  text="" fontSize=24
+        - ChatEmoji [inactive]  size=120x120  img=chat_bubble type=Sliced
+        - ChatTalk [inactive]  size=83x50  img=lucency type=Simple
+      - Menu [inactive]  size=280x378  img=menu_bottom type=Simple
+        - BtnPlayerInfo  size=240x62  img=button_menu type=Simple
+          - Text  size=180x46  text="个人信息" fontSize=32
+        - BtnKickOut  size=240x62  img=button_menu type=Simple
+          - Text  size=180x46  text="请他离开" fontSize=32
+        - BtnClose  size=78x77  img=button_close type=Simple
+    - BottomBar  size=1530x83  img=bottom_bar type=Simple
+      - Back  size=116x64  img=button_bottom type=Simple
+        - BtnBack  size=77x90  img=button_back type=Simple
+      - More  size=116x64  img=button_bottom type=Simple
+        - BtnMore  size=77x90  img=button_more type=Simple
+    - PanelLeft  size=185x226  img=button_bg_left type=Simple
+      - BtnChangeSeat  size=160x83  img=button_change_seat type=Simple
+    - PanelRight  size=185x226  img=button_bg_right type=Simple
+      - BtnReady  size=160x83  img=button_ready type=Simple
+  - Desktop [inactive]  size=0x0
+    - ChairLeft  size=335x413  img=chair type=Simple
+    - ChairRight  size=335x413  img=chair type=Simple
+    - PlayerTop  size=100x100
+      - BodyPos  size=100x100
+    - PlayerLeft  size=100x100
+      - BodyPos  size=100x100
+    - PlayerRight  size=100x100
+      - BodyPos  size=100x100
+    - Desktop  size=1334x535  raw=1
+    - PlayerBottom  size=100x100
+      - BodyPos  size=100x100
+    - CardPlayedOut  size=1000x250
+      - Bottom  size=100x100
+      - Right  size=100x100
+      - Top  size=100x100
+      - Left  size=100x100
+    - CardBacks [inactive]  size=1400x200
+      - Card01  size=100x128  img=bg_back type=Simple
+      - Card02  size=100x128  img=bg_back type=Simple
+      - Card03  size=100x128  img=bg_back type=Simple
+      - Card04  size=100x128  img=bg_back type=Simple
+      - Card05  size=100x128  img=bg_back type=Simple
+      - Card06  size=100x128  img=bg_back type=Simple
+      - Card07  size=100x128  img=bg_back type=Simple
+      - Card08  size=100x128  img=bg_back type=Simple
+      - Card09  size=100x128  img=bg_back type=Simple
+      - Card10  size=100x128  img=bg_back type=Simple
+      - Card11  size=100x128  img=bg_back type=Simple
+      - Card12  size=100x128  img=bg_back type=Simple
+      - Card13  size=100x128  img=bg_back type=Simple
+      - Card14  size=100x128  img=bg_back type=Simple
+      - Card15  size=100x128  img=bg_back type=Simple
+      - Card16  size=100x128  img=bg_back type=Simple
+      - Card17  size=100x128  img=bg_back type=Simple
+      - Card18  size=100x128  img=bg_back type=Simple
+      - Card19  size=100x128  img=bg_back type=Simple
+      - Card20  size=100x128  img=bg_back type=Simple
+      - Card21  size=100x128  img=bg_back type=Simple
+      - Card22  size=100x128  img=bg_back type=Simple
+      - Card23  size=100x128  img=bg_back type=Simple
+      - Card24  size=100x128  img=bg_back type=Simple
+      - Card25  size=100x128  img=bg_back type=Simple
+      - Card26  size=100x128  img=bg_back type=Simple
+      - Card27  size=100x128  img=bg_back type=Simple
+    - CardLayout  size=0x0  img=(null) type=Simple
+      - CardZone  size=1400x200
+    - ReadyGroup [inactive]  size=0x0
+      - Ready1 [inactive]  size=141x69  img=flag_ready type=Simple
+      - Ready2 [inactive]  size=141x69  img=flag_ready type=Simple
+      - Ready3 [inactive]  size=141x69  img=flag_ready type=Simple
+      - Ready4 [inactive]  size=141x69  img=flag_ready type=Simple
+      - BtnReady [inactive]  size=113x62  img=button_ready type=Simple
+    - YouGroup  size=0x0
+      - TouYou1 [inactive]  size=114x71  img=sign_you_1 type=Simple
+      - TouYou2 [inactive]  size=114x71  img=sign_you_1 type=Simple
+      - TouYou3 [inactive]  size=114x71  img=sign_you_1 type=Simple
+      - TouYou4 [inactive]  size=114x71  img=sign_you_1 type=Simple
+      - ErYou1 [inactive]  size=114x71  img=sign_you_2 type=Simple
+      - ErYou2 [inactive]  size=114x71  img=sign_you_2 type=Simple
+      - ErYou3 [inactive]  size=114x71  img=sign_you_2 type=Simple
+      - ErYou4 [inactive]  size=114x71  img=sign_you_2 type=Simple
+    - ClockArrow [inactive]  size=100x100
+      - Arrow1  size=134x116  img=clock arrow type=Simple
+      - Arrow2 [inactive]  size=134x116  img=clock arrow type=Simple
+      - Second  size=100x60  text="" fontSize=0
+    - EffectGroup  size=0x0
+  - TextLevel  size=200x48  text="" fontSize=24
+  - Chat [inactive]  size=164x95  img=button_chat_bottom type=Simple
+    - BtnChat  size=116x80  img=button_chat type=Simple
+  - DesktopUI [inactive]  size=0x0
+    - GradePointBoard  size=182x135  img=grade_point_widget type=Simple
+      - Red  size=60x60  text="" fontSize=0
+      - Blue  size=60x60  text="" fontSize=0
+      - IndicatorRed [inactive]  size=23x7  img=grade_point_indicator type=Simple
+      - IndicatorBlue [inactive]  size=23x7  img=grade_point_indicator type=Simple
+    - GradePointGroup [inactive]  size=200x100  img=grade_point_frame type=Sliced
+      - Text  size=160x68  text="本局打2" fontSize=36
+    - PlayerTop [inactive]  size=100x100
+      - LeftCardNum  size=100x42  text="" fontSize=28
+      - HeadTexture  size=80x80  raw=1
+        - HeadFrame  size=100x100  img=head_frame type=Sliced
+        - Ready [inactive]  size=74x41  img=ready type=Simple
+        - Offline [inactive]  size=54x27  img=offilne type=Simple
+        - Auto [inactive]  size=56x59  img=tuo_guan type=Simple
+      - Nickname  size=240x46
+        - Text  size=-12x-8  text="" fontSize=24
+      - Gold  size=240x46
+        - Coin  size=32x32  img=gold_coin type=Simple
+        - Text  size=138x38  text="" fontSize=24
+      - Chat  size=100x100
+        - ChatMeme [inactive]  size=130x130  img=chat_bubble type=Sliced
+          - Meme  size=119x119  img=(null) type=Simple
+        - ChatText [inactive]  size=120x64  img=chat_bubble type=Sliced
+          - Text  size=312x32  text="" fontSize=24
+        - ChatEmoji [inactive]  size=120x120  img=chat_bubble type=Sliced
+        - ChatTalk [inactive]  size=83x50  img=lucency type=Simple
+    - PlayerLeft [inactive]  size=100x100
+      - LeftCardNum  size=100x42  text="" fontSize=28
+      - HeadTexture  size=80x80  raw=1
+        - HeadFrame  size=100x100  img=head_frame type=Sliced
+        - Ready [inactive]  size=74x41  img=ready type=Simple
+        - Offline [inactive]  size=54x27  img=offilne type=Simple
+        - Auto [inactive]  size=56x59  img=tuo_guan type=Simple
+      - Nickname  size=240x46
+        - Text  size=-12x-8  text="" fontSize=24
+      - Gold  size=240x46
+        - Coin  size=32x32  img=gold_coin type=Simple
+        - Text  size=138x38  text="" fontSize=24
+      - Chat  size=100x100
+        - ChatMeme [inactive]  size=130x130  img=chat_bubble type=Sliced
+          - Meme  size=119x119  img=(null) type=Simple
+        - ChatText [inactive]  size=120x64  img=chat_bubble type=Sliced
+          - Text  size=312x32  text="" fontSize=24
+        - ChatEmoji [inactive]  size=120x120  img=chat_bubble type=Sliced
+        - ChatTalk [inactive]  size=83x50  img=lucency type=Simple
+    - PlayerRight [inactive]  size=100x100
+      - LeftCardNum  size=100x42  text="" fontSize=28
+      - HeadTexture  size=80x80  raw=1
+        - HeadFrame  size=100x100  img=head_frame type=Sliced
+        - Ready [inactive]  size=74x41  img=ready type=Simple
+        - Offline [inactive]  size=54x27  img=offilne type=Simple
+        - Auto [inactive]  size=56x59  img=tuo_guan type=Simple
+      - Nickname  size=240x46
+        - Text  size=-12x-8  text="" fontSize=24
+      - Gold  size=240x46
+        - Coin  size=32x32  img=gold_coin type=Simple
+        - Text  size=138x38  text="" fontSize=24
+      - Chat  size=100x100
+        - ChatMeme [inactive]  size=130x130  img=chat_bubble type=Sliced
+          - Meme  size=119x119  img=(null) type=Simple
+        - ChatText [inactive]  size=120x64  img=chat_bubble type=Sliced
+          - Text  size=312x32  text="" fontSize=24
+        - ChatEmoji [inactive]  size=120x120  img=chat_bubble type=Sliced
+        - ChatTalk [inactive]  size=83x50  img=lucency type=Simple
+    - PlayerBottom [inactive]  size=100x100
+      - HeadTexture  size=80x80  raw=1
+        - HeadFrame  size=100x100  img=head_frame type=Sliced
+        - Ready [inactive]  size=74x41  img=ready type=Simple
+        - Offline [inactive]  size=54x27  img=offilne type=Simple
+        - Auto [inactive]  size=56x59  img=tuo_guan type=Simple
+      - Nickname  size=180x46  img=text_bg type=Sliced
+        - Text  size=-12x-8  text="" fontSize=24
+      - Gold  size=180x46  img=text_bg type=Sliced
+        - Text  size=-12x-8  text="" fontSize=24
+        - Coin  size=32x32  img=gold_coin type=Simple
+      - Chat  size=100x100
+        - ChatMeme [inactive]  size=130x130  img=chat_bubble type=Sliced
+          - Meme  size=119x119  img=(null) type=Simple
+        - ChatText [inactive]  size=120x64  img=chat_bubble type=Sliced
+          - Text  size=312x32  text="你的牌打得太好了" fontSize=24
+        - ChatEmoji [inactive]  size=120x120  img=chat_bubble type=Sliced
+        - ChatTalk [inactive]  size=83x50  img=lucency type=Simple
+    - PassBtnGroup [inactive]  size=146x86  img=chupai_bottom type=Sliced
+      - BtnPass  size=136x76  img=chupai_btn_pass type=Simple
+    - PlayBtnGroup [inactive]  size=298x86  img=chupai_bottom type=Sliced
+      - BtnPlay  size=136x76  img=chupai_btn_play type=Simple
+      - BtnHint  size=136x76  img=chupai_btn_hint type=Simple
+    - RefundTribute [inactive]  size=200x210  img=slc_white type=Sliced
+      - TipBubble  size=300x120  img=bubble type=Sliced
+        - Text  size=240x80  text="玩家【哈哈哈】进贡红桃2，请还贡" fontSize=24
+      - Card  size=143x153  img=(null) type=Simple
+    - TributeGroup  size=0x0
+      - BtnPresent [inactive]  size=136x76  img=button_present_tribute type=Simple
+      - BtnRefund [inactive]  size=136x76  img=button_refund_tribute type=Simple
+    - AutoBtnGroup [inactive]  size=348x80  img=(null) type=Simple
+      - bg  size=347x39  img=tuo_guan_bg type=Simple
+        - text  size=179x31  img=tip_qu_xiao type=Simple
+    - BottomBar  size=1076x70  img=bottom_bar type=Simple
+      - BtnBack  size=204x83  img=bottom_btn_back type=Simple
+      - BtnShowDesktop  size=168x83  img=bottom_btn_show_desktop type=Simple
+      - BtnVoice  size=127x83  img=bottom_btn_chat type=Simple
+      - BtnTongHuaShun  size=168x83  img=bottom_btn_ths type=Simple
+      - BtnColumn  size=204x83  img=bottom_btn_col type=Simple
+      - BtnUndo  size=204x83  img=bottom_btn_undo type=Simple
+    - UpRightPanel  size=385x136  img=up_right_panel type=Simple
+      - BtnJPQ  size=83x87  img=up_right_btn_jpq type=Simple
+      - BtnAuto  size=90x87  img=up_right_btn_auto type=Simple
+      - BtnCapture  size=69x81  img=up_right_btn_capture type=Simple
+      - BtnSetting  size=80x78  img=up_right_btn_setting type=Simple
+      - Time  size=80x28  text="" fontSize=24
+  - Stopwatch [inactive]  size=101x102  img=Record1 type=Simple
+    - Progress  size=99x99  img=Record2 type=Filled
+    - Second  size=60x36  text="" fontSize=0
+    - Zhu  size=160x24  text="手指滑开取消录音" fontSize=20
+  - ChatDialog [inactive]  size=0x0  img=(null) type=Simple
+    - Frame  size=682x590  raw=1
+      - BtnClose  size=77x76  img=button_close type=Simple
+      - BtnSend  size=137x74  img=button_send type=Simple
+      - InputField  size=488x142  img=InputFieldBackground type=Sliced
+        - Placeholder  size=0x0  text="请输入聊天内容" fontSize=24
+        - Text  size=0x0  text="" fontSize=24
+      - ToggleGroup  size=642x52
+        - ToggleMeme  size=137x38  img=toggle_meme type=Simple
+          - Check  size=215x52  img=toggle_selected type=Sliced
+            - Image  size=137x38  img=toggle_meme type=Simple
+        - TogglePhrase  size=137x38  img=toggle_phrase type=Simple
+          - Check  size=215x52  img=toggle_selected type=Sliced
+            - Image  size=137x38  img=toggle_phrase type=Simple
+        - ToggleEmoji  size=137x38  img=toggle_emoji type=Simple
+          - Check  size=215x52  img=toggle_selected type=Sliced
+            - Image  size=137x38  img=toggle_emoji type=Simple
+      - MemeList  size=630x271  img=(null) type=Simple
+        - Viewport  size=0x0
+          - Content  size=630x271
+            - Meme01  size=90x90  img=jm-bz type=Simple
+            - Meme02  size=90x90  img=jm-hlh type=Simple
+            - Meme03  size=90x90  img=jm-lsxg type=Simple
+            - Meme04  size=90x90  img=jm-mdgd type=Simple
+            - Meme05  size=90x90  img=jm-mr type=Simple
+            - Meme06  size=90x90  img=jm-qbnmx type=Simple
+            - Meme07  size=90x90  img=jm-qswg type=Simple
+            - Meme08  size=90x90  img=jm-rzbk type=Simple
+            - Meme09  size=90x90  img=jm-ycst type=Simple
+            - Meme10  size=90x90  img=jm-ylmr type=Simple
+            - Meme11  size=90x90  img=jm-yq type=Simple
+            - Meme12  size=90x90  img=jm-ysnmd type=Simple
+            - Meme13  size=90x90  img=jm-znzth type=Simple
+      - PhraseList [inactive]  size=630x271  img=(null) type=Simple
+        - Viewport  size=0x0
+          - Content  size=630x360
+            - Phrase01  size=630x40  img=(null) type=Simple
+              - Text  size=630x38  text="快点儿吧，等到花儿都谢了" fontSize=24
+              - Line  size=630x2  img=split_line type=Simple
+            - Phrase02  size=630x40  img=(null) type=Simple
+              - Text  size=630x38  text="你的牌打得太好啦" fontSize=24
+              - Line  size=630x2  img=split_line type=Simple
+            - Phrase03  size=630x40  img=(null) type=Simple
+              - Text  size=630x38  text="整个一个悲剧啊" fontSize=24
+              - Line  size=630x2  img=split_line type=Simple
+            - Phrase04  size=630x40  img=(null) type=Simple
+              - Text  size=630x38  text="一手烂牌臭到底" fontSize=24
+              - Line  size=630x2  img=split_line type=Simple
+            - Phrase05  size=630x40  img=(null) type=Simple
+              - Text  size=630x38  text="你家里是开银行的吧" fontSize=24
+              - Line  size=630x2  img=split_line type=Simple
+            - Phrase06  size=630x40  img=(null) type=Simple
+              - Text  size=630x38  text="不要吵啦，专心玩牌吧" fontSize=24
+              - Line  size=630x2  img=split_line type=Simple
+            - Phrase07  size=630x40  img=(null) type=Simple
+              - Text  size=630x38  text="大清早，鸡都还没叫慌什么" fontSize=24
+              - Line  size=630x2  img=split_line type=Simple
+            - Phrase08  size=630x40  img=(null) type=Simple
+              - Text  size=630x38  text="再见了，我会想念大家的" fontSize=24
+              - Line  size=630x2  img=split_line type=Simple
+            - Phrase09  size=630x40  img=(null) type=Simple
+              - Text  size=630x38  text="别墨迹，快点出牌" fontSize=24
+              - Line  size=630x2  img=split_line type=Simple
+      - EmojiList [inactive]  size=630x271  img=(null) type=Simple
+        - Viewport  size=0x0
+          - Content  size=630x271
+            - Emoji01  size=70x70  img=EE00 type=Simple
+            - Emoji02  size=70x70  img=EE01 type=Simple
+            - Emoji03  size=70x70  img=EE02 type=Simple
+            - Emoji04  size=70x70  img=EE03 type=Simple
+            - Emoji05  size=70x70  img=EE04 type=Simple
+            - Emoji06  size=70x70  img=EE05 type=Simple
+            - Emoji07  size=70x70  img=EE06 type=Simple
+            - Emoji08  size=70x70  img=EE07 type=Simple
+            - Emoji09  size=70x70  img=EE08 type=Simple
+            - Emoji10  size=70x70  img=EE09 type=Simple
+            - Emoji11  size=70x70  img=EE10 type=Simple
+            - Emoji12  size=70x70  img=EE11 type=Simple
+            - Emoji13  size=70x70  img=EE12 type=Simple
+            - Emoji14  size=70x70  img=EE13 type=Simple
+            - Emoji15  size=70x70  img=EE14 type=Simple
+            - Emoji16  size=70x70  img=EE15 type=Simple
+            - Emoji17  size=70x70  img=EE16 type=Simple
+            - Emoji18  size=70x70  img=EE17 type=Simple
+            - Emoji19  size=70x70  img=EE18 type=Simple
+            - Emoji20  size=70x70  img=EE19 type=Simple
+            - Emoji21  size=70x70  img=EE20 type=Simple
+            - Emoji22  size=70x70  img=EE21 type=Simple
+            - Emoji23  size=70x70  img=EE22 type=Simple
+            - Emoji24  size=70x70  img=EE23 type=Simple
+            - Emoji25  size=70x70  img=EE24 type=Simple
+            - Emoji26  size=70x70  img=EE25 type=Simple
+            - Emoji27  size=70x70  img=EE26 type=Simple
+  - DisbandDialog [inactive]  size=0x0  img=(null) type=Simple
+    - Frame  size=780x500  img=dialog_bg type=Sliced
+      - Title  size=300x80  img=dialog_title_bg type=Simple
+        - Text  size=617x62  text="解散房间" fontSize=38
+      - Bottom  size=760x426
+        - TextDescription  size=680x72  text="玩家xxx请求解散房间，正在等待其他玩家投票解散，超半数玩家同意即可解散。5分钟不操作，默认同意。" fontSize=24
+        - TextName1  size=240x36  text="IT城管" fontSize=24
+        - TextChoice1  size=120x36  text="同意" fontSize=24
+        - TextName2  size=240x36  text="IT城管" fontSize=24
+        - TextChoice2  size=120x36  text="同意" fontSize=24
+        - TextName3  size=240x36  text="IT城管" fontSize=24
+        - TextChoice3  size=120x36  text="同意" fontSize=24
+        - Clock  size=92x99  img=clock type=Simple
+          - Text  size=72x48  text="" fontSize=32
+        - BtnAgree  size=156x71  img=btn_agree type=Simple
+        - BtnAgree1 [inactive]  size=156x71  img=btn_agree1 type=Simple
+        - BtnRefuse  size=156x71  img=btn_refuse type=Simple
+        - BtnRefuse1 [inactive]  size=156x71  img=btn_refuse1 type=Simple
+  - SettingDialog [inactive]  size=0x0  img=(null) type=Sliced
+    - Frame  size=778x497  img=dialog_bg type=Sliced
+      - Title  size=300x80  img=dialog_title_bg type=Simple
+        - Text  size=617x62  text="设 置" fontSize=38
+      - BtnClose  size=77x76  img=button_close type=Simple
+      - Bottom  size=0x0
+        - Music  size=68x32  img=musiclabel type=Simple
+        - Sound  size=68x32  img=effectlabel type=Simple
+        - Min1  size=51x51  img=yingyueguan type=Simple
+        - Min2  size=51x51  img=yinhxiaoguan type=Simple
+        - Max1  size=51x51  img=yingyue type=Simple
+        - Max2  size=51x51  img=yinhxiao type=Simple
+        - SliderMusicVolume  size=369x22  img=set_progressBg type=Simple
+          - Fill Area  size=0x0
+            - Fill  size=0x0  img=set_progress type=Filled
+          - Handle Slide Area  size=-20x0
+            - Handle  size=50x28  img=set_radio type=Simple
+        - SliderSoundVolume  size=369x22  img=set_progressBg type=Simple
+          - Fill Area  size=0x0
+            - Fill  size=0x0  img=set_progress type=Filled
+          - Handle Slide Area  size=-20x0
+            - Handle  size=50x28  img=set_radio type=Simple
+  - ResultGroup [inactive]  size=0x0  img=(null) type=Simple
+    - Frame  size=714x585  img=frame type=Simple
+      - TitleWin  size=387x383  img=light type=Simple
+        - Win  size=308x240  img=title_win type=Simple
+      - TitleLose [inactive]  size=308x240  img=title_lose type=Simple
+      - PlayerGroup  size=560x300
+        - Player1  size=540x75  img=player_bottom type=Sliced
+          - HeadTexture  size=64x64  raw=1
+          - Nickname  size=180x30  text="掼蛋玩家" fontSize=24
+          - TextGold  size=150x30  text="10000" fontSize=24
+          - Gold  size=28x27  img=gold_coin type=Simple
+          - FlagWin  size=46x46  img=flag_win type=Simple
+          - FlagLose [inactive]  size=46x46  img=flag_lose type=Simple
+          - FlagFriend  size=28x50  img=flag_friend type=Simple
+          - FlagEnemy [inactive]  size=28x50  img=flag_enemy type=Simple
+          - BtnKickOut [inactive]  size=80x48  img=button_yellow type=Sliced
+            - Text  size=80x36  text="踢 出" fontSize=24
+          - FlagKickOut [inactive]  size=80x48  img=frame_protocol type=Sliced
+            - Text  size=80x36  text="已离开" fontSize=20
+        - Player2  size=540x75  img=player_bottom type=Sliced
+          - HeadTexture  size=64x64  raw=1
+          - Nickname  size=180x30  text="掼蛋玩家" fontSize=24
+          - TextGold  size=150x30  text="10000" fontSize=24
+          - Gold  size=28x27  img=gold_coin type=Simple
+          - FlagWin  size=46x46  img=flag_win type=Simple
+          - FlagLose [inactive]  size=46x46  img=flag_lose type=Simple
+          - FlagFriend [inactive]  size=28x50  img=flag_friend type=Simple
+          - FlagEnemy  size=28x50  img=flag_enemy type=Simple
+          - BtnKickOut [inactive]  size=80x48  img=button_yellow type=Sliced
+            - Text  size=80x36  text="踢 出" fontSize=24
+          - FlagKickOut [inactive]  size=80x48  img=frame_protocol type=Sliced
+            - Text  size=80x36  text="已离开" fontSize=20
+        - Player3  size=540x75  img=player_bottom type=Sliced
+          - HeadTexture  size=64x64  raw=1
+          - Nickname  size=180x30  text="掼蛋玩家" fontSize=24
+          - TextGold  size=150x30  text="10000" fontSize=24
+          - Gold  size=28x27  img=gold_coin type=Simple
+          - FlagWin  size=46x46  img=flag_win type=Simple
+          - FlagLose [inactive]  size=46x46  img=flag_lose type=Simple
+          - FlagFriend  size=28x50  img=flag_friend type=Simple
+          - FlagEnemy [inactive]  size=28x50  img=flag_enemy type=Simple
+          - BtnKickOut [inactive]  size=80x48  img=button_yellow type=Sliced
+            - Text  size=80x36  text="踢 出" fontSize=24
+          - FlagKickOut [inactive]  size=80x48  img=frame_protocol type=Sliced
+            - Text  size=80x36  text="已离开" fontSize=20
+        - Player4  size=540x75  img=player_bottom type=Sliced
+          - HeadTexture  size=64x64  raw=1
+          - Nickname  size=180x30  text="掼蛋玩家" fontSize=24
+          - TextGold  size=150x30  text="10000" fontSize=24
+          - Gold  size=28x27  img=gold_coin type=Simple
+          - FlagWin  size=46x46  img=flag_win type=Simple
+          - FlagLose [inactive]  size=46x46  img=flag_lose type=Simple
+          - FlagFriend [inactive]  size=28x50  img=flag_friend type=Simple
+          - FlagEnemy  size=28x50  img=flag_enemy type=Simple
+          - BtnKickOut [inactive]  size=80x48  img=button_yellow type=Sliced
+            - Text  size=80x36  text="踢 出" fontSize=24
+          - FlagKickOut [inactive]  size=80x48  img=frame_protocol type=Sliced
+            - Text  size=80x36  text="已离开" fontSize=20
+      - GradePointNext  size=168x36  img=grade_point_next type=Simple
+        - Text  size=50x28  text="A" fontSize=24
+      - ButtonGroup  size=500x60
+        - BtnExit  size=176x57  img=button_exit type=Simple
+        - BtnNextRound  size=176x62  img=button_next type=Simple
+          - Second  size=50x30  text="10" fontSize=24
+
+### Assets/NiuMa/Resources/Prefabs/Game/Mahjong/Hall.prefab
+- Hall  size=0x0  raw=1
+  - BtnCreate  size=407x520  img=BtnCreateRoom type=Simple
+  - BtnJoin  size=408x523  img=BtnJoinRoom type=Simple
+  - BtnBack  size=72x72  img=BtnBack type=Simple
+  - BtnRule  size=84x84  img=BtnWanFa type=Simple
+  - BtnZhanJi  size=84x84  img=BtnZhanJi type=Simple
+  - DlgCreateRoom  size=0x0  img=(null) type=Sliced
+    - Frame  size=912x600  raw=1
+      - ModeGroup  size=100x100
+        - Mode  size=92x36  img=RoomMode type=Simple
+        - ToggleZuanShi  size=56x56
+          - Bg  size=56x56  img=Unselected type=Simple
+            - Gou  size=56x56  img=Selected type=Simple
+        - ToggleChouShui  size=56x56
+          - Bg  size=56x56  img=Unselected type=Simple
+            - Gou  size=56x56  img=Selected type=Simple
+        - TextZuanShi  size=130x34  text="扣钻" fontSize=28
+        - TextChouShui  size=130x34  text="扣利" fontSize=28
+        - TextMode1  size=300x34  text="每局每人扣除4枚钻石" fontSize=28
+        - TextMode2 [inactive]  size=200x34  text="赢家扣利1%" fontSize=28
+      - DiZhu  size=91x36  img=RoomDiZhu type=Simple
+      - DiZhuGroup1  size=100x100
+        - Toggle1  size=56x56
+          - Bg  size=56x56  img=Unselected type=Simple
+            - Gou  size=56x56  img=Selected type=Simple
+          - Text1  size=80x34  text="500" fontSize=28
+          - Gold1  size=30x30  img=Gold type=Simple
+        - Toggle2  size=56x56
+          - Bg  size=56x56  img=Unselected type=Simple
+            - Gou  size=56x56  img=Selected type=Simple
+          - Text2  size=80x34  text="600" fontSize=28
+          - Gold2  size=30x30  img=Gold type=Simple
+        - Toggle3  size=56x56
+          - Bg  size=56x56  img=Unselected type=Simple
+            - Gou  size=56x56  img=Selected type=Simple
+          - Text3  size=80x34  text="800" fontSize=28
+          - Gold3  size=30x30  img=Gold type=Simple
+        - Toggle4  size=56x56
+          - Bg  size=56x56  img=Unselected type=Simple
+            - Gou  size=56x56  img=Selected type=Simple
+          - Text4  size=80x34  text="1000" fontSize=28
+          - Gold4  size=30x30  img=Gold type=Simple
+        - Toggle5  size=56x56
+          - Bg  size=56x56  img=Unselected type=Simple
+            - Gou  size=56x56  img=Selected type=Simple
+          - Text5  size=80x34  text="娱乐(0)" fontSize=28
+      - DiZhuGroup2 [inactive]  size=100x100
+        - Toggle1  size=56x56
+          - Bg  size=56x56  img=Unselected type=Simple
+            - Gou  size=56x56  img=Selected type=Simple
+          - Text1  size=80x34  text="2000" fontSize=28
+          - Gold1  size=30x30  img=Gold type=Simple
+        - Toggle2  size=56x56
+          - Bg  size=56x56  img=Unselected type=Simple
+            - Gou  size=56x56  img=Selected type=Simple
+          - Text2  size=80x34  text="2500" fontSize=28
+          - Gold2  size=30x30  img=Gold type=Simple
+        - Toggle3  size=56x56
+          - Bg  size=56x56  img=Unselected type=Simple
+            - Gou  size=56x56  img=Selected type=Simple
+          - Text3  size=80x34  text="3000" fontSize=28
+          - Gold3  size=30x30  img=Gold type=Simple
+        - Toggle4  size=56x56
+          - Bg  size=56x56  img=Unselected type=Simple
+            - Gou  size=56x56  img=Selected type=Simple
+          - Text4  size=80x34  text="4000" fontSize=28
+          - Gold4  size=30x30  img=Gold type=Simple
+        - Toggle5  size=56x56
+          - Bg  size=56x56  img=Unselected type=Simple
+            - Gou  size=56x56  img=Selected type=Simple
+          - Text5  size=80x34  text="5000" fontSize=28
+          - Gold5  size=30x30  img=Gold type=Simple
+      - WanFaGroup  size=100x100
+        - WanFa  size=92x36  img=RoomWanFa type=Simple
+        - ToggleChi  size=56x56
+          - Bg  size=56x56  img=Unselected type=Simple
+            - Gou  size=56x56  img=Selected type=Simple
+        - ToggleFangPao  size=56x56
+          - Bg  size=56x56  img=Unselected type=Simple
+            - Gou  size=56x56  img=Selected type=Simple
+        - TextChi  size=100x34  text="可吃牌" fontSize=28
+        - TextFangPao  size=100x34  text="可放炮" fontSize=28
+      - BtnCreateRoom  size=236x80  img=BtnCreateRoom type=Simple
+      - BtnClose  size=60x60  img=BtnClose type=Simple
+  - DlgJoinRoom  size=0x0  img=(null) type=Sliced
+    - Frame  size=912x600  raw=1
+      - num1  size=70x72  img=num_bg type=Simple
+        - Text  size=50x50  text="" fontSize=48
+      - num2  size=70x72  img=num_bg type=Simple
+        - Text  size=50x50  text="" fontSize=48
+      - num3  size=70x72  img=num_bg type=Simple
+        - Text  size=50x50  text="" fontSize=48
+      - num4  size=70x72  img=num_bg type=Simple
+        - Text  size=50x50  text="" fontSize=48
+      - num5  size=70x72  img=num_bg type=Simple
+        - Text  size=50x50  text="" fontSize=48
+      - num6  size=70x72  img=num_bg type=Simple
+        - Text  size=50x50  text="" fontSize=48
+      - Btn1  size=140x91  img=1 type=Simple
+      - Btn2  size=140x91  img=2 type=Simple
+      - Btn3  size=140x91  img=3 type=Simple
+      - Btn4  size=140x91  img=4 type=Simple
+      - Btn5  size=140x91  img=5 type=Simple
+      - Btn6  size=140x91  img=6 type=Simple
+      - Btn7  size=140x91  img=7 type=Simple
+      - Btn8  size=140x91  img=8 type=Simple
+      - Btn9  size=140x91  img=9 type=Simple
+      - Btn0  size=140x91  img=0 type=Simple
+      - BtnDelete  size=140x91  img=delete type=Simple
+      - BtnReinput  size=140x91  img=reinput type=Simple
+      - BtnClose  size=90x91  img=close type=Simple
+  - DlgZhanJi  size=0x0  img=(null) type=Sliced
+    - Frame  size=1155x598  raw=1
+      - BtnClose  size=60x60  img=BtnClose type=Simple
+      - Page  size=80x36  img=PageBottom type=Sliced
+        - TextPage  size=80x28  text="" fontSize=24
+      - PagePrev  size=17x37  img=PagePrev type=Simple
+      - PageNext  size=17x37  img=PageNext type=Simple
+      - BtnPagePrev [inactive]  size=60x60  img=(null) type=Simple
+        - Image  size=17x37  img=BtnPagePrev type=Simple
+      - BtnPageNext [inactive]  size=60x60  img=(null) type=Simple
+        - Image  size=17x37  img=BtnPageNext type=Simple
+      - PageRound  size=0x0
+        - Round01  size=240x510  img=common_bg type=Sliced
+          - TextCode  size=220x36  text="1" fontSize=28
+          - TextTime  size=220x36  text="12-03 18:23:14" fontSize=28
+          - Player01  size=220x82
+            - HeadTexture  size=82x82  raw=1
+            - TextName  size=130x22  text="" fontSize=18
+            - TextScore  size=130x22  text="" fontSize=18
+            - TextWinGold  size=130x22  text="" fontSize=18
+          - Player02  size=220x82
+            - HeadTexture  size=82x82  raw=1
+            - TextName  size=130x22  text="" fontSize=18
+            - TextScore  size=130x22  text="" fontSize=18
+            - TextWinGold  size=130x22  text="" fontSize=18
+          - Player03  size=220x82
+            - HeadTexture  size=82x82  raw=1
+            - TextName  size=130x22  text="" fontSize=18
+            - TextScore  size=130x22  text="" fontSize=18
+            - TextWinGold  size=130x22  text="" fontSize=18
+          - Player04  size=220x82
+            - HeadTexture  size=82x82  raw=1
+            - TextName  size=130x22  text="" fontSize=18
+            - TextScore  size=130x22  text="" fontSize=18
+            - TextWinGold  size=130x22  text="" fontSize=18
+          - BtnPlayback  size=130x45  img=BtnPlayback type=Simple
+        - Round02  size=240x510  img=common_bg type=Sliced
+          - TextCode  size=220x36  text="2" fontSize=28
+          - TextTime  size=220x36  text="12-03 18:23:14" fontSize=28
+          - Player01  size=220x82
+            - HeadTexture  size=82x82  raw=1
+            - TextName  size=130x22  text="" fontSize=18
+            - TextScore  size=130x22  text="" fontSize=18
+            - TextWinGold  size=130x22  text="" fontSize=18
+          - Player02  size=220x82
+            - HeadTexture  size=82x82  raw=1
+            - TextName  size=130x22  text="" fontSize=18
+            - TextScore  size=130x22  text="" fontSize=18
+            - TextWinGold  size=130x22  text="" fontSize=18
+          - Player03  size=220x82
+            - HeadTexture  size=82x82  raw=1
+            - TextName  size=130x22  text="" fontSize=18
+            - TextScore  size=130x22  text="" fontSize=18
+            - TextWinGold  size=130x22  text="" fontSize=18
+          - Player04  size=220x82
+            - HeadTexture  size=82x82  raw=1
+            - TextName  size=130x22  text="" fontSize=18
+            - TextScore  size=130x22  text="" fontSize=18
+            - TextWinGold  size=130x22  text="" fontSize=18
+          - BtnPlayback  size=130x45  img=BtnPlayback type=Simple
+        - Round03  size=240x510  img=common_bg type=Sliced
+          - TextCode  size=220x36  text="3" fontSize=28
+          - TextTime  size=220x36  text="12-03 18:23:14" fontSize=28
+          - Player01  size=220x82
+            - HeadTexture  size=82x82  raw=1
+            - TextName  size=130x22  text="" fontSize=18
+            - TextScore  size=130x22  text="" fontSize=18
+            - TextWinGold  size=130x22  text="" fontSize=18
+          - Player02  size=220x82
+            - HeadTexture  size=82x82  raw=1
+            - TextName  size=130x22  text="" fontSize=18
+            - TextScore  size=130x22  text="" fontSize=18
+            - TextWinGold  size=130x22  text="" fontSize=18
+          - Player03  size=220x82
+            - HeadTexture  size=82x82  raw=1
+            - TextName  size=130x22  text="" fontSize=18
+            - TextScore  size=130x22  text="" fontSize=18
+            - TextWinGold  size=130x22  text="" fontSize=18
+          - Player04  size=220x82
+            - HeadTexture  size=82x82  raw=1
+            - TextName  size=130x22  text="" fontSize=18
+            - TextScore  size=130x22  text="" fontSize=18
+            - TextWinGold  size=130x22  text="" fontSize=18
+          - BtnPlayback  size=130x45  img=BtnPlayback type=Simple
+        - Round04  size=240x510  img=common_bg type=Sliced
+          - TextCode  size=220x36  text="4" fontSize=28
+          - TextTime  size=220x36  text="12-03 18:23:14" fontSize=28
+          - Player01  size=220x82
+            - HeadTexture  size=82x82  raw=1
+            - TextName  size=130x22  text="" fontSize=18
+            - TextScore  size=130x22  text="" fontSize=18
+            - TextWinGold  size=130x22  text="" fontSize=18
+          - Player02  size=220x82
+            - HeadTexture  size=82x82  raw=1
+            - TextName  size=130x22  text="" fontSize=18
+            - TextScore  size=130x22  text="" fontSize=18
+            - TextWinGold  size=130x22  text="" fontSize=18
+          - Player03  size=220x82
+            - HeadTexture  size=82x82  raw=1
+            - TextName  size=130x22  text="" fontSize=18
+            - TextScore  size=130x22  text="" fontSize=18
+            - TextWinGold  size=130x22  text="" fontSize=18
+          - Player04  size=220x82
+            - HeadTexture  size=82x82  raw=1
+            - TextName  size=130x22  text="" fontSize=18
+            - TextScore  size=130x22  text="" fontSize=18
+            - TextWinGold  size=130x22  text="" fontSize=18
+          - BtnPlayback  size=130x45  img=BtnPlayback type=Simple
+  - DlgRule [inactive]  size=0x0  img=(null) type=Sliced
+    - Frame  size=1155x598  raw=1
+      - Bottom  size=1080x480  img=common_bg type=Sliced
+        - ScrollView  size=-20x-20  img=(null) type=Simple
+          - Viewport  size=0x0
+            - Content  size=0x1996
+              - Rule1  size=601x927  raw=1
+              - Rule2  size=959x1069  raw=1
+      - BtnClose  size=60x60  img=BtnClose type=Simple
+
+### Assets/NiuMa/Resources/Prefabs/Game/Mahjong/Room.prefab
+- Room  size=0x0  raw=1
+  - Base  size=0x0
+    - Sounds  size=100x100
+      - SoundGame1  size=100x100
+      - SoundGame2  size=100x100
+      - SoundGame3  size=100x100
+      - SoundGame4  size=100x100
+      - SoundPhrase1  size=100x100
+      - SoundPhrase2  size=100x100
+      - SoundPhrase3  size=100x100
+      - SoundPhrase4  size=100x100
+      - SoundAlert  size=100x100
+    - RoomInfo  size=0x0
+      - FangHao  size=140x74  img=FangHao type=Sliced
+        - TextRoomID  size=120x28  text="ID:123456" fontSize=20
+        - TextTime  size=120x28  text="10-22 21:03" fontSize=20
+        - TextMode  size=168x28  text="扣钻，底注0.5金" fontSize=20
+        - TextWanFa  size=168x28  text="不可吃，不可放炮" fontSize=20
+      - TileLeft [inactive]  size=157x32  img=RoundLeft type=Simple
+        - Text1  size=50x32  text="剩余" fontSize=22
+        - Text2  size=30x32  text="张" fontSize=22
+        - TextTile  size=60x48  text="" fontSize=28
+      - SteeringWheel [inactive]  size=132x131  img=timer_bg type=Simple
+        - Arrow01 [inactive]  size=101x23  img=timer_arrow1 type=Simple
+        - Arrow02 [inactive]  size=23x101  img=timer_arrow2 type=Simple
+        - Arrow03 [inactive]  size=101x23  img=timer_arrow3 type=Simple
+        - Arrow04 [inactive]  size=23x101  img=timer_arrow4 type=Simple
+        - TextCountDown  size=56x34  text="" fontSize=0
+    - Tiles  size=0x0
+      - Seat1  size=0x0
+        - Played  size=0x0
+          - DownSouth1 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=53x72  img=tong9 type=Simple
+          - DownSouth2 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=55x74  img=zi1 type=Simple
+          - DownSouth3 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=50x52  img=zi3 type=Simple
+          - DownSouth4 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=49x75  img=wan6 type=Simple
+          - DownSouth5 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=47x73  img=wan8 type=Simple
+          - DownSouth6 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=53x72  img=zi5 type=Simple
+          - DownSouth7 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=47x74  img=zi7 type=Simple
+          - DownSouth8 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=46x73  img=wan2 type=Simple
+          - DownSouth9 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=46x73  img=wan4 type=Simple
+          - DownSouth10 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=47x49  img=tong1 type=Simple
+          - DownSouth11 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=13x70  img=tiao2 type=Simple
+          - DownSouth12 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=30x66  img=tong2 type=Simple
+        - Down  size=0x0
+          - Down1 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=30x66  img=tong2 type=Simple
+          - Down2 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=30x66  img=tong2 type=Simple
+          - Down3 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=30x66  img=tong2 type=Simple
+          - Down4 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=30x66  img=tong2 type=Simple
+          - Hide1 [inactive]  size=84x120  img=down_hide_bt type=Simple
+          - Hide2 [inactive]  size=84x120  img=down_hide_bt type=Simple
+          - Hide3 [inactive]  size=84x120  img=down_hide_bt type=Simple
+          - Down5 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=30x66  img=tong2 type=Simple
+        - Hand  size=0x0
+          - HandTileSouth0 [inactive]  size=84x120  img=hand_bottom type=Simple
+            - Tile  size=47x74  img=zi7 type=Simple
+          - HandTileSouth1 [inactive]  size=84x120  img=hand_bottom type=Simple
+            - Tile  size=47x76  img=wan9 type=Simple
+          - HandTileSouth2 [inactive]  size=84x120  img=hand_bottom type=Simple
+            - Tile  size=47x73  img=wan8 type=Simple
+          - HandTileSouth3 [inactive]  size=84x120  img=hand_bottom type=Simple
+            - Tile  size=52x81  img=wan7 type=Simple
+          - HandTileSouth4 [inactive]  size=84x120  img=hand_bottom type=Simple
+            - Tile  size=52x76  img=tong7 type=Simple
+          - HandTileSouth5 [inactive]  size=84x120  img=hand_bottom type=Simple
+            - Tile  size=39x72  img=tong6 type=Simple
+          - HandTileSouth6 [inactive]  size=84x120  img=hand_bottom type=Simple
+            - Tile  size=47x62  img=tong5 type=Simple
+          - HandTileSouth7 [inactive]  size=84x120  img=hand_bottom type=Simple
+            - Tile  size=43x75  img=tiao8 type=Simple
+          - HandTileSouth8 [inactive]  size=84x120  img=hand_bottom type=Simple
+            - Tile  size=41x74  img=tiao7 type=Simple
+          - HandTileSouth9 [inactive]  size=84x120  img=hand_bottom type=Simple
+            - Tile  size=45x72  img=tiao6 type=Simple
+          - HandTileSouth [inactive]  size=84x120  img=hand_bottom type=Simple
+            - Tile  size=58x58  img=zi6 type=Simple
+          - HandTileSouth11 [inactive]  size=84x120  img=hand_bottom type=Simple
+            - Tile  size=46x57  img=zi2 type=Simple
+          - HandTileSouth12 [inactive]  size=84x120  img=hand_bottom type=Simple
+            - Tile  size=13x70  img=tiao2 type=Simple
+          - HandTileSouth13 [inactive]  size=84x120  img=hand_bottom type=Simple
+            - Tile  size=55x77  img=tiao1 type=Simple
+      - Seat2  size=0x0
+        - Played  size=0x0
+          - DownEast [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=55x77  img=tiao1 type=Simple
+          - DownEast1 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=41x74  img=tiao7 type=Simple
+          - DownEast2 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=55x77  img=tiao1 type=Simple
+          - DownEast4 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=55x77  img=tiao1 type=Simple
+          - DownEast5 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=55x77  img=tiao1 type=Simple
+          - DownEast6 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=55x77  img=tiao1 type=Simple
+          - DownEast7 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=55x77  img=tiao1 type=Simple
+          - DownEast8 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=55x77  img=tiao1 type=Simple
+          - DownEast9 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=55x77  img=tiao1 type=Simple
+          - DownEast10 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=55x77  img=tiao1 type=Simple
+          - DownEast11 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=55x77  img=tiao1 type=Simple
+        - Hand  size=0x0
+          - HandEast1 [inactive]  size=28x72  img=hand_right type=Simple
+          - HandRight2 [inactive]  size=28x72  img=hand_right type=Simple
+          - HandRight3 [inactive]  size=28x72  img=hand_right type=Simple
+          - HandRight4 [inactive]  size=28x72  img=hand_right type=Simple
+          - HandRight5 [inactive]  size=28x72  img=hand_right type=Simple
+          - HandRight6 [inactive]  size=28x72  img=hand_right type=Simple
+          - HandRight7 [inactive]  size=28x72  img=hand_right type=Simple
+          - HandRight8 [inactive]  size=28x72  img=hand_right type=Simple
+          - HandRight9 [inactive]  size=28x72  img=hand_right type=Simple
+          - HandRight10 [inactive]  size=28x72  img=hand_right type=Simple
+          - HandRight11 [inactive]  size=28x72  img=hand_right type=Simple
+          - HandRight12 [inactive]  size=28x72  img=hand_right type=Simple
+          - HandRight13 [inactive]  size=28x72  img=hand_right type=Simple
+          - HandRight14 [inactive]  size=28x72  img=hand_right type=Simple
+        - Down  size=0x0
+          - DownEast0 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=55x77  img=tiao1 type=Simple
+          - DownEast1 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=55x77  img=tiao1 type=Simple
+          - DownEast2 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=55x77  img=tiao1 type=Simple
+          - DownEast3 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=55x77  img=tiao1 type=Simple
+          - DownEast4 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=55x77  img=tiao1 type=Simple
+          - DownEast5 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=55x77  img=tiao1 type=Simple
+          - DownEast6 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=55x77  img=tiao1 type=Simple
+          - HideEast [inactive]  size=116x98  img=down_hide_right type=Simple
+      - Seat3  size=0x0
+        - Hand  size=0x0
+          - HandNorth1 [inactive]  size=56x80  img=hand_top type=Simple
+          - HandNorth2 [inactive]  size=56x80  img=hand_top type=Simple
+          - HandNorth3 [inactive]  size=56x80  img=hand_top type=Simple
+          - HandNorth4 [inactive]  size=56x80  img=hand_top type=Simple
+          - HandNorth5 [inactive]  size=56x80  img=hand_top type=Simple
+          - HandNorth6 [inactive]  size=56x80  img=hand_top type=Simple
+          - HandNorth7 [inactive]  size=56x80  img=hand_top type=Simple
+          - HandNorth8 [inactive]  size=56x80  img=hand_top type=Simple
+          - HandNorth9 [inactive]  size=56x80  img=hand_top type=Simple
+          - HandNorth10 [inactive]  size=56x80  img=hand_top type=Simple
+          - HandNorth11 [inactive]  size=56x80  img=hand_top type=Simple
+          - HandNorth12 [inactive]  size=56x80  img=hand_top type=Simple
+          - HandNorth13 [inactive]  size=56x80  img=hand_top type=Simple
+          - HandNorth14 [inactive]  size=56x80  img=hand_top type=Simple
+        - Down  size=0x0
+          - Down1 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=30x66  img=tong2 type=Simple
+          - Down2 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=30x66  img=tong2 type=Simple
+          - Down3 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=30x66  img=tong2 type=Simple
+          - Down4 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=30x66  img=tong2 type=Simple
+          - Down5 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=30x66  img=tong2 type=Simple
+          - Down6 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=30x66  img=tong2 type=Simple
+          - Down7 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=30x66  img=tong2 type=Simple
+          - Hide1 [inactive]  size=84x120  img=down_hide_bt type=Simple
+        - Played  size=0x0
+          - DownSouth2 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=58x58  img=zi6 type=Simple
+          - DownSouth13 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=41x71  img=tiao4 type=Simple
+          - DownSouth1 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=52x81  img=wan7 type=Simple
+          - DownSouth3 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=52x81  img=wan7 type=Simple
+          - DownSouth4 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=39x73  img=tong8 type=Simple
+          - DownSouth5 [inactive]  size=84x120  img=down_show_bt type=Simple
+            - Tile  size=47x49  img=tong1 type=Simple
+      - Seat4  size=0x0
+        - Played  size=0x0
+          - DownWest1 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=47x67  img=wan1 type=Simple
+          - DownWest2 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=39x73  img=tong8 type=Simple
+          - DownWest3 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=43x75  img=tiao8 type=Simple
+          - DownWest9 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=53x72  img=tong9 type=Simple
+          - DownWest10 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=48x71  img=tiao5 type=Simple
+          - DownWest19 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=51x72  img=tiao3 type=Simple
+        - Down  size=0x0
+          - DownWest1 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=47x67  img=wan1 type=Simple
+          - DownWest2 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=47x67  img=wan1 type=Simple
+          - DownWest3 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=47x67  img=wan1 type=Simple
+          - DownWest4 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=47x67  img=wan1 type=Simple
+          - DownWest5 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=47x67  img=wan1 type=Simple
+          - DownWest6 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=47x67  img=wan1 type=Simple
+          - DownWest7 [inactive]  size=116x98  img=down_show_lr type=Simple
+            - Tile  size=47x67  img=wan1 type=Simple
+          - HideWest [inactive]  size=116x98  img=down_hide_left type=Simple
+        - Hand  size=0x0
+          - HandWest14 [inactive]  size=28x72  img=hand_left type=Simple
+          - HandWest13 [inactive]  size=28x72  img=hand_left type=Simple
+          - HandWest12 [inactive]  size=28x72  img=hand_left type=Simple
+          - HandWest11 [inactive]  size=28x72  img=hand_left type=Simple
+          - HandWest10 [inactive]  size=28x72  img=hand_left type=Simple
+          - HandWest9 [inactive]  size=28x72  img=hand_left type=Simple
+          - HandWest8 [inactive]  size=28x72  img=hand_left type=Simple
+          - HandWest7 [inactive]  size=28x72  img=hand_left type=Simple
+          - HandWest6 [inactive]  size=28x72  img=hand_left type=Simple
+          - HandWest5 [inactive]  size=28x72  img=hand_left type=Simple
+          - HandWest4 [inactive]  size=28x72  img=hand_left type=Simple
+          - HandWest3 [inactive]  size=28x72  img=hand_left type=Simple
+          - HandWest2 [inactive]  size=28x72  img=hand_left type=Simple
+          - HandWest1 [inactive]  size=28x72  img=hand_left type=Simple
+      - Pointer [inactive]  size=36x52  img=pointer_1 type=Simple
+    - Buttons  size=0x0
+      - BtnPrepare [inactive]  size=186x70  img=BtnPrepare type=Simple
+      - BtnSetting  size=84x84  img=BtnSetting type=Simple
+      - BtnLocation  size=84x86  img=BtnLocation type=Simple
+      - BtnChat  size=84x84  img=BtnChat type=Simple
+      - BtnYuYin  size=120x120  img=(null) type=Simple
+        - Image  size=84x84  img=BtnYuYin type=Simple
+      - BtnActionGuo [inactive]  size=127x112  img=BtnGuo type=Simple
+      - BtnActionChi [inactive]  size=127x112  img=BtnChi type=Simple
+      - BtnActionPeng [inactive]  size=127x112  img=BtnPeng type=Simple
+      - BtnActionGang [inactive]  size=127x112  img=BtnGang type=Simple
+      - BtnActionHu [inactive]  size=127x112  img=BtnHu type=Simple
+      - Stopwatch [inactive]  size=101x102  img=Record1 type=Simple
+        - Progress  size=99x99  img=Record2 type=Filled
+        - Second  size=60x36  text="" fontSize=0
+        - Zhu  size=160x24  text="手指滑开取消录音" fontSize=20
+      - ActionOptionMenu [inactive]  size=112x92  img=ActionOptionBg type=Sliced
+      - PlayTile01  size=106x144  img=PlayTile type=Simple
+        - Tile  size=84x120  img=down_show_bt type=Simple
+          - Tile  size=30x66  img=tong2 type=Simple
+      - PlayTile02  size=106x144  img=PlayTile type=Simple
+        - Tile  size=84x120  img=down_show_bt type=Simple
+          - Tile  size=47x67  img=wan1 type=Simple
+      - PlayTile03  size=106x144  img=PlayTile type=Simple
+        - Tile  size=84x120  img=down_show_bt type=Simple
+          - Tile  size=46x52  img=zi4 type=Simple
+      - PlayTile04  size=106x144  img=PlayTile type=Simple
+        - Tile  size=84x120  img=down_show_bt type=Simple
+          - Tile  size=58x58  img=zi6 type=Simple
+      - LiuJu [inactive]  size=182x97  img=LiuJu type=Simple
+      - TingPai [inactive]  size=60x92  img=TingPaiBg type=Sliced
+        - Hu  size=42x46  img=Hu type=Simple
+      - MoPai [inactive]  size=220x150  img=ActionOptionBg type=Sliced
+        - TextTitle  size=180x26  text="下一次摸起的牌:" fontSize=24
+        - InputField  size=160x42  img=InputFieldBackground type=Sliced
+          - Text  size=-20x-11  text="" fontSize=24
+        - BtnOk  size=133x46  img=BtnOk type=Simple
+      - Playback [inactive]  size=509x124  img=playback_bg type=Simple
+        - BtnSpeedDown  size=57x49  img=BtnSpeedDown type=Simple
+        - GraySpeedDown [inactive]  size=57x49  img=GraySpeedDown type=Simple
+        - BtnPause  size=48x61  img=BtnPause type=Simple
+        - BtnPlay [inactive]  size=58x58  img=BtnPlay type=Simple
+        - BtnSpeedUp  size=57x48  img=BtnSpeedUp type=Simple
+        - GraySpeedUp [inactive]  size=57x48  img=GraySpeedUp type=Simple
+        - BtnExit  size=58x54  img=BtnPlaybackExit type=Simple
+        - TextPercent  size=160x34  text="" fontSize=28
+        - TextSpeed [inactive]  size=160x34  text="" fontSize=28
+    - Players  size=0x0
+      - Player01 [inactive]  size=160x160
+        - HeadFrame  size=92x92  img=HeadFrame type=Simple
+          - HeadTexture  size=-8x-10  raw=1
+        - TextName  size=160x24  text="aaaaa" fontSize=20
+        - Score  size=140x28  img=score_bg type=Sliced
+          - Gold  size=30x30  img=Gold type=Simple
+          - TextScore  size=100x28  text="" fontSize=20
+        - Diamond  size=140x28  img=score_bg type=Sliced
+          - Diamond  size=30x26  img=Diamond type=Simple
+          - TextDiamond  size=100x28  text="0" fontSize=20
+        - Ready [inactive]  size=80x80  img=Ready type=Simple
+        - LiXian [inactive]  size=63x41  img=LiXian type=Simple
+        - Banker [inactive]  size=48x49  img=Banker type=Simple
+        - ChatText [inactive]  size=120x46  img=ChatBottomLeft type=Sliced
+          - Text  size=312x26  text="" fontSize=22
+        - ChatEmoji [inactive]  size=100x100  img=(null) type=Sliced
+        - ChatTalk [inactive]  size=83x50  img=lucency type=Simple
+      - Player02 [inactive]  size=161x160
+        - HeadFrame  size=92x92  img=HeadFrame type=Simple
+          - HeadTexture  size=-8x-10  raw=1
+        - TextName  size=160x24  text="" fontSize=20
+        - Score  size=140x28  img=score_bg type=Sliced
+          - Gold  size=30x30  img=Gold type=Simple
+          - TextScore  size=100x28  text="" fontSize=20
+        - Ready [inactive]  size=80x80  img=Ready type=Simple
+        - Banker [inactive]  size=48x49  img=Banker type=Simple
+        - LiXian [inactive]  size=63x41  img=LiXian type=Simple
+        - ChatText [inactive]  size=120x46  img=ChatBottomRight type=Sliced
+          - Text  size=312x26  text="" fontSize=22
+        - ChatEmoji [inactive]  size=100x100  img=(null) type=Sliced
+        - ChatTalk [inactive]  size=83x50  img=lucency type=Simple
+      - Player03 [inactive]  size=160x161
+        - HeadFrame  size=92x92  img=HeadFrame type=Simple
+          - HeadTexture  size=-8x-10  raw=1
+        - TextName  size=160x24  text="" fontSize=20
+        - Score  size=140x28  img=score_bg type=Sliced
+          - Gold  size=30x30  img=Gold type=Simple
+          - TextScore  size=100x28  text="" fontSize=20
+        - Ready [inactive]  size=80x80  img=Ready type=Simple
+        - Banker [inactive]  size=48x49  img=Banker type=Simple
+        - LiXian [inactive]  size=63x41  img=LiXian type=Simple
+        - ChatText [inactive]  size=120x46  img=ChatBottomLeft type=Sliced
+          - Text  size=312x26  text="" fontSize=22
+        - ChatEmoji [inactive]  size=100x100  img=(null) type=Sliced
+        - ChatTalk [inactive]  size=83x50  img=lucency type=Simple
+      - Player04 [inactive]  size=160x160
+        - HeadFrame  size=92x92  img=HeadFrame type=Simple
+          - HeadTexture  size=-8x-10  raw=1
+        - TextName  size=160x24  text="" fontSize=20
+        - Score  size=140x28  img=score_bg type=Sliced
+          - Gold  size=30x30  img=Gold type=Simple
+          - TextScore  size=100x28  text="" fontSize=20
+        - Ready [inactive]  size=80x80  img=Ready type=Simple
+        - Banker [inactive]  size=48x49  img=Banker type=Simple
+        - LiXian [inactive]  size=63x41  img=LiXian type=Simple
+        - ChatText [inactive]  size=120x46  img=ChatBottomLeft type=Sliced
+          - Text  size=312x26  text="" fontSize=22
+        - ChatEmoji [inactive]  size=100x100  img=(null) type=Sliced
+        - ChatTalk [inactive]  size=83x50  img=lucency type=Simple
+    - Effects  size=0x0
+  - Popup  size=0x0
+    - DlgPlayerInfo  size=0x0  img=(null) type=Sliced
+      - Frame  size=600x380  raw=1
+        - HeadFrame  size=149x149  img=head_kuang type=Simple
+          - HeadTexture  size=132x132  raw=1
+        - Female [inactive]  size=40x40  img=Female type=Simple
+        - Male [inactive]  size=40x40  img=Male type=Simple
+        - TextName  size=200x34  text="无敌牛牛哥" fontSize=28
+        - TextID1  size=30x26  text="ID:" fontSize=22
+        - TextIP1  size=30x26  text="IP:" fontSize=22
+        - TextID  size=120x26  text="88888888" fontSize=22
+        - TextIP  size=170x26  text="192.168.0.1" fontSize=22
+        - TextAddress  size=360x60  text="未知位置，可能是未启用定位授权" fontSize=22
+        - Item1  size=116x113  img=item_bg type=Simple
+          - Image  size=80x77  img=animation0 type=Simple
+        - Item2  size=116x113  img=item_bg type=Simple
+          - Image  size=63x74  img=animation1 type=Simple
+        - Item3  size=116x113  img=item_bg type=Simple
+          - Image  size=55x71  img=animation2 type=Simple
+        - Item4  size=116x113  img=item_bg type=Simple
+          - Image  size=53x77  img=animation3 type=Simple
+    - DlgChat [inactive]  size=0x0  img=(null) type=Sliced
+      - Frame  size=1156x600  raw=1
+        - EmojiList  size=400x400  img=common_bg type=Sliced
+          - Viewport  size=-16x-16
+            - Content  size=0x1160
+              - Emoji01  size=111x111  img=emoji_item_bg type=Simple
+                - Face  size=100x100  img=im0_0 type=Simple
+              - Emoji02  size=111x111  img=emoji_item_bg type=Simple
+                - Face  size=100x100  img=im1_0 type=Simple
+              - Emoji03  size=111x111  img=emoji_item_bg type=Simple
+                - Face  size=100x100  img=im2_0 type=Simple
+              - Emoji04  size=111x111  img=emoji_item_bg type=Simple
+                - Face  size=100x100  img=im3_0 type=Simple
+              - Emoji05  size=111x111  img=emoji_item_bg type=Simple
+                - Face  size=100x100  img=im4_0 type=Simple
+              - Emoji06  size=111x111  img=emoji_item_bg type=Simple
+                - Face  size=100x100  img=im5_0 type=Simple
+              - Emoji07  size=111x111  img=emoji_item_bg type=Simple
+                - Face  size=100x100  img=im6_0 type=Simple
+              - Emoji08  size=111x111  img=emoji_item_bg type=Simple
+                - Face  size=100x100  img=im7_8 type=Simple
+              - Emoji09  size=111x111  img=emoji_item_bg type=Simple
+                - Face  size=100x100  img=im8_0 type=Simple
+              - Emoji10  size=111x111  img=emoji_item_bg type=Simple
+                - Face  size=100x100  img=im9_0 type=Simple
+              - Emoji11  size=111x111  img=emoji_item_bg type=Simple
+                - Face  size=100x100  img=im10_0 type=Simple
+              - Emoji12  size=111x111  img=emoji_item_bg type=Simple
+                - Face  size=100x100  img=im11_0 type=Simple
+              - Emoji13  size=111x111  img=emoji_item_bg type=Simple
+                - Face  size=100x100  img=im12_0 type=Simple
+              - Emoji14  size=111x111  img=emoji_item_bg type=Simple
+                - Face  size=100x100  img=im13_0 type=Simple
+              - Emoji15  size=111x111  img=emoji_item_bg type=Simple
+                - Face  size=100x100  img=im14_0 type=Simple
+              - Emoji16  size=111x111  img=emoji_item_bg type=Simple
+                - Face  size=100x100  img=im15_0 type=Simple
+              - Emoji17  size=111x111  img=emoji_item_bg type=Simple
+                - Face  size=100x100  img=im16_0 type=Simple
+              - Emoji18  size=111x111  img=emoji_item_bg type=Simple
+                - Face  size=100x100  img=im17_0 type=Simple
+              - Emoji19  size=111x111  img=emoji_item_bg type=Simple
+                - Face  size=100x100  img=im18_0 type=Simple
+              - Emoji20  size=111x111  img=emoji_item_bg type=Simple
+                - Face  size=100x100  img=im19_0 type=Simple
+              - Emoji21  size=111x111  img=emoji_item_bg type=Simple
+                - Face  size=100x100  img=im20_0 type=Simple
+              - Emoji22  size=111x111  img=emoji_item_bg type=Simple
+                - Face  size=100x100  img=im21_0 type=Simple
+              - Emoji23  size=111x111  img=emoji_item_bg type=Simple
+                - Face  size=100x100  img=im22_0 type=Simple
+              - Emoji24  size=111x111  img=emoji_item_bg type=Simple
+                - Face  size=100x100  img=im23_0 type=Simple
+              - Emoji25  size=111x111  img=emoji_item_bg type=Simple
+                - Face  size=100x100  img=im24_0 type=Simple
+              - Emoji26  size=111x111  img=emoji_item_bg type=Simple
+                - Face  size=100x100  img=im25_0 type=Simple
+              - Emoji27  size=111x111  img=emoji_item_bg type=Simple
+                - Face  size=100x100  img=im26_0 type=Simple
+        - PhraseList  size=620x400  img=common_bg type=Sliced
+          - Viewport  size=-16x-16
+            - Content  size=0x504
+              - Phrase01  size=580x64  img=phrase_item_bg type=Sliced
+                - Text  size=560x36  text="快点出牌啊！" fontSize=30
+              - Phrase02  size=580x64  img=phrase_item_bg type=Sliced
+                - Text  size=560x36  text="你放炮，我不胡。" fontSize=30
+              - Phrase03  size=580x64  img=phrase_item_bg type=Sliced
+                - Text  size=560x36  text="哈哈，手气真好！" fontSize=30
+              - Phrase04  size=580x64  img=phrase_item_bg type=Sliced
+                - Text  size=560x36  text="不好意思，我有事要先走一步了。" fontSize=30
+              - Phrase05  size=580x64  img=phrase_item_bg type=Sliced
+                - Text  size=560x36  text="你的牌打得太好啦！" fontSize=30
+              - Phrase06  size=580x64  img=phrase_item_bg type=Sliced
+                - Text  size=560x36  text="大家好，很高兴见到各位！" fontSize=30
+              - Phrase07  size=580x64  img=phrase_item_bg type=Sliced
+                - Text  size=560x36  text="怎么又断线了，网络怎么这么差呀！" fontSize=30
+        - BtnClose  size=60x60  img=BtnClose type=Simple
+        - InputField  size=760x64  img=num_bg type=Sliced
+          - TextHint  size=240x34  text="请输入聊天信息" fontSize=28
+          - TextChat  size=720x34  text="" fontSize=28
+        - BtnChatSend  size=237x82  img=BtnChatSend type=Simple
+    - DlgJieSuan  size=0x0  img=(null) type=Sliced
+      - Frame  size=1091x667  raw=1
+        - TextRoomID  size=200x34  text="" fontSize=28
+        - TextDiZhu  size=200x34  text="" fontSize=28
+        - TextTime  size=200x34  text="" fontSize=28
+        - TextKick [inactive]  size=480x34  text="您因金币或钻石不足被请出当前游戏" fontSize=28
+        - Player01  size=1060x120  img=JieSuanBottom2 type=Sliced
+          - DianPao [inactive]  size=85x50  img=SealDianPao type=Simple
+          - FangPao [inactive]  size=85x50  img=SealFangPao type=Simple
+          - ZiMo [inactive]  size=85x50  img=SealZiMo type=Simple
+          - Banker [inactive]  size=48x49  img=Banker type=Simple
+          - TextName  size=200x34  text="" fontSize=28
+          - TextHu  size=460x34  text="" fontSize=28
+          - DeFen  size=70x34  text="得分" fontSize=28
+          - YingJin  size=70x34  text="赢金" fontSize=28
+          - TextScore  size=80x34  text="" fontSize=28
+          - TextWinGold  size=80x34  text="" fontSize=28
+          - Tiles  size=0x0
+          - Hu [inactive]  size=42x46  img=Hu type=Simple
+        - Player02  size=1060x120  img=JieSuanBottom2 type=Sliced
+          - DianPao [inactive]  size=85x50  img=SealDianPao type=Simple
+          - FangPao [inactive]  size=85x50  img=SealFangPao type=Simple
+          - ZiMo [inactive]  size=85x50  img=SealZiMo type=Simple
+          - Banker [inactive]  size=48x49  img=Banker type=Simple
+          - TextName  size=200x34  text="" fontSize=28
+          - TextHu  size=460x34  text="" fontSize=28
+          - DeFen  size=70x34  text="得分" fontSize=28
+          - YingJin  size=70x34  text="赢金" fontSize=28
+          - TextScore  size=80x34  text="" fontSize=28
+          - TextWinGold  size=80x34  text="" fontSize=28
+          - Tiles  size=0x0
+          - Hu [inactive]  size=42x46  img=Hu type=Simple
+        - Player03  size=1060x120  img=JieSuanBottom2 type=Sliced
+          - DianPao [inactive]  size=85x50  img=SealDianPao type=Simple
+          - FangPao [inactive]  size=85x50  img=SealFangPao type=Simple
+          - ZiMo [inactive]  size=85x50  img=SealZiMo type=Simple
+          - Banker [inactive]  size=48x49  img=Banker type=Simple
+          - TextName  size=200x34  text="" fontSize=28
+          - TextHu  size=460x34  text="" fontSize=28
+          - DeFen  size=70x34  text="得分" fontSize=28
+          - YingJin  size=70x34  text="赢金" fontSize=28
+          - TextScore  size=80x34  text="" fontSize=28
+          - TextWinGold  size=80x34  text="" fontSize=28
+          - Tiles  size=0x0
+          - Hu [inactive]  size=42x46  img=Hu type=Simple
+        - Player04  size=1060x120  img=JieSuanBottom2 type=Sliced
+          - DianPao [inactive]  size=85x50  img=SealDianPao type=Simple
+          - FangPao [inactive]  size=85x50  img=SealFangPao type=Simple
+          - ZiMo [inactive]  size=85x50  img=SealZiMo type=Simple
+          - Banker [inactive]  size=48x49  img=Banker type=Simple
+          - TextName  size=200x34  text="" fontSize=28
+          - TextHu  size=460x34  text="" fontSize=28
+          - DeFen  size=70x34  text="得分" fontSize=28
+          - YingJin  size=70x34  text="赢金" fontSize=28
+          - TextScore  size=80x34  text="" fontSize=28
+          - TextWinGold  size=80x34  text="" fontSize=28
+          - Tiles  size=0x0
+          - Hu [inactive]  size=42x46  img=Hu type=Simple
+        - BtnNextRound  size=208x72  img=BtnNextRound type=Simple
+        - BtnExitRoom  size=208x72  img=BtnExitRoom type=Simple
+    - DlgLocation  size=0x0  img=(null) type=Sliced
+      - Frame  size=880x620  img=common_bg type=Sliced
+        - EmptyMap  size=840x468  raw=1
+          - Ren3 [inactive]  size=0x0
+            - Player1  size=36x48  img=Localizer1 type=Simple
+            - Player2  size=36x48  img=Localizer1 type=Simple
+            - Player3  size=36x48  img=Localizer2 type=Simple
+            - TextName1  size=240x28  text="" fontSize=24
+            - TextName2  size=240x28  text="" fontSize=24
+            - TextName3  size=240x28  text="" fontSize=24
+            - TextIP1  size=240x28  text="" fontSize=24
+            - TextIP2  size=240x28  text="" fontSize=24
+            - TextIP3  size=240x28  text="" fontSize=24
+            - TextDist12  size=120x28  text="" fontSize=24
+            - TextDist13  size=120x28  text="" fontSize=24
+            - TextDist23  size=120x28  text="" fontSize=24
+            - Line12  size=468x12  img=MeasureLine1 type=Simple
+            - Line13  size=304x12  img=MeasureLine2 type=Simple
+            - Line23  size=304x12  img=MeasureLine2 type=Simple
+          - Ren4  size=0x0
+            - Player1  size=36x48  img=Localizer1 type=Simple
+            - Player2  size=36x48  img=Localizer2 type=Simple
+            - Player3  size=36x48  img=Localizer2 type=Simple
+            - Player4  size=36x48  img=Localizer2 type=Simple
+            - TextName1  size=240x28  text="" fontSize=24
+            - TextName2  size=240x28  text="" fontSize=24
+            - TextName3  size=240x28  text="" fontSize=24
+            - TextName4  size=240x28  text="" fontSize=24
+            - TextIP1  size=240x28  text="" fontSize=24
+            - TextIP2  size=240x28  text="" fontSize=24
+            - TextIP3  size=240x28  text="" fontSize=24
+            - TextIP4  size=240x28  text="" fontSize=24
+            - TextDist12  size=120x28  text="" fontSize=24
+            - TextDist13  size=120x28  text="
+" fontSize=24
+            - TextDist14  size=120x28  text="
+" fontSize=24
+            - TextDist23  size=120x28  text="
+" fontSize=24
+            - TextDist24  size=120x28  text="
+" fontSize=24
+            - TextDist34  size=120x28  text="
+" fontSize=24
+            - Line12  size=468x12  img=MeasureLine1 type=Simple
+            - Line13  size=12x210  img=MeasureLine3 type=Simple
+            - Line14  size=540x12  img=MeasureLine4 type=Simple
+            - Line23  size=540x12  img=MeasureLine4 type=Simple
+            - Line24  size=12x210  img=MeasureLine3 type=Simple
+            - Line34  size=468x12  img=MeasureLine1 type=Simple
+          - RedLine  size=25x10  img=MeasureLine5 type=Simple
+          - Text100M  size=120x26  text="小于100米" fontSize=22
+        - TextZhu  size=720x100  text="为了玩家在娱乐的同时更好地交友特加入定位功能
+注：1.定位功能可能存在偏差，不保证百分百准确，仅作参考
+2.玩家在楼上楼下等特殊情况可能无法准确显示实际距离" fontSize=24
+        - BtnGoOn [inactive]  size=186x70  img=BtnGoOn type=Simple
+        - BtnLeave [inactive]  size=215x70  img=BtnLeave type=Simple
+        - BtnClose  size=60x60  img=BtnClose type=Simple
+    - DlgSetting  size=0x0  img=(null) type=Sliced
+      - Frame  size=696x556  raw=1
+        - BtnClose  size=60x60  img=BtnClose type=Simple
+        - TextYinXiao  size=120x50  text="音效:" fontSize=42
+        - TextYinYue  size=120x50  text="音乐:" fontSize=42
+        - VolumeSoundMin  size=52x40  img=VolumeMin type=Simple
+        - VolumeSoundMax  size=56x44  img=VolumeMax type=Simple
+        - VolumeMusicMin  size=52x40  img=VolumeMin type=Simple
+        - VolumeMusicMax  size=56x44  img=VolumeMax type=Simple
+        - SliderSound  size=340x35  img=VolumeBg type=Simple
+          - FillArea  size=0x0
+            - Fill  size=0x0  img=VolumeBar type=Sliced
+          - ThumbArea  size=-20x10
+            - Thumb  size=67x-2  img=Thumb type=Simple
+        - SliderMusic  size=340x35  img=VolumeBg type=Simple
+          - FillArea  size=0x0
+            - Fill  size=0x0  img=VolumeBar type=Sliced
+          - ThumbArea  size=-20x10
+            - Thumb  size=67x-2  img=Thumb type=Simple
+        - BtnExitRoom  size=237x82  img=BtnExitRoom type=Simple
+    - DlgDisband  size=0x0  img=(null) type=Sliced
+      - Frame  size=760x420  raw=1
+        - TextDescription  size=660x110  text="" fontSize=28
+        - TextPlayer01  size=200x34  text="" fontSize=28
+        - TextPlayer02  size=200x34  text="" fontSize=28
+        - TextPlayer03  size=200x34  text="" fontSize=28
+        - TextAgree01  size=200x34  text="" fontSize=28
+        - TextAgree02  size=200x34  text="" fontSize=28
+        - TextAgree03  size=200x34  text="" fontSize=28
+        - TextCountDown  size=120x48  text="" fontSize=46
+        - BtnAgree  size=160x82  img=BtnOk type=Simple
+        - BtnAgree1 [inactive]  size=160x82  img=BtnAgree1 type=Simple
+        - BtnDisagree  size=160x82  img=BtnCancle type=Simple
+        - BtnDisagree1 [inactive]  size=160x82  img=BtnDisagree1 type=Simple
+
+### 缺失: Assets/NiuMa/Resources/Prefabs/Game/Niu100/Hall.prefab
+### 缺失: Assets/NiuMa/Resources/Prefabs/Game/Niu100/Room.prefab
