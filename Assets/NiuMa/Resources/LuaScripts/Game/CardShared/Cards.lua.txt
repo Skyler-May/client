@@ -164,19 +164,17 @@ function _module.ApplyCard(go, cardId)
 end
 
 --- 把一张麻将牌显示到节点上
+-- 说明：MahjongTiles/*.png 是透明底字形，实测在 WebGL 下贴到 Image 上不显示
+-- （节点、sprite、尺寸都正常，但屏幕上无像素），先用文字牌面兜底：
+-- 牌模板底下已垫白色牌背，黑色文字能清楚显示「5万/3条/东」。
+local FORCE_TILE_TEXT = true;
+
 function _module.ApplyTile(go, tile)
-    local sp = _module.TileSprite(tile);
-    if (_module._tileInfoLogged ~= true) then
-        _module._tileInfoLogged = true;
-        local img = go:GetComponent(typeof(CS.UnityEngine.UI.Image));
-        local childT = go.transform:Find("Text");
-        print("[Cards] tile=" .. tostring(tile) .. " sprite=" .. tostring(sp ~= nil)
-            .. " img=" .. tostring(img ~= nil)
-            .. " text=" .. tostring(childT ~= nil)
-            .. " size=" .. tostring(img ~= nil and img.rectTransform.rect.width or -1)
-            .. "x" .. tostring(img ~= nil and img.rectTransform.rect.height or -1)
-            .. " active=" .. tostring(go.activeSelf));
+    if (FORCE_TILE_TEXT) then
+        applySprite(go, nil, _module.TileText(tile));
+        return;
     end
+    local sp = _module.TileSprite(tile);
     applySprite(go, sp, _module.TileText(tile));
 end
 

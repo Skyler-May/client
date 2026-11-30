@@ -130,11 +130,25 @@ namespace NiuMa.EditorTools
                 tpl.transform.SetParent(hand.transform, false);
                 var tplRt = tpl.GetComponent<RectTransform>();
                 tplRt.sizeDelta = new Vector2(CardW, CardH);
+
+                // 白色牌背底：麻将牌面素材（Tiles/*）是透明底的字形，
+                // 没有底色在红桌面上几乎看不见，所以每张牌底下垫一层白底。
+                var tplBg = new GameObject("Bg", typeof(RectTransform));
+                tplBg.transform.SetParent(tpl.transform, false);
+                var tplBgRt = tplBg.GetComponent<RectTransform>();
+                Stretch(tplBgRt);
+                var tplBgImg = tplBg.AddComponent<Image>();
+                var whiteSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/NiuMa/Game/Common/ui_white.png");
+                if (whiteSprite != null) tplBgImg.sprite = whiteSprite;
+                tplBgImg.color = new Color(1f, 1f, 1f, 0.97f);
+                tplBgImg.raycastTarget = false;
+                tplBg.transform.SetAsFirstSibling();
+
                 var tplImg = tpl.AddComponent<Image>();
                 tplImg.sprite = cardBack;
                 tplImg.preserveAspect = true;
                 tplImg.raycastTarget = false;
-                var lbl = MakeText("Text", tpl.transform, font, "", 26, Color.white);
+                var lbl = MakeText("Text", tpl.transform, font, "", 26, Color.black);
                 Stretch(lbl.GetComponent<RectTransform>());
                 tpl.SetActive(false);
 
