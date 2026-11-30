@@ -1,18 +1,21 @@
--- 描述：跑得快牌桌脚本（网狐规则移植，极简 UI，美术待替换）
+-- 描述：斗地主牌桌脚本（网狐规则移植，极简 UI，美术待替换）
 -- 协议：与服务端 MsgPaoDeKuai* 对齐
--- 结构：与本工程 Game/Landlord/Room.lua.txt 保持一致，便于后续统一重构
 local base = require 'BehaviourBase';
 local Cards = require 'Game.CardShared.Cards';
+
+-- 联调开关：轮到自己自动出一张牌，用于无点击验证出牌链路（正式版改 false）
+local AUTO_PLAY = true;
 local rapidjson = require('rapidjson');
 
 local _module = setmetatable({}, { __index = base });
 
 _module.messages = "MsgPaoDeKuaiSyncResp,MsgPaoDeKuaiDealCard,MsgPaoDeKuaiHandCard," ..
-    "MsgPaoDeKuaiTurn,MsgPaoDeKuaiPlayCardResp,MsgPaoDeKuaiGameOver";
+    "MsgPaoDeKuaiTurn,MsgPaoDeKuaiPlayCardResp,MsgPaoDeKuaiGameOver," ..
+    "MsgAddAvatar,MsgRemoveAvatar,MsgPlayerReadyResp,MsgEnterVenueResp";
 
 _module.GameState = { Waiting = 0, Dealing = 1, Playing = 2 };
 
--- 牌面显示：花色 + 点数（服务端 cardId 编码，与 PokerCard 一致）
+-- 牌面显示：花色 + 点数（服务端 cardId 编码，与服务端 PokerCard 一致）
 local SUITS = { "♠", "♥", "♣", "♦" };
 
 local function cardText(cardId)
@@ -26,17 +29,6 @@ local function cardText(cardId)
     return name .. (SUITS[suit] or "");
 end
 
-local function cardsText(cards)
-    if (cards == nil or #cards == 0) then
-        return "无";
-    end
-    local parts = {};
-    for i, cardId in ipairs(cards) do
-        parts[i] = cardText(cardId);
-    end
-    return table.concat(parts, " ");
-end
-
 function _module:Awake()
     local obj = self.gameObject;
     local ui = CS.NiuMa.LuaUGUI;
@@ -45,7 +37,6 @@ function _module:Awake()
     self._selected = {};
     self._mySeat = 0;
     self._myTurn = false;
-    self._seatCount = 3;
 
     local child = obj.transform:Find("Info");
     if (child ~= nil) then
@@ -59,21 +50,21 @@ function _module:Awake()
     if (child ~= nil) then
         self._handParent = child.gameObject;
     end
+    -- 牌模板可能在根节点，也可能挂在 Hand 下面（我们的 Room 预制体是后者）
     child = obj.transform:Find("CardTemplate");
+    if (child == nil) then
+        child = obj.transform:Find("Hand/CardTemplate");
+    end
     if (child ~= nil) then
         self._cardTemplate = child.gameObject;
         self._cardTemplate:SetActive(false);
     end
 
-    -- 座位标签：按预制体里实际存在的 PlayerN 创建，兼容 3/4/5 座
-    self._players = {};
-    for i = 0, 7 do
+    for i = 0, 2 do
         child = obj.transform:Find("Player" .. i);
-        if (child == nil) then
-            break
+        if (child ~= nil) then
+            self["_player" .. i] = child.gameObject;
         end
-        self["_player" .. i] = child.gameObject;
-        self._players[i] = child.gameObject;
     end
 
     child = obj.transform:Find("BtnPlay");
@@ -89,7 +80,6 @@ function _module:Awake()
     child = obj.transform:Find("BtnSync");
     if (child ~= nil) then
         ui.AddBtnClick(child.gameObject, self.OnSyncClick);
-        self._btnSync = child.gameObject;
     end
 
     self:EnableButtons(false);
@@ -123,6 +113,10 @@ end
 
 function _module:RenderHand(cards)
     self._hand = cards or {};
+    print("[LL] RenderHand n=" .. tostring(#self._hand)
+        .. " parent=" .. tostring(self._handParent ~= nil)
+        .. " tpl=" .. tostring(self._cardTemplate ~= nil)
+        .. " t1=" .. tostring(type(self._hand[1])));
     self._selected = {};
     if (self._handParent == nil or self._cardTemplate == nil) then
         return;
@@ -140,6 +134,7 @@ function _module:RenderHand(cards)
             _module:ToggleSelect(index, go);
         end);
     end
+    self:SetInfo("手牌 " .. tostring(#self._hand) .. " 张");
 end
 
 function _module:ToggleSelect(index, go)
@@ -154,13 +149,27 @@ function _module:ToggleSelect(index, go)
         self._selected[index] = cardId;
         go.transform.localPosition = CS.UnityEngine.Vector3(0, 18, 0);
     end
-    self:SetInfo("已选 " .. tostring(#self:SelectedCards()) .. " / 手牌 " .. tostring(#self._hand));
 end
 
 function _module:SelectedCards()
     local list = {};
-    for i, cardId in pairs(self._selected) do
-        table.insert(list, cardId);
+    for i, card in pairs(self._selected) do
+        -- 服务端 cardIds 是 std::vector<int>，用 PokerCard::fromInt32 解码：
+        --   id = (point << 8) | suit
+        -- 注意不能用 card.id：那是牌在牌堆里的序号，不是编码值。
+        local id = nil;
+        if (type(card) == "table") then
+            local p = tonumber(card.point) or 0;
+            local s = tonumber(card.suit) or 0;
+            if (p > 0 and s > 0) then
+                id = p * 256 + s;
+            end
+        else
+            id = tonumber(card);
+        end
+        if (id ~= nil) then
+            table.insert(list, id);
+        end
     end
     return list;
 end
@@ -168,28 +177,28 @@ end
 function _module:OnPlayClick()
     local cards = _module:SelectedCards();
     if (#cards == 0) then
-        _module:SetInfo("请先选牌");
+        print("[PaoDeKuai] 未选牌");
         return;
     end
-    -- 服务端按座位顺序校验牌型，便于排查时对照
-    table.sort(cards);
-    local json = rapidjson.encode({ venueId = _module._venueId or "", cardIds = cards });
+    local json = rapidjson.encode({ venueId = CS.NiuMa.GameManager.Instance.VenueId, cardIds = cards });
     CS.NiuMa.NetworkManager.Instance:SendMessage("MsgPaoDeKuaiPlayCard", json, true);
     print("[PaoDeKuai] 出牌 " .. tostring(#cards) .. " 张");
 end
 
 function _module:OnPassClick()
-    local json = rapidjson.encode({ venueId = _module._venueId or "", cardIds = {} });
+    local json = rapidjson.encode({ venueId = CS.NiuMa.GameManager.Instance.VenueId, cardIds = {} });
     CS.NiuMa.NetworkManager.Instance:SendMessage("MsgPaoDeKuaiPlayCard", json, true);
     print("[PaoDeKuai] 不出");
 end
 
 function _module:OnSyncClick()
-    CS.NiuMa.NetworkManager.Instance:SendInnerMessage("MsgPaoDeKuaiSync");
+    local syncBody = rapidjson.encode({ venueId = CS.NiuMa.GameManager.Instance.VenueId });
+    CS.NiuMa.NetworkManager.Instance:SendMessage("MsgPaoDeKuaiSync", syncBody, true);
     print("[PaoDeKuai] 请求同步");
 end
 
 function _module:OnMessage(msgType, json)
+	print("[LL] msg=" .. tostring(msgType));
     local msg = rapidjson.decode(json or "{}");
     if (msgType == "MsgPaoDeKuaiSyncResp") then
         self._venueId = msg.venueId or self._venueId;
@@ -199,46 +208,139 @@ function _module:OnMessage(msgType, json)
         end
         self._myTurn = (msg.current == self._mySeat);
         self:EnableButtons(self._myTurn);
-        self:SetInfo("房间 " .. tostring(msg.number) .. " 底注 " .. tostring(msg.diZhu) ..
-            " 手牌 " .. tostring(#self._hand) .. " 张");
+        self:SetInfo("房间 " .. tostring(msg.number) .. " 底注 " .. tostring(msg.diZhu));
     elseif (msgType == "MsgPaoDeKuaiDealCard") then
-        self:SetInfo("发牌中，首出座位 " .. tostring(msg.landlord));
+        self:SetInfo("发牌中，地主座位 " .. tostring(msg.landlord));
     elseif (msgType == "MsgPaoDeKuaiHandCard") then
         self:RenderHand(msg.cards);
     elseif (msgType == "MsgPaoDeKuaiTurn") then
-        self._myTurn = (msg.seat == self._mySeat);
+        self._mySeat = self._mySeat or 0;
+        print("[LL] turn seat=" .. tostring(msg.seat) .. " my=" .. tostring(self._mySeat) .. " must=" .. tostring(msg.mustPlay));
+        local seatNum = tonumber(msg.seat) or -1;
+        local myNum = tonumber(self._mySeat) or 0;
+        self._myTurn = (seatNum == myNum);
+        print("[LL] myTurn=" .. tostring(self._myTurn) .. " hand=" .. tostring(self._hand ~= nil and #self._hand or -1));
         self:EnableButtons(self._myTurn);
-        local sec = tonumber(msg.second) or 0;
         if (self._myTurn) then
-            if (msg.mustPlay) then
-                self:SetInfo("轮到你（必须出牌）" .. (sec > 0 and (" " .. sec .. "s") or ""));
-            else
-                self:SetInfo("轮到你" .. (sec > 0 and (" " .. sec .. "s") or ""));
+            self:SetInfo("轮到你");
+            -- 联调：autoplay=1 时立即打出第一张牌，用于验证出牌链路
+            -- （不能靠 Update：ILuaBehaviour 没有 Update 回调）
+            if (AUTO_PLAY and self._hand ~= nil and #self._hand > 0) then
+                local card = self._hand[1];
+                local id = nil;
+                if (type(card) == "table") then
+                    -- 服务端用 PokerCard::getId() 比对，发牌堆序号（不是 point<<8|suit）
+                    id = tonumber(card.id);
+                    if (id == nil) then
+                        local p = tonumber(card.point) or 0;
+                        local s = tonumber(card.suit) or 0;
+                        if (p > 0 and s > 0) then id = p * 256 + s; end
+                    end
+                else
+                    id = tonumber(card);
+                end
+                if (id ~= nil) then
+                    local body = rapidjson.encode({ venueId = CS.NiuMa.GameManager.Instance.VenueId, cardIds = { id } });
+                    CS.NiuMa.NetworkManager.Instance:SendMessage("MsgPaoDeKuaiPlayCard", body, true);
+                    print("[LL] 自动出牌 id=" .. tostring(id) .. " 座位=" .. tostring(msg.seat));
+                end
             end
         else
             self:SetInfo("等待座位 " .. tostring(msg.seat));
         end
     elseif (msgType == "MsgPaoDeKuaiPlayCardResp") then
+        print("[LL] PlayCardResp success=" .. tostring(msg.success) .. " passed=" .. tostring(msg.passed) .. " err=" .. tostring(msg.errMsg));
         if (msg.success == false) then
-            self:SetInfo("出牌失败：" .. tostring(msg.errMsg));
+            self:SetInfo("出牌失败: " .. tostring(msg.errMsg));
+            -- 联调：压不过上家就自动不出，让对局能继续推进
+            if (AUTO_PLAY and tostring(msg.errMsg or ""):find("不够大") ~= nil) then
+                local body = rapidjson.encode({ venueId = CS.NiuMa.GameManager.Instance.VenueId, cardIds = {} });
+                CS.NiuMa.NetworkManager.Instance:SendMessage("MsgPaoDeKuaiPlayCard", body, true);
+                print("[LL] 自动不出");
+            end
         else
-            local who = (msg.seat == self._mySeat) and "你" or ("座位 " .. tostring(msg.seat));
-            if (msg.passed) then
-                self:SetInfo(who .. " 不出");
-            else
-                self:SetInfo(who .. " 出 " .. cardsText(msg.cards) ..
-                    "，剩 " .. tostring(msg.leftNums));
+            self:SetInfo((msg.passed and "不出" or "出牌") .. "，剩余 " .. tostring(msg.leftNums));
+            -- 出牌成功后把手牌里打出去的牌移除，否则会一直重复出同一张
+            if (not msg.passed and msg.cards ~= nil and self._hand ~= nil) then
+                local outIds = {};
+                for _, c in ipairs(msg.cards) do
+                    if (type(c) == "table") then
+                        outIds[tostring(c.point) .. "_" .. tostring(c.suit)] = true;
+                    end
+                end
+                local rest = {};
+                for _, c in ipairs(self._hand) do
+                    local key = nil;
+                    if (type(c) == "table") then
+                        key = tostring(c.point) .. "_" .. tostring(c.suit);
+                    end
+                    if (key == nil or not outIds[key]) then
+                        table.insert(rest, c);
+                    end
+                end
+                self:RenderHand(rest);
             end
         end
     elseif (msgType == "MsgPaoDeKuaiGameOver") then
         self:EnableButtons(false);
-        local deltas = msg.deltas or {};
-        local myDelta = deltas[self._mySeat + 1] or 0;
-        local win = (msg.winner == self._mySeat) and "你赢了" or ("赢家座位 " .. tostring(msg.winner));
-        self:SetInfo("本局结束：" .. win .. "，我的积分 " .. tostring(myDelta));
-        print("[PaoDeKuai] GameOver winner=" .. tostring(msg.winner) ..
-            " myDelta=" .. tostring(myDelta));
+        local win = (msg.landlordWin and "地主胜") or "农民胜";
+        self:SetInfo("本局结束：" .. win .. "，赢家座位 " .. tostring(msg.winner));
     end
 end
 
+
+-- 联调：进入牌桌后自动「准备」并周期性请求同步，直到拿到手牌。
+-- 正式版应改为点击「准备」按钮触发。
+function _module:Start()
+	self._autoReadyElapsed = 0;
+	self._readySent = false;
+	print("[PaoDeKuai] Room.Start");
+	-- 商户登录路径不会主动拉取消息签名密钥（仅签名报错时才拉），
+	-- 空密钥会导致出牌等带负载的消息被服务端静默丢弃。启动时主动取一次。
+	CS.NiuMa.GameManager.Instance:AuthGet("/player/message/secret", function(code, text)
+		if (code ~= 200) then
+			print("[LL] 消息密钥获取失败 code=" .. tostring(code));
+			return;
+		end
+		-- 注意：自己传回调会绕过官方的 OnGetMessageSecret，必须自己把 Secret 写回去，
+		-- 否则签名一直是空密钥，带负载的消息会被服务端静默丢弃。
+		local t = rapidjson.decode(text or "{}");
+		local secret = (t ~= nil) and t.secret or nil;
+		if (secret ~= nil) then
+			CS.NiuMa.GameManager.Instance:SetMessageSecret(tostring(secret));
+			print("[LL] 已设置签名密钥 len=" .. tostring(#tostring(secret)));
+		end
+	end);
+end
+
+function _module:Update()
+    -- 联调：autoplay=1 时轮到自己就自动出第一张牌（用于无点击验证出牌链路）
+    if (CS.NiuMa.GameManager.AutoPlay and self._myTurn and self._hand ~= nil and #self._hand > 0) then
+        self._autoPlayElapsed = (self._autoPlayElapsed or 0) + CS.UnityEngine.Time.unscaledDeltaTime;
+        if (self._autoPlayElapsed > 2.0) then
+            self._autoPlayElapsed = 0;
+            local card = self._hand[1];
+            local id = (type(card) == "table") and tonumber(card.id) or tonumber(card);
+            if (id ~= nil) then
+                local json = rapidjson.encode({ venueId = CS.NiuMa.GameManager.Instance.VenueId, cardIds = { id } });
+                CS.NiuMa.NetworkManager.Instance:SendMessage("MsgPaoDeKuaiPlayCard", json, true);
+                print("[LL] 自动出牌 id=" .. tostring(id));
+                self._myTurn = false;
+            end
+        end
+    end
+	self._autoReadyElapsed = (self._autoReadyElapsed or 0) + CS.UnityEngine.Time.unscaledDeltaTime;
+	if (self._readySent ~= true and self._autoReadyElapsed > 1.0) then
+		self._readySent = true;
+		CS.NiuMa.NetworkManager.Instance:SendInnerMessage("MsgPlayerReady");
+		print("[PaoDeKuai] 已发送准备");
+	end
+	if (self._autoReadyElapsed > 3.0) then
+		self._autoReadyElapsed = 0;
+		if (self._hand == nil or #self._hand == 0) then
+			local syncBody = rapidjson.encode({ venueId = CS.NiuMa.GameManager.Instance.VenueId });
+    CS.NiuMa.NetworkManager.Instance:SendMessage("MsgPaoDeKuaiSync", syncBody, true);
+		end
+	end
+end
 return _module;

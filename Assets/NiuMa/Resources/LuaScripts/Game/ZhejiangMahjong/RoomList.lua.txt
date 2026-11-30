@@ -24,7 +24,7 @@ end
 function _module:Start()
 	-- 联调：URL 带 autoroom 时，列表回来后自动进第一个房间
 	local autoRoom = CS.NiuMa.GameManager.AutoRoom;
-	if (autoRoom ~= nil and autoRoom ~= "") then
+	if (autoRoom ~= nil and autoRoom ~= "" and autoRoom ~= "create") then
 		CS.NiuMa.GameManager.AutoRoom = "";
 		self._autoEnter = true;
 		print("[Debug] autoroom 已设置，等待房间列表");
