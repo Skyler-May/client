@@ -9,4 +9,5 @@
   <AssetBundle>prefabs/gamelist.ab</AssetBundle>
   <AssetBundle>sounds/main.ab</AssetBundle>
   <AssetBundle>luascripts.ab</AssetBundle>
+  <AssetBundle>cardshared.ab</AssetBundle>
 </MainManifest>

@@ -58,6 +58,14 @@ function _module:Start()
     if (self._roomList ~= nil) then
         self._roomList:Start();
     end
+    -- 联调：URL 带 autoroom=xxx 时自动进第一个房间
+    local autoRoom = CS.NiuMa.GameManager.AutoRoom;
+    if (autoRoom ~= nil and autoRoom ~= "") then
+        CS.NiuMa.GameManager.AutoRoom = "";
+        if (self._roomList ~= nil) then
+            self._roomList:AutoEnterFirst();
+        end
+    end
 end
 
 -- 进入牌桌：加载房间预制体

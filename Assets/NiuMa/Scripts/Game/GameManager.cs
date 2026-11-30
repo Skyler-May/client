@@ -144,6 +144,18 @@ namespace NiuMa
                     prefabPath = "Prefabs/Game/Landlord/Hall";
                     bundle = "prefabs/landlord.ab";
                     break;
+                case "PaoDeKuai":
+                    prefabPath = "Prefabs/Game/PaoDeKuai/Hall";
+                    bundle = "prefabs/paodekuai.ab";
+                    break;
+                case "NiuNiu":
+                    prefabPath = "Prefabs/Game/NiuNiu/Hall";
+                    bundle = "prefabs/niuniu.ab";
+                    break;
+                case "ZhejiangMahjong":
+                    prefabPath = "Prefabs/Game/ZhejiangMahjong/Hall";
+                    bundle = "prefabs/zhejiangmahjong.ab";
+                    break;
                 default:
                     Debug.LogError("[GameManager] OpenGameHall 未知游戏: " + gameName);
                     return;

@@ -1,0 +1,122 @@
+-- 牌面素材公共模块：按牌 id 加载图片（bundle: cardshared.ab）
+--
+-- 扑克牌 id 编码（服务端 PokerCard::toInt32）：
+--   cardId = (point << 8) | suit
+--   point: A=1,2..10, J=11, Q=12, K=13, Joker=14
+--   suit : 方块=1, 梅花=2, 红桃=3, 黑桃=4, 小王=5, 大王=6
+--
+-- 麻将 tile 编码（服务端 ZhejiangMahjongRoom）：
+--   color = (tile & 0xF0) >> 4, value = tile & 0x0F
+--   color: 0=万 1=条 2=筒 3=字
+--
+-- 素材目录：Assets/NiuMa/Game/CardShared/{Cards,Tiles}/<name>.png
+local _module = {};
+
+local BUNDLE = "cardshared.ab";
+local PREFIX = "Assets/NiuMa/Game/CardShared/";
+local _cache = {};
+
+local POINTS = {
+    [1] = "A", [2] = "2", [3] = "3", [4] = "4", [5] = "5", [6] = "6", [7] = "7",
+    [8] = "8", [9] = "9", [10] = "10", [11] = "J", [12] = "Q", [13] = "K"
+};
+local SUITS = { [1] = "diamond", [2] = "club", [3] = "heart", [4] = "spade" };
+local TILE_COLORS = { [0] = "wan", [1] = "tiao", [2] = "tong", [3] = "zi" };
+
+local function loadSprite(name)
+    if (_cache[name] ~= nil) then
+        return _cache[name];
+    end
+    local obj = CS.NiuMa.ResourceManager.Instance:LoadResource(name, BUNDLE, PREFIX, ".png");
+    local sprite = nil;
+    if (obj ~= nil) then
+        sprite = obj:GetComponent("Sprite");
+        -- LoadResource 返回的是 Sprite 资产本身（UnityEngine.Object），直接强转
+        local ok, v = pcall(function() return CS.UnityEngine.Sprite.__cast(obj); end);
+        if (ok and v ~= nil) then sprite = v; end
+    end
+    _cache[name] = sprite or false;
+    return sprite;
+end
+
+--- 扑克牌 → Sprite；失败返回 nil
+function _module.CardSprite(cardId)
+    if (cardId == nil) then return nil; end
+    local point = math.floor(cardId / 256) % 256;
+    local suit = cardId % 256;
+    if (point == 14) then
+        if (suit == 5) then return loadSprite("Cards/joker_little"); end
+        if (suit == 6) then return loadSprite("Cards/joker_big"); end
+        return nil;
+    end
+    local pname = POINTS[point];
+    local sname = SUITS[suit];
+    if (pname == nil or sname == nil) then
+        return nil;
+    end
+    return loadSprite("Cards/" .. pname .. "_" .. sname);
+end
+
+--- 麻将牌 → Sprite；失败返回 nil
+function _module.TileSprite(tile)
+    if (tile == nil) then return nil; end
+    local color = math.floor(tile / 16) % 16;
+    local value = tile % 16;
+    local cname = TILE_COLORS[color];
+    if (cname == nil or value < 1) then
+        return nil;
+    end
+    return loadSprite("Tiles/" .. cname .. tostring(value));
+end
+
+--- 扑克牌文字（图片缺失时的兜底）
+function _module.CardText(cardId)
+    local point = math.floor(cardId / 256) % 256;
+    local suit = cardId % 256;
+    if (point == 14) then
+        return (suit == 5) and "小王" or "大王";
+    end
+    local pname = POINTS[point] or "?";
+    local marks = { [1] = "♦", [2] = "♣", [3] = "♥", [4] = "♠" };
+    return pname .. (marks[suit] or "");
+end
+
+--- 麻将牌文字（图片缺失时的兜底）
+function _module.TileText(tile)
+    local color = math.floor(tile / 16) % 16;
+    local value = tile % 16;
+    if (color == 3) then
+        local zi = { "东", "南", "西", "北", "中", "发", "白" };
+        return zi[value] or tostring(value);
+    end
+    local names = { "万", "条", "筒" };
+    return tostring(value) .. (names[color + 1] or "");
+end
+local function applySprite(go, sprite, fallbackText)
+    if (go == nil) then return; end
+    local img = go:GetComponent(typeof(CS.UnityEngine.UI.Image));
+    if (img ~= nil and sprite ~= nil) then
+        img.sprite = sprite;
+        img.preserveAspect = true;
+    end
+    local childT = go.transform:Find("Text");
+    if (childT ~= nil) then
+        local txt = childT:GetComponent(typeof(CS.UnityEngine.UI.Text));
+        if (txt ~= nil) then
+            txt.text = (sprite == nil) and fallbackText or "";
+            txt.enabled = (sprite == nil);
+        end
+    end
+end
+
+--- 把一张牌显示到节点上（有图片用图片，没有则退回文字）
+function _module.ApplyCard(go, cardId)
+    applySprite(go, _module.CardSprite(cardId), _module.CardText(cardId));
+end
+
+--- 把一张麻将牌显示到节点上
+function _module.ApplyTile(go, tile)
+    applySprite(go, _module.TileSprite(tile), _module.TileText(tile));
+end
+
+return _module;

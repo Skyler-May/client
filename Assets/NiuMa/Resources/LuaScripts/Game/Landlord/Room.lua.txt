@@ -1,6 +1,7 @@
 -- 描述：斗地主牌桌脚本（网狐规则移植，极简 UI，美术待替换）
 -- 协议：与服务端 MsgLandlord* 对齐
 local base = require 'BehaviourBase';
+local Cards = require 'Game.CardShared.Cards';
 local rapidjson = require('rapidjson');
 
 local _module = setmetatable({}, { __index = base });
@@ -115,7 +116,7 @@ function _module:RenderHand(cards)
     for i, cardId in ipairs(self._hand) do
         local go = CS.UnityEngine.GameObject.Instantiate(self._cardTemplate, t);
         go:SetActive(true);
-        CS.NiuMa.LuaUGUI.SetText(go, cardText(cardId));
+        Cards.ApplyCard(go, cardId);
         local index = i;
         CS.NiuMa.LuaUGUI.AddBtnClick(go, function()
             _module:ToggleSelect(index, go);

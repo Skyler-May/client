@@ -4,6 +4,7 @@
 -- 玩法动作：选中一张牌 → 出牌（Discard）；别人打牌时若可碰/杠，用「出牌」=碰/杠、「不出」=过。
 -- 选项位掩码：bit1=碰、bit2=杠（0 表示过），与服务端 ZhejiangMahjongRoom 的 mask 定义一致。
 local base = require 'BehaviourBase';
+local Cards = require 'Game.CardShared.Cards';
 local rapidjson = require('rapidjson');
 
 local _module = setmetatable({}, { __index = base });
@@ -107,7 +108,7 @@ function _module:RenderHand(tiles)
     for i, tile in ipairs(self._hand) do
         local go = CS.UnityEngine.GameObject.Instantiate(self._cardTemplate, t);
         go:SetActive(true);
-        CS.NiuMa.LuaUGUI.SetText(go, tileText(tile));
+        Cards.ApplyTile(go, tile);
         local index = i;
         CS.NiuMa.LuaUGUI.AddBtnClick(go, function()
             _module:SelectTile(index, go);

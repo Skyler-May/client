@@ -4,6 +4,7 @@
 -- 牛牛是「庄家制自动比牌」：玩家没有出牌动作，只需看手牌与比牌结果。
 -- 协议消息：Sync / SyncResp / DealCard / HandCard / Compare / GameOver
 local base = require 'BehaviourBase';
+local Cards = require 'Game.CardShared.Cards';
 local rapidjson = require('rapidjson');
 
 local _module = setmetatable({}, { __index = base });
@@ -100,7 +101,7 @@ function _module:RenderHand(cards)
     for i, cardId in ipairs(self._hand) do
         local go = CS.UnityEngine.GameObject.Instantiate(self._cardTemplate, t);
         go:SetActive(true);
-        CS.NiuMa.LuaUGUI.SetText(go, cardText(cardId));
+        Cards.ApplyCard(go, cardId);
     end
 end
 

@@ -1,4 +1,4 @@
--- 描述：斗地主公开房列表（走 HTTP /player/game/landlord/public）
+-- 描述：斗地主公开房列表（走厂商匿名接口 /api/h5/rooms?gameType=1031）
 local base = require 'BehaviourBase';
 local RoomItem = require "Game.Landlord.RoomItem";
 local CommonUtils = require 'Common.CommonUtils';
@@ -45,10 +45,11 @@ function _module:RefreshList()
         return;
     end
     self._requesting = true;
-    CS.NiuMa.GameManager.Instance:AuthGet("/player/game/landlord/public", self.OnGetRoomsResponse);
+    CS.NiuMa.GameManager.Instance:AuthGet("/api/h5/rooms?gameType=1031", self.OnGetRoomsResponse);
 end
 
 function _module.OnGetRoomsResponse(code, text)
+	print("[Rooms] Landlord code=" .. tostring(code) .. " len=" .. tostring(#(text or "")) .. " raw=" .. string.sub(tostring(text or ""), 1, 120));
     local self = _module;
     self._requesting = false;
     if (code ~= 200) then
@@ -59,7 +60,7 @@ function _module.OnGetRoomsResponse(code, text)
     if (not ok or t == nil) then
         return;
     end
-    local items = t.items or {};
+    local items = t.items or (t.data and t.data.items) or {};
     local prefab = CS.NiuMa.ResourceManager.Instance:LoadResource(
         "Prefabs/Game/Landlord/RoomItem", "prefabs/landlord.ab", "Assets/NiuMa/Resources/", ".prefab");
     if (prefab == nil) then
@@ -91,6 +92,24 @@ function _module.OnGetRoomsResponse(code, text)
         end
     end
     self._itemList = tmpList;
+	self:_TryAutoEnter();   -- 联调：自动进第一个房间
 end
 
+-- 联调：autoroom 参数存在时，等房间列表回来就自动进第一个房间
+function _module:AutoEnterFirst()
+	self._autoEnter = true;
+	self:_TryAutoEnter();
+end
+
+function _module:_TryAutoEnter()
+	if (self._autoEnter ~= true) then
+		return;
+	end
+	if (self._itemList == nil or #self._itemList < 1) then
+		return;
+	end
+	self._autoEnter = false;
+	print("[Debug] auto enter first room");
+	self._itemList[#self._itemList]:OnEnterClick();
+end
 return _module;

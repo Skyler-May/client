@@ -68,9 +68,16 @@ namespace NiuMa.EditorTools
                 Sprite panelBg = Load(G + "Common/dialog_bg1.png") ?? panel;
 
                 var root = new GameObject("Hall", typeof(RectTransform));
+                // 【关键】必须挂 LuaBehaviour 并指定脚本，否则大厅 Lua 完全不执行
+                // （房间列表不加载、按钮无响应、只有静态美术）
+                var lua = root.AddComponent<NiuMa.LuaBehaviour>();
+                lua._luaScript = "Game." + cfg.Game + ".Hall";
+                // 跟随父容器自适应（不同机型/画布尺寸都合适）
                 var rt = root.GetComponent<RectTransform>();
-                rt.sizeDelta = new Vector2(W, H);
-                rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+                rt.anchorMin = Vector2.zero;
+                rt.anchorMax = Vector2.one;
+                rt.offsetMin = Vector2.zero;
+                rt.offsetMax = Vector2.zero;
 
                 // ---- 背景 ----
                 var bgGo = MakeRawImage("Bg", root.transform, bg);
@@ -93,11 +100,12 @@ namespace NiuMa.EditorTools
                 titleRt.offsetMax = Vector2.zero;
 
                 // ---- 房间列表容器 ----
-                var panelGo = MakeImage("Panel", root.transform, panelBg, new Color(1f, 1f, 1f, 0.92f), Image.Type.Sliced);
+                var panelGo = MakeImage("Panel", root.transform, panelBg, new Color(0.08f, 0.12f, 0.22f, 0.88f), Image.Type.Sliced);
                 var panelRt = panelGo.GetComponent<RectTransform>();
-                panelRt.anchorMin = panelRt.anchorMax = new Vector2(0.5f, 0.5f);
-                panelRt.sizeDelta = new Vector2(1080f, 470f);
-                panelRt.anchoredPosition = new Vector2(0f, 10f);
+                panelRt.anchorMin = Vector2.zero;
+                panelRt.anchorMax = Vector2.one;
+                panelRt.offsetMin = new Vector2(70f, 165f);
+                panelRt.offsetMax = new Vector2(-70f, -110f);
 
                 var listGo = new GameObject("RoomList", typeof(RectTransform));
                 listGo.transform.SetParent(panelGo.transform, false);
@@ -139,10 +147,10 @@ namespace NiuMa.EditorTools
                 emptyRt.anchoredPosition = new Vector2(0f, 10f);
 
                 // ---- 底部按钮 ----
-                MakeButton("BtnBack", root.transform, btn, white, font, "返回", 40f, 30f, new Vector2(150f, 66f), null);
-                MakeButton("BtnRefresh", root.transform, btn, white, font, "刷新", 210f, 30f, new Vector2(150f, 66f), null);
-                MakeButton("BtnJoin", root.transform, btn, white, font, "加入", -210f, 30f, new Vector2(150f, 66f), null);
-                MakeButton("BtnCreate", root.transform, btnAccent ?? btn, white, font, "创建", -40f, 30f, new Vector2(150f, 66f), null);
+                MakeButton("BtnBack", panelGo.transform, btn, white, font, "返回", new Vector2(0f, 0f), new Vector2(30f, 18f), new Vector2(150f, 66f), false);
+                MakeButton("BtnRefresh", panelGo.transform, btn, white, font, "刷新", new Vector2(0f, 0f), new Vector2(200f, 18f), new Vector2(150f, 66f), false);
+                MakeButton("BtnJoin", panelGo.transform, btn, white, font, "加入", new Vector2(1f, 0f), new Vector2(-200f, 18f), new Vector2(150f, 66f), true);
+                MakeButton("BtnCreate", panelGo.transform, btnAccent ?? btn, white, font, "创建", new Vector2(1f, 0f), new Vector2(-30f, 18f), new Vector2(150f, 66f), true);
 
                 // ---- 占位对话框 ----
                 MakeDialog("DlgCreate", root.transform, dlgBg, white, font, "创建房间（待接入）",
@@ -224,14 +232,14 @@ namespace NiuMa.EditorTools
         }
 
         private static void MakeButton(string name, Transform parent, Sprite bg, Sprite white,
-            Font font, string label, float x, float y, Vector2 size, Color? tint)
+            Font font, string label, Vector2 anchor, Vector2 pos, Vector2 size, bool rightSide)
         {
-            var go = MakeImage(name, parent, bg, tint ?? Color.white, Image.Type.Sliced);
+            var go = MakeImage(name, parent, bg, Color.white, Image.Type.Sliced);
             var rt = go.GetComponent<RectTransform>();
-            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0f);
-            rt.pivot = new Vector2(0.5f, 0f);
+            rt.anchorMin = rt.anchorMax = anchor;
+            rt.pivot = rightSide ? new Vector2(1f, 0f) : new Vector2(0f, 0f);
             rt.sizeDelta = size;
-            rt.anchoredPosition = new Vector2(x, y);
+            rt.anchoredPosition = pos;
             go.GetComponent<Image>().raycastTarget = true;
             go.AddComponent<Button>();
 
@@ -264,8 +272,7 @@ namespace NiuMa.EditorTools
             bRt.offsetMin = new Vector2(50f, 120f);
             bRt.offsetMax = new Vector2(-50f, -100f);
 
-            MakeButton("BtnClose", go.transform, white, white, font, "关闭", 0f, 34f, new Vector2(200f, 70f),
-                new Color(0.35f, 0.55f, 0.85f, 1f));
+            MakeButton("BtnClose", go.transform, white, white, font, "关闭", new Vector2(0.5f, 0f), new Vector2(0f, 34f), new Vector2(200f, 70f), false);
 
             // 默认隐藏；Hall.lua 里点「创建/加入」才 SetActive(true)
             go.SetActive(false);

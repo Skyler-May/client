@@ -8,7 +8,7 @@ local rapidjson = require('rapidjson');
 local _module = setmetatable({}, { __index = base });
 
 _module.BundleName = "prefabs/niuniu.ab";
-_module.RoomsPath = "/player/game/niu-niu/public";
+_module.RoomsPath = "/api/h5/rooms?gameType=1024";
 
 function _module:Awake()
     local obj = self.gameObject;
@@ -53,6 +53,7 @@ function _module:RefreshList()
 end
 
 function _module.OnGetRoomsResponse(code, text)
+	print("[Rooms] NiuNiu code=" .. tostring(code) .. " len=" .. tostring(#(text or "")) .. " raw=" .. string.sub(tostring(text or ""), 1, 120));
     local self = _module;
     self._requesting = false;
     if (code ~= 200) then
@@ -64,7 +65,7 @@ function _module.OnGetRoomsResponse(code, text)
         print("[NiuNiu] 房间列表解析失败");
         return;
     end
-    local items = t.items or {};
+    local items = t.items or (t.data and t.data.items) or {};
     local prefab = CS.NiuMa.ResourceManager.Instance:LoadResource(
         "Prefabs/Game/NiuNiu/RoomItem", _module.BundleName, "Assets/NiuMa/Resources/", ".prefab");
     if (prefab == nil) then
@@ -96,6 +97,24 @@ function _module.OnGetRoomsResponse(code, text)
         end
     end
     self._itemList = tmpList;
+	self:_TryAutoEnter();   -- 联调：自动进第一个房间
 end
 
+-- 联调：autoroom 参数存在时，等房间列表回来就自动进第一个房间
+function _module:AutoEnterFirst()
+	self._autoEnter = true;
+	self:_TryAutoEnter();
+end
+
+function _module:_TryAutoEnter()
+	if (self._autoEnter ~= true) then
+		return;
+	end
+	if (self._itemList == nil or #self._itemList < 1) then
+		return;
+	end
+	self._autoEnter = false;
+	print("[Debug] auto enter first room");
+	self._itemList[#self._itemList]:OnEnterClick();
+end
 return _module;
