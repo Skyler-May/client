@@ -22,6 +22,13 @@ function _module:Awake()
 end
 
 function _module:Start()
+	-- 联调：URL 带 autoroom 时，列表回来后自动进第一个房间
+	local autoRoom = CS.NiuMa.GameManager.AutoRoom;
+	if (autoRoom ~= nil and autoRoom ~= "") then
+		CS.NiuMa.GameManager.AutoRoom = "";
+		self._autoEnter = true;
+		print("[Debug] autoroom 已设置，等待房间列表");
+	end
     self:RefreshList();
 end
 
@@ -81,6 +88,12 @@ function _module.OnGetRoomsResponse(code, text)
         local item = self._itemList[i];
         if (item == nil) then
             local obj = GameObject.Instantiate(prefab, self._itemParent);
+		-- 布局组不控制子项高度，这里显式给一个条目高度（否则条目高度为 0，列表看不见）
+		local rt = obj:GetComponent(typeof(CS.UnityEngine.RectTransform));
+		if (rt ~= nil) then
+			local ItemHeight = 96;
+			rt.sizeDelta = CS.UnityEngine.Vector2(0, ItemHeight);
+		end
             item = RoomItem.NewInstance();
             item.gameObject = obj;
             item:Awake();
@@ -114,7 +127,12 @@ function _module:_TryAutoEnter()
 		return;
 	end
 	self._autoEnter = false;
-	print("[Debug] auto enter first room");
-	self._itemList[#self._itemList]:OnEnterClick();
+	local it = self._itemList[#self._itemList];
+	local venueId = (it._item ~= nil) and tostring(it._item.venueId) or "?";
+	print("[Debug] auto enter venue=" .. venueId);
+	local ok, err = pcall(function() it:OnEnterClick(); end);
+	if (not ok) then
+		print("[Debug] auto enter 出错: " .. tostring(err));
+	end
 end
 return _module;

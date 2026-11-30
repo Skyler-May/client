@@ -6,6 +6,7 @@ local com_def = require 'Common.Defines';
 local _module = setmetatable({}, { __index = base });
 
 function _module:Awake()
+    print("[LL] Hall.Awake 执行");
     local obj = self.gameObject;
     local ui = CS.NiuMa.LuaUGUI;
 
@@ -52,6 +53,7 @@ function _module:Awake()
 end
 
 function _module:Start()
+    print("[LL] Hall.Start 执行 roomList=" .. tostring(self._roomList ~= nil));
     if (self._roomList ~= nil) then
         self._roomList:Start();
     end

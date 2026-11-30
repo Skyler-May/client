@@ -1,6 +1,7 @@
 -- 描述：跑得快房间条目脚本（大厅列表一行）
 -- 结构对齐 Game/Landlord/RoomItem.lua.txt
 local base = require 'BehaviourBase';
+local rapidjson = require('rapidjson');
 
 local _module = setmetatable({}, { __index = base });
 
@@ -30,10 +31,14 @@ end
 
 function _module:SetEnterCallback(callback)
     self._enterCallback = callback;
+	_module._enterCallback = callback;   -- 静态 OnEnterClick 也要能读到
 end
 
 function _module:SetRoomItem(item)
     self._item = item;
+	-- 同时挂到模块上：OnEnterClick 是静态函数(local self = _module)，
+	-- 原实现只存在实例上，导致点「进入」读不到数据而直接返回。
+	_module._item = item;
     local number = tostring(item.number or "");
     local diZhu = tostring(item.diZhu or item.baseScore or 0);
     local count = item.playerCount;
@@ -59,10 +64,27 @@ function _module.OnEnterClick()
     -- 场地服务地址：单服部署时固定为游戏服 WS 地址，后续可改为配置读取
     local address = self._item.address;
     if (address == nil or address == "") then
-        address = "127.0.0.1:9098";
+		-- 从厂商 HTTP 主机推导游戏服地址（127.0.0.1 在浏览器/手机上是客户端自己）
+		local httpHost = CS.NiuMa.ResourceManager.Instance.HttpHost;
+		local h = string.match(tostring(httpHost or ""), "//([^:/]+)");
+		address = (h ~= nil and h ~= "") and (h .. ":9098") or "127.0.0.1:9098";
     end
     local gameType = tonumber(self._item.gameType) or _module.DefaultGameType;
-    gm:EnterVenue(address, tostring(self._item.venueId), gameType, self._enterCallback);
+		print("[Debug] EnterVenue address=" .. tostring(address) .. " venue=" .. tostring(self._item.venueId));
+	-- 先调 HTTP 进房接口：服务端据此写入 venue 授权并返回游戏服地址，
+	-- 直接连 WS 会报 "Haven't been authorized to enter the specified venue"
+	local body = rapidjson.encode({ venueId = tostring(self._item.venueId), gameType = gameType });
+	gm:AuthPost("/player/game/enter", body, function(code, text)
+		if (code ~= 200) then
+			print("[Debug] 进房授权失败 " .. tostring(code) .. " " .. tostring(text));
+			gm:ShowPromptDialog("进入游戏失败：" .. tostring(text));
+			return;
+		end
+		local t = rapidjson.decode(text or "{}");
+		local addr = (t ~= nil and (t.address or t.wsAddress)) or address;
+		print("[Debug] 授权成功 addr=" .. tostring(addr));
+		gm:EnterVenue(addr, tostring(self._item.venueId), gameType, self._enterCallback);
+	end);
 end
 
 return _module;

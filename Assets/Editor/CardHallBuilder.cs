@@ -104,16 +104,18 @@ namespace NiuMa.EditorTools
                 var panelRt = panelGo.GetComponent<RectTransform>();
                 panelRt.anchorMin = Vector2.zero;
                 panelRt.anchorMax = Vector2.one;
-                panelRt.offsetMin = new Vector2(70f, 165f);
+                panelRt.offsetMin = new Vector2(70f, 120f);
                 panelRt.offsetMax = new Vector2(-70f, -110f);
 
+                // 注意：RoomList 必须挂在根节点下（Hall.lua 用 transform:Find("RoomList") 直接查），
+                // 所以这里不用 Panel 作父节点，只让它的矩形与面板内的列表区重合。
                 var listGo = new GameObject("RoomList", typeof(RectTransform));
-                listGo.transform.SetParent(panelGo.transform, false);
+                listGo.transform.SetParent(root.transform, false);
                 var listRt = listGo.GetComponent<RectTransform>();
                 listRt.anchorMin = Vector2.zero;
                 listRt.anchorMax = Vector2.one;
-                listRt.offsetMin = new Vector2(24f, 24f);
-                listRt.offsetMax = new Vector2(-24f, -24f);
+                listRt.offsetMin = new Vector2(94f, 189f);    // 与面板(70,165)+24 边距对齐
+                listRt.offsetMax = new Vector2(-94f, -134f);
 
                 var viewport = new GameObject("Viewport", typeof(RectTransform), typeof(RectMask2D));
                 viewport.transform.SetParent(listGo.transform, false);
@@ -131,7 +133,7 @@ namespace NiuMa.EditorTools
                 var vlg = content.AddComponent<VerticalLayoutGroup>();
                 vlg.childForceExpandHeight = false;
                 vlg.childForceExpandWidth = true;
-                vlg.childControlHeight = true;
+                vlg.childControlHeight = false;
                 vlg.childControlWidth = true;
                 vlg.spacing = 12f;
                 vlg.padding = new RectOffset(6, 6, 6, 6);
@@ -146,11 +148,19 @@ namespace NiuMa.EditorTools
                 emptyRt.sizeDelta = new Vector2(900f, 60f);
                 emptyRt.anchoredPosition = new Vector2(0f, 10f);
 
-                // ---- 底部按钮 ----
-                MakeButton("BtnBack", panelGo.transform, btn, white, font, "返回", new Vector2(0f, 0f), new Vector2(30f, 18f), new Vector2(150f, 66f), false);
-                MakeButton("BtnRefresh", panelGo.transform, btn, white, font, "刷新", new Vector2(0f, 0f), new Vector2(200f, 18f), new Vector2(150f, 66f), false);
-                MakeButton("BtnJoin", panelGo.transform, btn, white, font, "加入", new Vector2(1f, 0f), new Vector2(-200f, 18f), new Vector2(150f, 66f), true);
-                MakeButton("BtnCreate", panelGo.transform, btnAccent ?? btn, white, font, "创建", new Vector2(1f, 0f), new Vector2(-30f, 18f), new Vector2(150f, 66f), true);
+                // ---- 底部栏 + 按钮（参考原厂 BottomBar 结构）----
+                var barGo = MakeImage("BottomBar", root.transform, bar, Color.white, Image.Type.Simple);
+                var barRt = barGo.GetComponent<RectTransform>();
+                barRt.anchorMin = new Vector2(0f, 0f);
+                barRt.anchorMax = new Vector2(1f, 0f);
+                barRt.pivot = new Vector2(0.5f, 0f);
+                barRt.sizeDelta = new Vector2(-40f, 100f);
+                barRt.anchoredPosition = new Vector2(0f, 6f);
+
+                MakeButton("BtnBack", barGo.transform, btn, white, font, "返回", new Vector2(0f, 0.5f), new Vector2(20f, 0f), new Vector2(150f, 66f), false);
+                MakeButton("BtnRefresh", barGo.transform, btn, white, font, "刷新", new Vector2(0f, 0.5f), new Vector2(190f, 0f), new Vector2(150f, 66f), false);
+                MakeButton("BtnJoin", barGo.transform, btn, white, font, "加入", new Vector2(1f, 0.5f), new Vector2(-190f, 0f), new Vector2(150f, 66f), true);
+                MakeButton("BtnCreate", barGo.transform, btnAccent ?? btn, white, font, "创建", new Vector2(1f, 0.5f), new Vector2(-20f, 0f), new Vector2(150f, 66f), true);
 
                 // ---- 占位对话框 ----
                 MakeDialog("DlgCreate", root.transform, dlgBg, white, font, "创建房间（待接入）",
@@ -237,7 +247,7 @@ namespace NiuMa.EditorTools
             var go = MakeImage(name, parent, bg, Color.white, Image.Type.Sliced);
             var rt = go.GetComponent<RectTransform>();
             rt.anchorMin = rt.anchorMax = anchor;
-            rt.pivot = rightSide ? new Vector2(1f, 0f) : new Vector2(0f, 0f);
+            rt.pivot = rightSide ? new Vector2(1f, 0.5f) : new Vector2(0f, 0.5f);
             rt.sizeDelta = size;
             rt.anchoredPosition = pos;
             go.GetComponent<Image>().raycastTarget = true;
