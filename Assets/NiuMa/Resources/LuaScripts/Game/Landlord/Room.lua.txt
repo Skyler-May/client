@@ -122,6 +122,11 @@ function _module:RenderHand(cards)
         return;
     end
     local t = self._handParent.transform;
+    -- 关掉 Hand 上的布局组：它会每帧重排子节点，把下面手动设置的位置覆盖掉
+    local lg = self._handParent:GetComponent(typeof(CS.UnityEngine.UI.LayoutGroup));
+    if (lg ~= nil) then
+        lg.enabled = false;
+    end
     for i = t.childCount - 1, 0, -1 do
         CS.UnityEngine.Object.Destroy(t:GetChild(i).gameObject);
     end
@@ -129,6 +134,17 @@ function _module:RenderHand(cards)
         local go = CS.UnityEngine.GameObject.Instantiate(self._cardTemplate, t);
         go:SetActive(true);
         Cards.ApplyCard(go, cardId);
+        -- 手动排列在底部手牌带（y=170），居中
+        local rt = go:GetComponent(typeof(CS.UnityEngine.RectTransform));
+        if (rt ~= nil) then
+            rt.anchorMin = CS.UnityEngine.Vector2(0.5, 0);
+            rt.anchorMax = CS.UnityEngine.Vector2(0.5, 0);
+            rt.pivot = CS.UnityEngine.Vector2(0.5, 0);
+            local total = #self._hand;
+            local step = 78;
+            local x = (i - (total + 1) / 2) * step;
+            rt.anchoredPosition = CS.UnityEngine.Vector2(x, 170);
+        end
         local index = i;
         CS.NiuMa.LuaUGUI.AddBtnClick(go, function()
             _module:ToggleSelect(index, go);
