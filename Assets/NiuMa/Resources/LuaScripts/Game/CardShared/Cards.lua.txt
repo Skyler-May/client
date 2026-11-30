@@ -23,18 +23,32 @@ local POINTS = {
 local SUITS = { [1] = "diamond", [2] = "club", [3] = "heart", [4] = "spade" };
 local TILE_COLORS = { [0] = "wan", [1] = "tiao", [2] = "tong", [3] = "zi" };
 
+-- 把从 bundle 加载到的对象转成可用的 Sprite：
+--   · 如果资产本身就是 Sprite，直接用；
+--   · 如果拿到的是 Texture2D（导入类型不是 Sprite 时会这样），运行时用 Texture 建一个 Sprite，
+--     否则 Image.sprite 赋不上值（会被静默置空，牌面就什么都不显示）。
+local function toSprite(obj)
+    if (obj == nil) then return nil; end
+    -- Sprite 有 texture 属性；Texture2D 没有。据此判断类型。
+    local ok, tex = pcall(function() return obj.texture end);
+    if (ok and tex ~= nil) then
+        return obj;
+    end
+    -- 拿到的是 Texture2D：运行时建一个 Sprite（Image.sprite 只认 Sprite）
+    local w = obj.width;
+    local h = obj.height;
+    if (w == nil or h == nil) then return nil; end
+    local rect = CS.UnityEngine.Rect(0, 0, w, h);
+    local pivot = CS.UnityEngine.Vector2(0.5, 0.5);
+    return CS.UnityEngine.Sprite.Create(obj, rect, pivot);
+end
+
 local function loadSprite(name)
     if (_cache[name] ~= nil) then
-        return _cache[name];
+        return _cache[name] or nil;
     end
     local obj = CS.NiuMa.ResourceManager.Instance:LoadResource(name, BUNDLE, PREFIX, ".png");
-    local sprite = nil;
-    if (obj ~= nil) then
-        sprite = obj:GetComponent("Sprite");
-        -- LoadResource 返回的是 Sprite 资产本身（UnityEngine.Object），直接强转
-        local ok, v = pcall(function() return CS.UnityEngine.Sprite.__cast(obj); end);
-        if (ok and v ~= nil) then sprite = v; end
-    end
+    local sprite = toSprite(obj);
     _cache[name] = sprite or false;
     return sprite;
 end
@@ -106,16 +120,40 @@ end
 local function applySprite(go, sprite, fallbackText)
     if (go == nil) then return; end
     local img = go:GetComponent(typeof(CS.UnityEngine.UI.Image));
+    local okAssign = true;
     if (img ~= nil and sprite ~= nil) then
-        img.sprite = sprite;
-        img.preserveAspect = true;
+        -- xLua 里把 LoadResource 返回的 UnityEngine.Object 赋给 Image.sprite 可能因类型不匹配失败，
+        -- 用 pcall 暴露真实原因（失败就退回文字，至少能看清牌）
+        local ok, err = pcall(function()
+            img.enabled = true;
+            img.sprite = sprite;
+            img.preserveAspect = true;
+        end);
+        if (not ok) then
+            okAssign = false;
+            if (_module._spriteErrorLogged ~= true) then
+                _module._spriteErrorLogged = true;
+                print("[Cards] 牌面图片赋值失败: " .. tostring(err));
+            end
+        elseif (_module._spriteInfoLogged ~= true) then
+            _module._spriteInfoLogged = true;
+            local s = img.sprite;
+            print("[Cards] 赋值后 sprite=" .. tostring(s ~= nil)
+                .. " name=" .. tostring(s ~= nil and s.name or "nil")
+                .. " tex=" .. tostring(s ~= nil and s.texture ~= nil)
+                .. " w=" .. tostring(img.rectTransform.rect.width)
+                .. " h=" .. tostring(img.rectTransform.rect.height)
+                .. " enabled=" .. tostring(img.enabled)
+                .. " color=" .. tostring(img.color.a));
+        end
     end
     local childT = go.transform:Find("Text");
     if (childT ~= nil) then
         local txt = childT:GetComponent(typeof(CS.UnityEngine.UI.Text));
         if (txt ~= nil) then
-            txt.text = (sprite == nil) and fallbackText or "";
-            txt.enabled = (sprite == nil);
+            local useText = (sprite == nil) or (not okAssign);
+            txt.text = useText and fallbackText or "";
+            txt.enabled = useText;
         end
     end
 end
