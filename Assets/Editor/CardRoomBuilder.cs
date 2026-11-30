@@ -116,7 +116,7 @@ namespace NiuMa.EditorTools
                 handRt.anchorMax = new Vector2(0.5f, 0f);
                 handRt.pivot = new Vector2(0.5f, 0f);
                 handRt.sizeDelta = new Vector2(W - 120f, CardH + 16f);
-                handRt.anchoredPosition = new Vector2(0f, 150f);
+                handRt.anchoredPosition = new Vector2(0f, 260f);
                 var hlg = hand.AddComponent<HorizontalLayoutGroup>();
                 hlg.childAlignment = TextAnchor.MiddleCenter;
                 hlg.spacing = -18f;                 // 叠牌效果

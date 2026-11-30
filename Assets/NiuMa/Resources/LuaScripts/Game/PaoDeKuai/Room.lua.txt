@@ -3,8 +3,7 @@
 local base = require 'BehaviourBase';
 local Cards = require 'Game.CardShared.Cards';
 
--- 联调开关：轮到自己自动出一张牌，用于无点击验证出牌链路（正式版改 false）
-local AUTO_PLAY = true;
+-- 联调开关：URL 带 autoplay=1 时 GameManager.AutoPlay 为 true，客户端会自动出牌/过牌
 local rapidjson = require('rapidjson');
 
 local _module = setmetatable({}, { __index = base });
@@ -233,7 +232,7 @@ function _module:OnMessage(msgType, json)
             self:SetInfo("轮到你");
             -- 联调：autoplay=1 时立即打出第一张牌，用于验证出牌链路
             -- （不能靠 Update：ILuaBehaviour 没有 Update 回调）
-            if (AUTO_PLAY and self._hand ~= nil and #self._hand > 0) then
+            if (CS.NiuMa.GameManager.AutoPlay and self._hand ~= nil and #self._hand > 0) then
                 local card = self._hand[1];
                 local id = nil;
                 if (type(card) == "table") then
@@ -261,7 +260,7 @@ function _module:OnMessage(msgType, json)
         if (msg.success == false) then
             self:SetInfo("出牌失败: " .. tostring(msg.errMsg));
             -- 联调：压不过上家就自动不出，让对局能继续推进
-            if (AUTO_PLAY and tostring(msg.errMsg or ""):find("不够大") ~= nil) then
+            if (CS.NiuMa.GameManager.AutoPlay and tostring(msg.errMsg or ""):find("不够大") ~= nil) then
                 local body = rapidjson.encode({ venueId = CS.NiuMa.GameManager.Instance.VenueId, cardIds = {} });
                 CS.NiuMa.NetworkManager.Instance:SendMessage("MsgPaoDeKuaiPlayCard", body, true);
                 print("[LL] 自动不出");
@@ -350,5 +349,7 @@ function _module:Update()
     CS.NiuMa.NetworkManager.Instance:SendMessage("MsgPaoDeKuaiSync", syncBody, true);
 		end
 	end
+    return true;   -- 让 C# 的 handler 拿到明确的 bool（返回 nil 会抛 NullReferenceException）
 end
+
 return _module;

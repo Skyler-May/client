@@ -23,7 +23,7 @@ _module.messages = "MsgZhejiangMahjongSyncResp,MsgZhejiangMahjongDealCard,MsgZhe
     "MsgAddAvatar,MsgRemoveAvatar,MsgPlayerReadyResp,MsgEnterVenueResp";
 
 -- 联调：轮到自己自动打第一张；有碰杠选项时自动过（正式版改 false）
-local AUTO_PLAY = true;
+
 
 function _module:Awake()
     local obj = self.gameObject;
@@ -194,7 +194,7 @@ function _module:OnMessage(msgType, json)
             .. " must=" .. tostring(msg.mustPlay));
         if (self._myTurn) then
             self:SetInfo("轮到你出牌");
-            if (AUTO_PLAY and self._hand ~= nil and #self._hand > 0) then
+            if (CS.NiuMa.GameManager.AutoPlay and self._hand ~= nil and #self._hand > 0) then
                 self:OnPlayClick();
             end
         else
@@ -231,7 +231,7 @@ function _module:OnMessage(msgType, json)
         self:SetInfo("别人打出 " .. tostring(Cards.TileText(self._actionTile)) ..
             "，可 " .. table.concat(names, "/"));
         -- 联调：自动过（正式版应弹选项让玩家决定）
-        if (AUTO_PLAY) then
+        if (CS.NiuMa.GameManager.AutoPlay) then
             local body = rapidjson.encode({ venueId = CS.NiuMa.GameManager.Instance.VenueId, choice = 0 });
             CS.NiuMa.NetworkManager.Instance:SendMessage("MsgZhejiangMahjongActionResp", body, true);
             self._actionOptions = 0;
@@ -253,6 +253,7 @@ function _module:OnMessage(msgType, json)
         self:SetInfo("本局结束：" .. win .. "，番数 " .. tostring(msg.fan) .. "，积分 " .. tostring(delta));
         print("[ZhejiangMahjong] GameOver winner=" .. tostring(msg.winner) .. " fan=" .. tostring(msg.fan));
     end
+    return true;   -- 让 C# 的 handler 拿到明确的 bool（返回 nil 会抛 NullReferenceException）
 end
 
 return _module;

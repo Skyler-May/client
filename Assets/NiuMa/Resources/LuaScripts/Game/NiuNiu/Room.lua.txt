@@ -126,6 +126,7 @@ function _module:OnMessage(msgType, json)
         self:SetInfo("本局结束：" .. win .. "，庄家 " .. tostring(msg.banker) .. "，积分 " .. tostring(delta));
         print("[NiuNiu] GameOver winner=" .. tostring(msg.winner) .. " delta=" .. tostring(delta));
     end
+    return true;   -- 让 C# 的 handler 拿到明确的 bool（返回 nil 会抛 NullReferenceException）
 end
 
 return _module;
