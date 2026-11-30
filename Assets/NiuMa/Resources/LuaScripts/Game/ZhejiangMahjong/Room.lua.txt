@@ -1,8 +1,15 @@
--- 描述：浙江麻将牌桌脚本（网狐规则移植，极简 UI，美术待替换）
--- 协议：与服务端 MsgZhejiangMahjong* 对齐（见 Server/ZhejiangMahjong/ZhejiangMahjongMessages.h）
+-- 描述：浙江麻将牌桌（网狐规则移植）
+-- 协议：MsgZhejiangMahjong{Sync,SyncResp,DealCard,HandCard,Draw,Turn,Discard,
+--        DiscardResp,Action,ActionResp,Pong,Gang,GameOver}
 --
--- 玩法动作：选中一张牌 → 出牌（Discard）；别人打牌时若可碰/杠，用「出牌」=碰/杠、「不出」=过。
--- 选项位掩码：bit1=碰、bit2=杠（0 表示过），与服务端 ZhejiangMahjongRoom 的 mask 定义一致。
+-- 关键点（与其他三款一致，都是踩过的坑）：
+--   · 牌模板在 Hand 下，查找兼容 "Hand/CardTemplate"
+--   · 消息里的 venueId 用 GameManager.Instance.VenueId（Lua 自己那份可能为空）
+--   · 商户登录不会自动取消息签名密钥，Start 时主动取
+--   · ILuaBehaviour 没有 Update 回调，自动逻辑挂在消息处理里
+--
+-- 牌编码：color = floor(tile/16) % 16（0万 1条 2筒 3字），value = tile % 16
+-- 操作位掩码：bit1=碰、bit2=杠（0 表示过）
 local base = require 'BehaviourBase';
 local Cards = require 'Game.CardShared.Cards';
 local rapidjson = require('rapidjson');
@@ -12,31 +19,20 @@ local _module = setmetatable({}, { __index = base });
 _module.messages = "MsgZhejiangMahjongSyncResp,MsgZhejiangMahjongDealCard,MsgZhejiangMahjongHandCard," ..
     "MsgZhejiangMahjongDraw,MsgZhejiangMahjongTurn,MsgZhejiangMahjongDiscardResp," ..
     "MsgZhejiangMahjongAction,MsgZhejiangMahjongPong,MsgZhejiangMahjongGang," ..
-    "MsgZhejiangMahjongGameOver";
+    "MsgZhejiangMahjongGameOver," ..
+    "MsgAddAvatar,MsgRemoveAvatar,MsgPlayerReadyResp,MsgEnterVenueResp";
 
--- 牌编码：color=(tile & 0xF0)>>4，value=tile & 0x0F
-local COLORS = { "万", "条", "筒", "字" };
-local ZI = { "东", "南", "西", "北", "中", "发", "白" };
-
-local function tileText(tile)
-    local color = math.floor(tile / 16) % 16;
-    local value = tile % 16;
-    if (color == 3) then
-        return ZI[value] or ("字" .. tostring(value));
-    end
-    local num = { "一", "二", "三", "四", "五", "六", "七", "八", "九" };
-    return (num[value] or tostring(value)) .. (COLORS[color + 1] or "");
-end
+-- 联调：轮到自己自动打第一张；有碰杠选项时自动过（正式版改 false）
+local AUTO_PLAY = true;
 
 function _module:Awake()
     local obj = self.gameObject;
     local ui = CS.NiuMa.LuaUGUI;
 
     self._hand = {};
-    self._selected = nil;
     self._mySeat = 0;
     self._myTurn = false;
-    self._actionOptions = 0;   -- 当前可选的碰杠选项（0 表示没有待操作）
+    self._actionOptions = 0;
     self._actionTile = 0;
 
     local child = obj.transform:Find("Info");
@@ -48,18 +44,12 @@ function _module:Awake()
         self._handParent = child.gameObject;
     end
     child = obj.transform:Find("CardTemplate");
+    if (child == nil) then
+        child = obj.transform:Find("Hand/CardTemplate");
+    end
     if (child ~= nil) then
         self._cardTemplate = child.gameObject;
         self._cardTemplate:SetActive(false);
-    end
-
-    self._players = {};
-    for i = 0, 7 do
-        child = obj.transform:Find("Player" .. i);
-        if (child == nil) then
-            break
-        end
-        self._players[i] = child.gameObject;
     end
 
     child = obj.transform:Find("BtnPlay");
@@ -76,8 +66,20 @@ function _module:Awake()
     if (child ~= nil) then
         ui.AddBtnClick(child.gameObject, self.OnSyncClick);
     end
+end
 
-    self:SetButtons(false, false);
+function _module:Start()
+    print("[ZhejiangMahjong] Room.Start");
+    CS.NiuMa.GameManager.Instance:AuthGet("/player/message/secret", function(code, text)
+        if (code ~= 200) then return; end
+        local t = rapidjson.decode(text or "{}");
+        local secret = (t ~= nil) and t.secret or nil;
+        if (secret ~= nil) then
+            CS.NiuMa.GameManager.Instance:SetMessageSecret(tostring(secret));
+        end
+    end);
+    CS.NiuMa.NetworkManager.Instance:SendInnerMessage("MsgPlayerReady");
+    print("[ZhejiangMahjong] 已发送准备");
 end
 
 function _module:SetInfo(text)
@@ -86,18 +88,12 @@ function _module:SetInfo(text)
     end
 end
 
-function _module:SetButtons(canPlay, canPass)
-    if (self._btnPlay ~= nil) then
-        self._btnPlay:SetActive(canPlay);
-    end
-    if (self._btnPass ~= nil) then
-        self._btnPass:SetActive(canPass);
-    end
-end
-
 function _module:RenderHand(tiles)
     self._hand = tiles or {};
-    self._selected = nil;
+    print("[ZM] RenderHand n=" .. tostring(#self._hand)
+        .. " parent=" .. tostring(self._handParent ~= nil)
+        .. " tpl=" .. tostring(self._cardTemplate ~= nil)
+        .. " t1=" .. tostring(type(self._hand[1])));
     if (self._handParent == nil or self._cardTemplate == nil) then
         return;
     end
@@ -109,63 +105,38 @@ function _module:RenderHand(tiles)
         local go = CS.UnityEngine.GameObject.Instantiate(self._cardTemplate, t);
         go:SetActive(true);
         Cards.ApplyTile(go, tile);
-        local index = i;
-        CS.NiuMa.LuaUGUI.AddBtnClick(go, function()
-            _module:SelectTile(index, go);
-        end);
     end
-end
-
-function _module:SelectTile(index, go)
-    -- 再次点击取消选择
-    if (self._selected == index) then
-        self._selected = nil;
-        go.transform.localPosition = CS.UnityEngine.Vector3(0, 0, 0);
-        self:SetInfo("已取消选择");
-        return;
-    end
-    self._selected = index;
-    local t = self._handParent.transform;
-    for i = 0, t.childCount - 1 do
-        t:GetChild(i).localPosition = CS.UnityEngine.Vector3(0, 0, 0);
-    end
-    go.transform.localPosition = CS.UnityEngine.Vector3(0, 18, 0);
-    self:SetInfo("已选 " .. tileText(self._hand[index] or 0));
 end
 
 function _module:OnPlayClick()
-    -- 1) 有待处理的碰/杠：出牌按钮=碰（优先杠）
+    -- 有待处理的碰/杠：出牌按钮 = 确认碰/杠
     if (self._actionOptions ~= 0) then
         local choice = 0;
-        if (self._actionOptions % 4 >= 2) then
-            choice = 2;  -- 杠
+        if (math.floor(self._actionOptions / 2) % 2 == 1) then
+            choice = 2;
         elseif (self._actionOptions % 2 == 1) then
-            choice = 1;  -- 碰
+            choice = 1;
         end
-        local json = rapidjson.encode({ venueId = _module._venueId or "", choice = choice });
-        CS.NiuMa.NetworkManager.Instance:SendMessage("MsgZhejiangMahjongActionResp", json, true);
-        self:SetInfo(choice == 2 and "选择杠" or (choice == 1 and "选择碰" or "过"));
+        local body = rapidjson.encode({ venueId = CS.NiuMa.GameManager.Instance.VenueId, choice = choice });
+        CS.NiuMa.NetworkManager.Instance:SendMessage("MsgZhejiangMahjongActionResp", body, true);
         self._actionOptions = 0;
-        self:SetButtons(false, false);
         return;
     end
-    -- 2) 正常出牌
-    if (self._selected == nil) then
-        self:SetInfo("请先选一张牌");
+    if (self._hand == nil or #self._hand < 1) then
         return;
     end
-    local tile = self._hand[self._selected];
-    local json = rapidjson.encode({ venueId = _module._venueId or "", tile = tile });
-    CS.NiuMa.NetworkManager.Instance:SendMessage("MsgZhejiangMahjongDiscard", json, true);
-    print("[ZhejiangMahjong] 出牌 " .. tileText(tile));
+    local tile = self._hand[1];
+    local body = rapidjson.encode({ venueId = CS.NiuMa.GameManager.Instance.VenueId, tile = tile });
+    CS.NiuMa.NetworkManager.Instance:SendMessage("MsgZhejiangMahjongDiscard", body, true);
+    print("[ZhejiangMahjong] 出牌 tile=" .. tostring(tile));
+    self._myTurn = false;
 end
 
 function _module:OnPassClick()
     if (self._actionOptions ~= 0) then
-        local json = rapidjson.encode({ venueId = _module._venueId or "", choice = 0 });
-        CS.NiuMa.NetworkManager.Instance:SendMessage("MsgZhejiangMahjongActionResp", json, true);
+        local body = rapidjson.encode({ venueId = CS.NiuMa.GameManager.Instance.VenueId, choice = 0 });
+        CS.NiuMa.NetworkManager.Instance:SendMessage("MsgZhejiangMahjongActionResp", body, true);
         self._actionOptions = 0;
-        self:SetButtons(false, false);
         self:SetInfo("过");
         return;
     end
@@ -173,74 +144,98 @@ function _module:OnPassClick()
 end
 
 function _module:OnSyncClick()
-    CS.NiuMa.NetworkManager.Instance:SendInnerMessage("MsgZhejiangMahjongSync");
-    print("[ZhejiangMahjong] 请求同步");
+    local body = rapidjson.encode({ venueId = CS.NiuMa.GameManager.Instance.VenueId });
+    CS.NiuMa.NetworkManager.Instance:SendMessage("MsgZhejiangMahjongSync", body, true);
 end
 
 function _module:OnMessage(msgType, json)
     local msg = rapidjson.decode(json or "{}");
+
     if (msgType == "MsgZhejiangMahjongSyncResp") then
-        self._venueId = msg.venueId or self._venueId;
-        self._mySeat = msg.seat or 0;
+        self._mySeat = tonumber(msg.seat) or 0;
         if (msg.hand ~= nil) then
             self:RenderHand(msg.hand);
         end
-        local awaiting = self._actionOptions ~= 0;
-        self._myTurn = (msg.current == self._mySeat);
-        self:SetButtons(self._myTurn or awaiting, awaiting);
-        self:SetInfo("房间 " .. tostring(msg.number) .. " 底分 " .. tostring(msg.baseScore) ..
-            " 庄家 " .. tostring(msg.dealer) .. " 手牌 " .. tostring(#self._hand) .. " 张");
+        self:SetInfo("房间 " .. tostring(msg.number) .. " 底分 " .. tostring(msg.baseScore)
+            .. " 庄家 " .. tostring(msg.dealer) .. " 手牌 " .. tostring(#self._hand) .. " 张");
+
     elseif (msgType == "MsgZhejiangMahjongDealCard") then
-        self:SetInfo("发牌中，庄家座位 " .. tostring(msg.dealer) ..
-            (msg.kingCard ~= nil and (" 财神 " .. tileText(msg.kingCard)) or ""));
+        self:SetInfo("发牌中，庄家 " .. tostring(msg.dealer)
+            .. (msg.kingCard ~= nil and (" 财神 " .. tostring(Cards.TileText(msg.kingCard))) or ""));
+
     elseif (msgType == "MsgZhejiangMahjongHandCard") then
+        print("[ZM] HandCard hand=" .. tostring(msg.hand ~= nil) .. " n=" .. tostring(msg.hand ~= nil and #msg.hand or -1));
         self:RenderHand(msg.hand);
+
     elseif (msgType == "MsgZhejiangMahjongDraw") then
-        local who = (msg.seat == self._mySeat) and "你" or ("座位 " .. tostring(msg.seat));
-        self:SetInfo(who .. " 摸牌 " .. tileText(msg.tile) .. "，剩余 " .. tostring(msg.leftNum) .. " 张");
+        local who = (tonumber(msg.seat) == self._mySeat) and "你" or ("座位 " .. tostring(msg.seat));
+        self:SetInfo(who .. " 摸牌 " .. tostring(Cards.TileText(msg.tile)) .. "，剩余 " .. tostring(msg.leftNum));
+
     elseif (msgType == "MsgZhejiangMahjongTurn") then
-        self._myTurn = (msg.seat == self._mySeat);
-        local awaiting = self._actionOptions ~= 0;
-        self:SetButtons(self._myTurn or awaiting, awaiting);
+        local seat = tonumber(msg.seat) or -1;
+        self._myTurn = (seat == self._mySeat);
+        print("[ZhejiangMahjong] turn seat=" .. tostring(seat) .. " my=" .. tostring(self._mySeat)
+            .. " must=" .. tostring(msg.mustPlay));
         if (self._myTurn) then
-            self:SetInfo("轮到你出牌" .. (msg.second and (" " .. tostring(msg.second) .. "s") or ""));
+            self:SetInfo("轮到你出牌");
+            if (AUTO_PLAY and self._hand ~= nil and #self._hand > 0) then
+                self:OnPlayClick();
+            end
         else
-            self:SetInfo("等待座位 " .. tostring(msg.seat));
+            self:SetInfo("等待座位 " .. tostring(seat));
         end
+
     elseif (msgType == "MsgZhejiangMahjongDiscardResp") then
         if (msg.success == false) then
             self:SetInfo("出牌失败：" .. tostring(msg.errMsg));
         else
-            local who = (msg.seat == self._mySeat) and "你" or ("座位 " .. tostring(msg.seat));
-            self:SetInfo(who .. " 打出 " .. tileText(msg.tile));
+            local who = (tonumber(msg.seat) == self._mySeat) and "你" or ("座位 " .. tostring(msg.seat));
+            self:SetInfo(who .. " 打出 " .. tostring(Cards.TileText(msg.tile)));
+            -- 出牌成功：把自己的牌从手牌移除
+            if (tonumber(msg.seat) == self._mySeat and self._hand ~= nil) then
+                local rest = {};
+                local removed = false;
+                for _, t in ipairs(self._hand) do
+                    if (not removed and tonumber(t) == tonumber(msg.tile)) then
+                        removed = true;
+                    else
+                        table.insert(rest, t);
+                    end
+                end
+                self:RenderHand(rest);
+            end
         end
+
     elseif (msgType == "MsgZhejiangMahjongAction") then
         self._actionOptions = tonumber(msg.options) or 0;
-        self._actionTile = msg.tile or 0;
+        self._actionTile = tonumber(msg.tile) or 0;
         local names = {};
-        local v = self._actionOptions;
-        if (v % 2 == 1) then
-            table.insert(names, "碰");
+        if (self._actionOptions % 2 == 1) then table.insert(names, "碰"); end
+        if (math.floor(self._actionOptions / 2) % 2 == 1) then table.insert(names, "杠"); end
+        self:SetInfo("别人打出 " .. tostring(Cards.TileText(self._actionTile)) ..
+            "，可 " .. table.concat(names, "/"));
+        -- 联调：自动过（正式版应弹选项让玩家决定）
+        if (AUTO_PLAY) then
+            local body = rapidjson.encode({ venueId = CS.NiuMa.GameManager.Instance.VenueId, choice = 0 });
+            CS.NiuMa.NetworkManager.Instance:SendMessage("MsgZhejiangMahjongActionResp", body, true);
+            self._actionOptions = 0;
+            print("[ZhejiangMahjong] 自动过");
         end
-        if (math.floor(v / 2) % 2 == 1) then
-            table.insert(names, "杠");
-        end
-        self:SetButtons(self._actionOptions ~= 0, self._actionOptions ~= 0);
-        self:SetInfo("别人打出 " .. tileText(self._actionTile) ..
-            "，可 " .. table.concat(names, "/") ..
-            "（出牌=确认，不出=过" .. (msg.second and ("，" .. tostring(msg.second) .. "s") or "") .. "）");
+
     elseif (msgType == "MsgZhejiangMahjongPong") then
-        self:SetInfo("座位 " .. tostring(msg.seat) .. " 碰 " .. tileText(msg.tile));
+        self:SetInfo("座位 " .. tostring(msg.seat) .. " 碰 " .. tostring(Cards.TileText(msg.tile)));
+
     elseif (msgType == "MsgZhejiangMahjongGang") then
-        self:SetInfo("座位 " .. tostring(msg.seat) .. " 杠 " .. tileText(msg.tile));
+        self:SetInfo("座位 " .. tostring(msg.seat) .. " 杠 " .. tostring(Cards.TileText(msg.tile)));
+
     elseif (msgType == "MsgZhejiangMahjongGameOver") then
-        self:SetButtons(false, false)
-        local deltas = msg.deltas or {};
-        local myDelta = deltas[self._mySeat + 1] or 0;
-        local win = (msg.winner == self._mySeat) and "你胡了" or ("赢家座位 " .. tostring(msg.winner));
-        self:SetInfo("本局结束：" .. win .. "，番数 " .. tostring(msg.fan) ..
-            "，我的积分 " .. tostring(myDelta));
-        print("[ZhejiangMahjong] GameOver winner=" .. tostring(msg.winner) .. " myDelta=" .. tostring(myDelta));
+        local delta = 0;
+        if (msg.deltas ~= nil and msg.deltas[self._mySeat + 1] ~= nil) then
+            delta = msg.deltas[self._mySeat + 1];
+        end
+        local win = (tonumber(msg.winner) == self._mySeat) and "你胡了" or ("赢家座位 " .. tostring(msg.winner));
+        self:SetInfo("本局结束：" .. win .. "，番数 " .. tostring(msg.fan) .. "，积分 " .. tostring(delta));
+        print("[ZhejiangMahjong] GameOver winner=" .. tostring(msg.winner) .. " fan=" .. tostring(msg.fan));
     end
 end
 
