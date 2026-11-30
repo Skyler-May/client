@@ -180,19 +180,19 @@ function _module:OnPlayClick()
         print("[Landlord] 未选牌");
         return;
     end
-    local json = rapidjson.encode({ venueId = _module._venueId or "", cardIds = cards });
+    local json = rapidjson.encode({ venueId = CS.NiuMa.GameManager.Instance.VenueId, cardIds = cards });
     CS.NiuMa.NetworkManager.Instance:SendMessage("MsgLandlordPlayCard", json, true);
     print("[Landlord] 出牌 " .. tostring(#cards) .. " 张");
 end
 
 function _module:OnPassClick()
-    local json = rapidjson.encode({ venueId = _module._venueId or "", cardIds = {} });
+    local json = rapidjson.encode({ venueId = CS.NiuMa.GameManager.Instance.VenueId, cardIds = {} });
     CS.NiuMa.NetworkManager.Instance:SendMessage("MsgLandlordPlayCard", json, true);
     print("[Landlord] 不出");
 end
 
 function _module:OnSyncClick()
-    local syncBody = rapidjson.encode({ venueId = _module._venueId or "" });
+    local syncBody = rapidjson.encode({ venueId = CS.NiuMa.GameManager.Instance.VenueId });
     CS.NiuMa.NetworkManager.Instance:SendMessage("MsgLandlordSync", syncBody, true);
     print("[Landlord] 请求同步");
 end
@@ -229,15 +229,18 @@ function _module:OnMessage(msgType, json)
                 local card = self._hand[1];
                 local id = nil;
                 if (type(card) == "table") then
-                    -- 编码：id = (point << 8) | suit（不要用 card.id，那是序号）
-                    local p = tonumber(card.point) or 0;
-                    local s = tonumber(card.suit) or 0;
-                    if (p > 0 and s > 0) then id = p * 256 + s; end
+                    -- 服务端用 PokerCard::getId() 比对，发牌堆序号（不是 point<<8|suit）
+                    id = tonumber(card.id);
+                    if (id == nil) then
+                        local p = tonumber(card.point) or 0;
+                        local s = tonumber(card.suit) or 0;
+                        if (p > 0 and s > 0) then id = p * 256 + s; end
+                    end
                 else
                     id = tonumber(card);
                 end
                 if (id ~= nil) then
-                    local body = rapidjson.encode({ venueId = self._venueId or "", cardIds = { id } });
+                    local body = rapidjson.encode({ venueId = CS.NiuMa.GameManager.Instance.VenueId, cardIds = { id } });
                     CS.NiuMa.NetworkManager.Instance:SendMessage("MsgLandlordPlayCard", body, true);
                     print("[LL] 自动出牌 id=" .. tostring(id) .. " 座位=" .. tostring(msg.seat));
                 end
@@ -246,10 +249,37 @@ function _module:OnMessage(msgType, json)
             self:SetInfo("等待座位 " .. tostring(msg.seat));
         end
     elseif (msgType == "MsgLandlordPlayCardResp") then
+        print("[LL] PlayCardResp success=" .. tostring(msg.success) .. " passed=" .. tostring(msg.passed) .. " err=" .. tostring(msg.errMsg));
         if (msg.success == false) then
             self:SetInfo("出牌失败: " .. tostring(msg.errMsg));
+            -- 联调：压不过上家就自动不出，让对局能继续推进
+            if (AUTO_PLAY and tostring(msg.errMsg or ""):find("不够大") ~= nil) then
+                local body = rapidjson.encode({ venueId = CS.NiuMa.GameManager.Instance.VenueId, cardIds = {} });
+                CS.NiuMa.NetworkManager.Instance:SendMessage("MsgLandlordPlayCard", body, true);
+                print("[LL] 自动不出");
+            end
         else
             self:SetInfo((msg.passed and "不出" or "出牌") .. "，剩余 " .. tostring(msg.leftNums));
+            -- 出牌成功后把手牌里打出去的牌移除，否则会一直重复出同一张
+            if (not msg.passed and msg.cards ~= nil and self._hand ~= nil) then
+                local outIds = {};
+                for _, c in ipairs(msg.cards) do
+                    if (type(c) == "table") then
+                        outIds[tostring(c.point) .. "_" .. tostring(c.suit)] = true;
+                    end
+                end
+                local rest = {};
+                for _, c in ipairs(self._hand) do
+                    local key = nil;
+                    if (type(c) == "table") then
+                        key = tostring(c.point) .. "_" .. tostring(c.suit);
+                    end
+                    if (key == nil or not outIds[key]) then
+                        table.insert(rest, c);
+                    end
+                end
+                self:RenderHand(rest);
+            end
         end
     elseif (msgType == "MsgLandlordGameOver") then
         self:EnableButtons(false);
@@ -277,7 +307,7 @@ function _module:Start()
 		local t = rapidjson.decode(text or "{}");
 		local secret = (t ~= nil) and t.secret or nil;
 		if (secret ~= nil) then
-			CS.NiuMa.GameManager.Instance.Secret = tostring(secret);
+			CS.NiuMa.GameManager.Instance:SetMessageSecret(tostring(secret));
 			print("[LL] 已设置签名密钥 len=" .. tostring(#tostring(secret)));
 		end
 	end);
@@ -292,7 +322,7 @@ function _module:Update()
             local card = self._hand[1];
             local id = (type(card) == "table") and tonumber(card.id) or tonumber(card);
             if (id ~= nil) then
-                local json = rapidjson.encode({ venueId = self._venueId or "", cardIds = { id } });
+                local json = rapidjson.encode({ venueId = CS.NiuMa.GameManager.Instance.VenueId, cardIds = { id } });
                 CS.NiuMa.NetworkManager.Instance:SendMessage("MsgLandlordPlayCard", json, true);
                 print("[LL] 自动出牌 id=" .. tostring(id));
                 self._myTurn = false;
@@ -308,7 +338,7 @@ function _module:Update()
 	if (self._autoReadyElapsed > 3.0) then
 		self._autoReadyElapsed = 0;
 		if (self._hand == nil or #self._hand == 0) then
-			local syncBody = rapidjson.encode({ venueId = _module._venueId or "" });
+			local syncBody = rapidjson.encode({ venueId = CS.NiuMa.GameManager.Instance.VenueId });
     CS.NiuMa.NetworkManager.Instance:SendMessage("MsgLandlordSync", syncBody, true);
 		end
 	end

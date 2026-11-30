@@ -345,6 +345,14 @@ namespace NiuMa
             set { secret = value; }
         }
 
+        /// <summary>供 Lua 调用：商户登录路径下主动写入消息签名密钥</summary>
+        public void SetMessageSecret(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return;
+            Secret = s;
+            Debug.Log($"[GM] 消息密钥已设置 len={s.Length}");
+        }
+
         // 鏄惁姝ｅ湪璇锋眰娑堟伅瀵嗛挜
         private bool _requestingSecret = false;
 
