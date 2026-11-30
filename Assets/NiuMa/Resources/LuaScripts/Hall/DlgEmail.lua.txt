@@ -2,12 +2,39 @@ local base = require 'BehaviourBase';
 
 local _module = setmetatable({}, { __index = base });
 
+-- 递归按名字查找子节点（Lua 侧没有现成的深度查找）
+local function FindDeep(root, name)
+	if (root == nil) then
+		return nil;
+	end
+	local found = root:Find(name);
+	if (found ~= nil) then
+		return found;
+	end
+	for i = 0, root.childCount - 1 do
+		local r = FindDeep(root:GetChild(i), name);
+		if (r ~= nil) then
+			return r;
+		end
+	end
+	return nil;
+end
+
 function _module:Awake()
     local obj = self.gameObject;
+    -- 兼容不同的层级：优先 Frame/BtnClose，找不到就全树搜索（预制体改版后路径会变）
 	local child = obj.transform:Find("Frame/BtnClose");
+	if (child == nil) then
+		child = FindDeep(obj.transform, "BtnClose");
+	end
 	if (child ~= nil) then
 		CS.NiuMa.LuaUGUI.AddBtnClick(child.gameObject, self.OnCloseClick);
+	else
+		print("[DlgEmail] 未找到 BtnClose，弹窗将无法关闭");
 	end
+	-- 邮件功能尚未实现（Frame 下只有 Title/BtnClose/Bottom 空壳），
+	-- 默认保持隐藏，避免登录后被空弹窗挡住
+	self:Show(false);
 end
 
 function _module:Start()

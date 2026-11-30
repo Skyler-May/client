@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <MainManifest>
   <AssetBundle>common.ab</AssetBundle>
-  <AssetBundle>configs.ab</AssetBundle>
   <AssetBundle>gamelist.ab</AssetBundle>
   <AssetBundle>hall/main.ab</AssetBundle>
   <AssetBundle>hall/dialogs.ab</AssetBundle>

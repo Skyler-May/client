@@ -136,7 +136,9 @@ function _module:Awake()
 			DlgEmail:Awake();
 			self._dlgEmail = DlgEmail;
 		end
-		child1 = child:Find("DlgService");
+		-- 诊断：确认弹窗节点是否被找到（找不到会导致邮件弹窗无法关闭）
+	print("[Hall] Popups 节点=" .. tostring(child ~= nil) .. " DlgEmail=" .. tostring(self._dlgEmail ~= nil) .. " DlgService节点=" .. tostring(child1 ~= nil));
+	child1 = child:Find("DlgService");
 		if (child1 ~= nil) then
 			DlgService.gameObject = child1.gameObject;
 			DlgService:Awake();
@@ -415,6 +417,14 @@ function _module.OnGameClick(gameName)
 		self:OnLackeyClick();
 	elseif (gameName == "GuanDan") then
 		self:OnGuanDanClick();
+	elseif (gameName == "PaoDeKuai") then
+		self:OnPaoDeKuaiClick();
+	elseif (gameName == "Landlord") then
+		self:OnLandlordClick();
+	elseif (gameName == "NiuNiu") then
+		self:OnNiuNiuClick();
+	elseif (gameName == "ZhejiangMahjong") then
+		self:OnZhejiangMahjongClick();
 	else
 		CS.NiuMa.GameManager.Instance:ShowPromptTip("暂未开放，敬请期待", 2.0);
 	end
@@ -457,6 +467,40 @@ function _module:OnGuanDanClick()
     print("[Hall] load GuanDan obj=" .. tostring(obj));
 	if (obj ~= nil) then
 		CS.NiuMa.GameManager.Instance:CreateHallRoom("GuanDan-Hall", obj, true);
+	end
+end
+
+-- 网狐移植的四款：跑得快/斗地主/经典牛牛/浙江麻将
+-- 包名约定 prefabs/<game 小写>.ab，与 Game/CardGameBundleSetup.cs 保持一致
+function _module:OnPaoDeKuaiClick()
+	local obj = CS.NiuMa.ResourceManager.Instance:LoadResource("Prefabs/Game/PaoDeKuai/Hall", "prefabs/paodekuai.ab", "Assets/NiuMa/Resources/", ".prefab");
+	print("[Hall] load PaoDeKuai obj=" .. tostring(obj));
+	if (obj ~= nil) then
+		CS.NiuMa.GameManager.Instance:CreateHallRoom("PaoDeKuai-Hall", obj, true);
+	end
+end
+
+function _module:OnLandlordClick()
+	local obj = CS.NiuMa.ResourceManager.Instance:LoadResource("Prefabs/Game/Landlord/Hall", "prefabs/landlord.ab", "Assets/NiuMa/Resources/", ".prefab");
+	print("[Hall] load Landlord obj=" .. tostring(obj));
+	if (obj ~= nil) then
+		CS.NiuMa.GameManager.Instance:CreateHallRoom("Landlord-Hall", obj, true);
+	end
+end
+
+function _module:OnNiuNiuClick()
+	local obj = CS.NiuMa.ResourceManager.Instance:LoadResource("Prefabs/Game/NiuNiu/Hall", "prefabs/niuniu.ab", "Assets/NiuMa/Resources/", ".prefab");
+	print("[Hall] load NiuNiu obj=" .. tostring(obj));
+	if (obj ~= nil) then
+		CS.NiuMa.GameManager.Instance:CreateHallRoom("NiuNiu-Hall", obj, true);
+	end
+end
+
+function _module:OnZhejiangMahjongClick()
+	local obj = CS.NiuMa.ResourceManager.Instance:LoadResource("Prefabs/Game/ZhejiangMahjong/Hall", "prefabs/zhejiangmahjong.ab", "Assets/NiuMa/Resources/", ".prefab");
+	print("[Hall] load ZhejiangMahjong obj=" .. tostring(obj));
+	if (obj ~= nil) then
+		CS.NiuMa.GameManager.Instance:CreateHallRoom("ZhejiangMahjong-Hall", obj, true);
 	end
 end
 

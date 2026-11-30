@@ -83,4 +83,25 @@
 	<AssetBundle>prefabs/guandan.ab</AssetBundle>
 	<AssetBundle>sounds/guandan.ab</AssetBundle>
   </Game>
+  <!-- 网狐移植的四款：极简 UI，仅依赖各自的 prefab 包与公共占位资源 -->
+  <Game Name="PaoDeKuai">
+    <AssetBundle>prefabs/paodekuai.ab</AssetBundle>
+    <AssetBundle>prefabs/common.ab</AssetBundle>
+    <AssetBundle>images/pokers.ab</AssetBundle>
+  </Game>
+  <Game Name="Landlord">
+    <AssetBundle>prefabs/landlord.ab</AssetBundle>
+    <AssetBundle>prefabs/common.ab</AssetBundle>
+    <AssetBundle>images/pokers.ab</AssetBundle>
+  </Game>
+  <Game Name="NiuNiu">
+    <AssetBundle>prefabs/niuniu.ab</AssetBundle>
+    <AssetBundle>prefabs/common.ab</AssetBundle>
+    <AssetBundle>images/pokers.ab</AssetBundle>
+  </Game>
+  <Game Name="ZhejiangMahjong">
+    <AssetBundle>prefabs/zhejiangmahjong.ab</AssetBundle>
+    <AssetBundle>prefabs/common.ab</AssetBundle>
+    <AssetBundle>images/game.ab</AssetBundle>
+  </Game>
 </GameManifest>

@@ -1,0 +1,101 @@
+-- 描述：跑得快大厅脚本（网狐规则移植，美术后续替换）
+-- 结构对齐 Game/Landlord/Hall.lua.txt
+local base = require 'BehaviourBase';
+local RoomList = require "Game.ZhejiangMahjong.RoomList";
+local com_def = require 'Common.Defines';
+
+local _module = setmetatable({}, { __index = base });
+
+_module.BundleName = "prefabs/zhejiangmahjong.ab";
+
+function _module:Awake()
+    local obj = self.gameObject;
+    local ui = CS.NiuMa.LuaUGUI;
+
+    local child = obj.transform:Find("RoomList");
+    if (child ~= nil) then
+        RoomList.gameObject = child.gameObject;
+        RoomList:Awake();
+        self._roomList = RoomList;
+    end
+    child = obj.transform:Find("EmptyTip");
+    if (child ~= nil) then
+        self._emptyTip = child.gameObject;
+    end
+    child = obj.transform:Find("DlgCreate");
+    if (child ~= nil) then
+        self._dlgCreate = child.gameObject;
+    end
+    child = obj.transform:Find("DlgJoin");
+    if (child ~= nil) then
+        self._dlgJoin = child.gameObject;
+    end
+
+    child = obj.transform:Find("BtnBack");
+    if (child ~= nil) then
+        ui.AddBtnClick(child.gameObject, self.OnBackClick);
+    end
+    child = obj.transform:Find("BtnCreate");
+    if (child ~= nil) then
+        ui.AddBtnClick(child.gameObject, self.OnCreateClick);
+    end
+    child = obj.transform:Find("BtnJoin");
+    if (child ~= nil) then
+        ui.AddBtnClick(child.gameObject, self.OnJoinClick);
+    end
+    child = obj.transform:Find("BtnRefresh");
+    if (child ~= nil) then
+        ui.AddBtnClick(child.gameObject, self.OnRefreshClick);
+    end
+
+    if (self._roomList ~= nil) then
+        self._roomList:SetEmptyTip(self._emptyTip);
+        self._roomList:SetEnterCallback(self.OnEnterVenue);
+    end
+end
+
+function _module:Start()
+    if (self._roomList ~= nil) then
+        self._roomList:Start();
+    end
+end
+
+-- 进入牌桌：加载房间预制体
+function _module.OnEnterVenue()
+    local gm = CS.NiuMa.GameManager.Instance;
+    if (gm:GetGameRoom() ~= nil) then
+        return;
+    end
+    local prefab = CS.NiuMa.ResourceManager.Instance:LoadResource(
+        "Prefabs/Game/ZhejiangMahjong/Room", _module.BundleName, "Assets/NiuMa/Resources/", ".prefab");
+    if (prefab ~= nil) then
+        gm:CreateHallRoom("ZhejiangMahjong-Room", prefab, false);
+    end
+end
+
+function _module.OnBackClick()
+    CS.NiuMa.GameManager.Instance:DestroyGameHall();
+end
+
+function _module.OnCreateClick()
+    local self = _module;
+    if (self._dlgCreate ~= nil) then
+        self._dlgCreate:SetActive(true);
+    end
+end
+
+function _module.OnJoinClick()
+    local self = _module;
+    if (self._dlgJoin ~= nil) then
+        self._dlgJoin:SetActive(true);
+    end
+end
+
+function _module.OnRefreshClick()
+    local self = _module;
+    if (self._roomList ~= nil) then
+        self._roomList:RefreshList();
+    end
+end
+
+return _module;
