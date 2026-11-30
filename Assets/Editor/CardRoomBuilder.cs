@@ -116,7 +116,7 @@ namespace NiuMa.EditorTools
                 handRt.anchorMax = new Vector2(0.5f, 0f);
                 handRt.pivot = new Vector2(0.5f, 0f);
                 handRt.sizeDelta = new Vector2(W - 120f, CardH + 16f);
-                handRt.anchoredPosition = new Vector2(0f, 96f);
+                handRt.anchoredPosition = new Vector2(0f, 150f);
                 var hlg = hand.AddComponent<HorizontalLayoutGroup>();
                 hlg.childAlignment = TextAnchor.MiddleCenter;
                 hlg.spacing = -18f;                 // 叠牌效果
@@ -140,11 +140,11 @@ namespace NiuMa.EditorTools
 
                 // 操作按钮
                 float bx = -60f;
-                MakeButton("BtnSync", root.transform, btn, font, "同步", bx, 24f, new Vector2(150f, 62f));
+                MakeButton("BtnSync", root.transform, btn, font, "同步", bx, 150f, new Vector2(150f, 62f));
                 if (cfg.ShowPlay)
                 {
-                    MakeButton("BtnPass", root.transform, btn, font, "不出", bx - 170f, 24f, new Vector2(150f, 62f));
-                    MakeButton("BtnPlay", root.transform, btnRed, font, "出牌", bx - 340f, 24f, new Vector2(150f, 62f));
+                    MakeButton("BtnPass", root.transform, btn, font, "不出", bx - 170f, 150f, new Vector2(150f, 62f));
+                    MakeButton("BtnPlay", root.transform, btnRed, font, "出牌", bx - 340f, 150f, new Vector2(150f, 62f));
                 }
 
                 Save(root, "Assets/NiuMa/Resources/Prefabs/Game/" + cfg.Game + "/Room.prefab");
@@ -163,18 +163,18 @@ namespace NiuMa.EditorTools
             switch (total)
             {
                 case 3:
-                    pos = index == 0 ? new Vector2(0f, -250f)
+                    pos = index == 0 ? new Vector2(0f, -170f)
                         : index == 1 ? new Vector2(-450f, 170f)
                         : new Vector2(450f, 170f);
                     break;
                 case 4:
-                    pos = index == 0 ? new Vector2(0f, -250f)
+                    pos = index == 0 ? new Vector2(0f, -170f)
                         : index == 1 ? new Vector2(-470f, 60f)
                         : index == 2 ? new Vector2(0f, 235f)
                         : new Vector2(470f, 60f);
                     break;
                 default: // 5 座
-                    pos = index == 0 ? new Vector2(0f, -250f)
+                    pos = index == 0 ? new Vector2(0f, -170f)
                         : index == 1 ? new Vector2(-470f, 120f)
                         : index == 2 ? new Vector2(-260f, 250f)
                         : index == 3 ? new Vector2(260f, 250f)
