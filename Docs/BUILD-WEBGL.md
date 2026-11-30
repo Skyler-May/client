@@ -186,6 +186,19 @@ webgl-serve/
 
 ---
 
+## 6.1 牌桌/联调阶段的 5 个硬坑（2026-12 补充）
+
+| 现象 | 真因 | 处理 |
+|---|---|---|
+| Lua 里读新加的 C# 字段是 nil、调新方法报 `attempt to call a nil value` | `Assets/XLua/Gen` 的包装代码是旧的 | **加任何 C# 成员后必须跑 `CSObjectWrapEditor.Generator.GenAll`** 再打包 |
+| 出牌等带负载的消息服务端完全没反应 | 消息体里的 `venueId` 用了 Lua 自己的变量（只在 SyncResp 里赋值，而没收到 SyncResp 时为空串）| 改用 `GameManager.Instance.VenueId` |
+| 出牌报「手牌中没有这些牌」 | `cardIds` 发的是 `(point<<8)\|suit` 编码 | 服务端比对的是 `PokerCard::getId()`，发 `card.id` |
+| 牌桌收不到任何 `Msg*`（`has no handler`）| 预制体只挂了 `LuaBehaviour` | 牌桌必须挂 **`LuaMessageBehaviour`**（子类，负责注册 `messages` 列表）|
+| 牌面图片不显示（节点/尺寸/sprite 都正常）| 头less Chrome + SwiftShader 软件渲染下大量纹理上传失败 | 真机验证；调试时可用文字兜底 |
+
+> 另外两条：`ILuaBehaviour` **没有 Update 回调**，所有定时/轮询逻辑只能挂在消息处理里；
+> 商户登录路径不会自动取 `/player/message/secret`，需要在牌桌 `Start` 主动拉取并
+> `GameManager.SetMessageSecret()` 写入，否则签名是空的。
 ## 7. 新增/修改一款游戏要动哪些文件
 
 以「跑得快」为例（已在库里，可对照）：
