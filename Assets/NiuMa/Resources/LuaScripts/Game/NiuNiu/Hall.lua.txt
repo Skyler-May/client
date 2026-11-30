@@ -1,14 +1,13 @@
--- 描述：跑得快大厅脚本（网狐规则移植，美术后续替换）
--- 结构对齐 Game/Landlord/Hall.lua.txt
+-- 描述：斗地主大厅脚本（网狐规则移植，美术后续替换）
 local base = require 'BehaviourBase';
+local rapidjson = require('rapidjson');
 local RoomList = require "Game.NiuNiu.RoomList";
 local com_def = require 'Common.Defines';
 
 local _module = setmetatable({}, { __index = base });
 
-_module.BundleName = "prefabs/niuniu.ab";
-
 function _module:Awake()
+    print("[LL] Hall.Awake 执行");
     local obj = self.gameObject;
     local ui = CS.NiuMa.LuaUGUI;
 
@@ -55,27 +54,27 @@ function _module:Awake()
 end
 
 function _module:Start()
+    print("[LL] Hall.Start 执行 roomList=" .. tostring(self._roomList ~= nil));
     if (self._roomList ~= nil) then
         self._roomList:Start();
-    end
-    -- 联调：URL 带 autoroom=xxx 时自动进第一个房间
-    local autoRoom = CS.NiuMa.GameManager.AutoRoom;
-    if (autoRoom ~= nil and autoRoom ~= "") then
+
+    -- 联调：autoroom=create 时直接建房进桌
+    if (CS.NiuMa.GameManager.AutoRoom == "create") then
         CS.NiuMa.GameManager.AutoRoom = "";
-        if (self._roomList ~= nil) then
-            self._roomList:AutoEnterFirst();
-        end
+        print("[Debug] autoroom=create -> 建房");
+        _module.OnCreateClick();
+    end
     end
 end
 
--- 进入牌桌：加载房间预制体
+-- 进入房间：加载牌桌预制体
 function _module.OnEnterVenue()
     local gm = CS.NiuMa.GameManager.Instance;
     if (gm:GetGameRoom() ~= nil) then
         return;
     end
     local prefab = CS.NiuMa.ResourceManager.Instance:LoadResource(
-        "Prefabs/Game/NiuNiu/Room", _module.BundleName, "Assets/NiuMa/Resources/", ".prefab");
+        "Prefabs/Game/NiuNiu/Room", "prefabs/niuniu.ab", "Assets/NiuMa/Resources/", ".prefab");
     if (prefab ~= nil) then
         gm:CreateHallRoom("NiuNiu-Room", prefab, false);
     end
@@ -86,10 +85,30 @@ function _module.OnBackClick()
 end
 
 function _module.OnCreateClick()
-    local self = _module;
-    if (self._dlgCreate ~= nil) then
-        self._dlgCreate:SetActive(true);
-    end
+	-- 用默认参数建房：斗地主 底注 1（服务端接受 diZhu 1~1000）
+	local gm = CS.NiuMa.GameManager.Instance;
+	local params = rapidjson.encode({ diZhu = 1 });
+	local body = rapidjson.encode({ gameType = 1024, base64 = CS.NiuMa.Utility.EncodeBase64(params) });
+	print("[Debug] 创建房间 gameType=1024");
+	gm:AuthPost("/player/game/create", body, _module.OnCreateResponse);
+end
+
+-- 建房回调：成功则直接进桌
+function _module.OnCreateResponse(code, text)
+	local gm = CS.NiuMa.GameManager.Instance;
+	if (code ~= 200) then
+		print("[Debug] 创建房间失败 " .. tostring(code) .. " " .. tostring(text));
+		gm:ShowPromptDialog("创建房间失败：" .. tostring(text));
+		return;
+	end
+	local t = rapidjson.decode(text or "{}");
+	local venueId = tostring(t.venueId or "");
+	local addr = t.address or t.wsAddress;
+	print("[Debug] 创建成功 venue=" .. venueId .. " addr=" .. tostring(addr));
+	if (venueId == "") then
+		return;
+	end
+	gm:EnterVenue(addr, venueId, 1024, _module.OnEnterVenue);
 end
 
 function _module.OnJoinClick()

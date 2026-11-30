@@ -1,8 +1,11 @@
--- 描述：经典牛牛牌桌脚本（网狐规则移植，极简 UI，美术待替换）
--- 协议：与服务端 MsgNiuNiu* 对齐（见 Server/NiuNiu/NiuNiuMessages.h）
+-- 描述：经典牛牛牌桌（庄家制自动比牌，玩家无出牌动作）
+-- 协议：MsgNiuNiu{Sync,SyncResp,DealCard,HandCard,Compare,GameOver}
 --
--- 牛牛是「庄家制自动比牌」：玩家没有出牌动作，只需看手牌与比牌结果。
--- 协议消息：Sync / SyncResp / DealCard / HandCard / Compare / GameOver
+-- 与斗地主/跑得快一致的几个关键点（都是踩过的坑）：
+--   · 牌模板挂在 Hand 下，查找要兼容 "Hand/CardTemplate"
+--   · 消息体里的 venueId 必须用 GameManager.Instance.VenueId（Lua 自己没有）
+--   · 商户登录不会自动取消息签名密钥，Start 时主动取一次
+--   · ILuaBehaviour 没有 Update 回调，定时逻辑只能挂在消息里
 local base = require 'BehaviourBase';
 local Cards = require 'Game.CardShared.Cards';
 local rapidjson = require('rapidjson');
@@ -10,31 +13,8 @@ local rapidjson = require('rapidjson');
 local _module = setmetatable({}, { __index = base });
 
 _module.messages = "MsgNiuNiuSyncResp,MsgNiuNiuDealCard,MsgNiuNiuHandCard," ..
-    "MsgNiuNiuCompare,MsgNiuNiuGameOver";
-
--- 牌面显示：花色 + 点数（cardId 编码与 PokerCard 一致）
-local SUITS = { "♠", "♥", "♣", "♦" };
-
-local function cardText(cardId)
-    local value = cardId % 100;
-    local suit = math.floor(cardId / 100) % 10;
-    if (value == 0) then
-        return "王";
-    end
-    local names = { "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A", "2" };
-    return (names[value] or tostring(value)) .. (SUITS[suit] or "");
-end
-
-local function cardsText(cards)
-    if (cards == nil or #cards == 0) then
-        return "无";
-    end
-    local parts = {};
-    for i, cardId in ipairs(cards) do
-        parts[i] = cardText(cardId);
-    end
-    return table.concat(parts, " ");
-end
+    "MsgNiuNiuCompare,MsgNiuNiuGameOver," ..
+    "MsgAddAvatar,MsgRemoveAvatar,MsgPlayerReadyResp,MsgEnterVenueResp";
 
 function _module:Awake()
     local obj = self.gameObject;
@@ -52,35 +32,38 @@ function _module:Awake()
         self._handParent = child.gameObject;
     end
     child = obj.transform:Find("CardTemplate");
+    if (child == nil) then
+        child = obj.transform:Find("Hand/CardTemplate");
+    end
     if (child ~= nil) then
         self._cardTemplate = child.gameObject;
         self._cardTemplate:SetActive(false);
     end
-
-    -- 座位标签（兼容 3~5 座）
-    self._players = {};
-    for i = 0, 7 do
-        child = obj.transform:Find("Player" .. i);
-        if (child == nil) then
-            break
-        end
-        self._players[i] = child.gameObject;
-    end
-
     child = obj.transform:Find("BtnSync");
     if (child ~= nil) then
         ui.AddBtnClick(child.gameObject, self.OnSyncClick);
     end
-
-    -- 牛牛没有「出牌/不出」动作，隐藏这两个按钮，避免误导
+    -- 牛牛没有出牌动作，隐藏出牌/不出
     child = obj.transform:Find("BtnPlay");
-    if (child ~= nil) then
-        child.gameObject:SetActive(false);
-    end
+    if (child ~= nil) then child.gameObject:SetActive(false); end
     child = obj.transform:Find("BtnPass");
-    if (child ~= nil) then
-        child.gameObject:SetActive(false);
-    end
+    if (child ~= nil) then child.gameObject:SetActive(false); end
+end
+
+function _module:Start()
+    print("[NiuNiu] Room.Start");
+    -- 消息签名密钥（商户登录路径不会自动取）
+    CS.NiuMa.GameManager.Instance:AuthGet("/player/message/secret", function(code, text)
+        if (code ~= 200) then return; end
+        local t = rapidjson.decode(text or "{}");
+        local secret = (t ~= nil) and t.secret or nil;
+        if (secret ~= nil) then
+            CS.NiuMa.GameManager.Instance:SetMessageSecret(tostring(secret));
+        end
+    end);
+    -- 自动准备（正式版应改为按钮触发）
+    CS.NiuMa.NetworkManager.Instance:SendInnerMessage("MsgPlayerReady");
+    print("[NiuNiu] 已发送准备");
 end
 
 function _module:SetInfo(text)
@@ -98,45 +81,45 @@ function _module:RenderHand(cards)
     for i = t.childCount - 1, 0, -1 do
         CS.UnityEngine.Object.Destroy(t:GetChild(i).gameObject);
     end
-    for i, cardId in ipairs(self._hand) do
+    for i, card in ipairs(self._hand) do
         local go = CS.UnityEngine.GameObject.Instantiate(self._cardTemplate, t);
         go:SetActive(true);
-        Cards.ApplyCard(go, cardId);
+        Cards.ApplyCard(go, card);
     end
 end
 
 function _module:OnSyncClick()
-    CS.NiuMa.NetworkManager.Instance:SendInnerMessage("MsgNiuNiuSync");
+    local body = rapidjson.encode({ venueId = CS.NiuMa.GameManager.Instance.VenueId });
+    CS.NiuMa.NetworkManager.Instance:SendMessage("MsgNiuNiuSync", body, true);
     print("[NiuNiu] 请求同步");
 end
 
 function _module:OnMessage(msgType, json)
     local msg = rapidjson.decode(json or "{}");
     if (msgType == "MsgNiuNiuSyncResp") then
-        self._venueId = msg.venueId or self._venueId;
-        self._mySeat = msg.seat or 0;
+        self._mySeat = tonumber(msg.seat) or 0;
         if (msg.handCards ~= nil) then
             self:RenderHand(msg.handCards);
         end
-        self:SetInfo("房间 " .. tostring(msg.number) .. " 底注 " .. tostring(msg.diZhu) ..
-            " 庄家座位 " .. tostring(msg.banker) ..
-            " 手牌 " .. tostring(#self._hand) .. " 张");
+        self:SetInfo("房间 " .. tostring(msg.number) .. " 底注 " .. tostring(msg.diZhu)
+            .. " 庄家座位 " .. tostring(msg.banker)
+            .. " 手牌 " .. tostring(#self._hand) .. " 张");
     elseif (msgType == "MsgNiuNiuDealCard") then
         self:SetInfo("发牌中，庄家座位 " .. tostring(msg.banker));
     elseif (msgType == "MsgNiuNiuHandCard") then
         self:RenderHand(msg.cards);
         self:SetInfo("你的牌型 " .. tostring(msg.genre) .. " × " .. tostring(msg.times));
     elseif (msgType == "MsgNiuNiuCompare") then
-        local who = (msg.seat == self._mySeat) and "你" or ("座位 " .. tostring(msg.seat));
-        self:SetInfo(who .. " 比牌：" .. tostring(msg.genre) .. " × " .. tostring(msg.times) ..
-            "  " .. cardsText(msg.cards));
+        local who = (tonumber(msg.seat) == self._mySeat) and "你" or ("座位 " .. tostring(msg.seat));
+        self:SetInfo(who .. " 比牌：" .. tostring(msg.genre) .. " × " .. tostring(msg.times));
     elseif (msgType == "MsgNiuNiuGameOver") then
-        local deltas = msg.deltas or {};
-        local myDelta = deltas[self._mySeat + 1] or 0;
-        local win = (msg.winner == self._mySeat) and "你赢了" or ("赢家座位 " .. tostring(msg.winner));
-        self:SetInfo("本局结束：" .. win .. "，庄家 " .. tostring(msg.banker) ..
-            "，我的积分 " .. tostring(myDelta));
-        print("[NiuNiu] GameOver winner=" .. tostring(msg.winner) .. " myDelta=" .. tostring(myDelta));
+        local delta = 0;
+        if (msg.deltas ~= nil and msg.deltas[self._mySeat + 1] ~= nil) then
+            delta = msg.deltas[self._mySeat + 1];
+        end
+        local win = (tonumber(msg.winner) == self._mySeat) and "你赢了" or ("赢家座位 " .. tostring(msg.winner));
+        self:SetInfo("本局结束：" .. win .. "，庄家 " .. tostring(msg.banker) .. "，积分 " .. tostring(delta));
+        print("[NiuNiu] GameOver winner=" .. tostring(msg.winner) .. " delta=" .. tostring(delta));
     end
 end
 
