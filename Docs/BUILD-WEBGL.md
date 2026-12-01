@@ -199,6 +199,47 @@ webgl-serve/
 > 另外两条：`ILuaBehaviour` **没有 Update 回调**，所有定时/轮询逻辑只能挂在消息处理里；
 > 商户登录路径不会自动取 `/player/message/secret`，需要在牌桌 `Start` 主动拉取并
 > `GameManager.SetMessageSecret()` 写入，否则签名是空的。
+## 6.2 局域网 IP 变了怎么办
+
+DHCP 会重新分配 IP（本项目已经从 .123 → .125 → .175 变过两次），IP 一变真机就连不上。
+IP 写死在 4 个地方，用一键脚本改，不要手动改：
+
+```powershell
+# 自动选 WLAN 的 IPv4，改完打印要重启哪些服务
+E:\my-projects\set-lan-ip.ps1
+
+# 指定 IP / 只预览不改
+E:\my-projects\set-lan-ip.ps1 -Ip 192.168.3.175
+E:\my-projects\set-lan-ip.ps1 -WhatIfOnly
+```
+
+它改这 4 处：
+
+| 文件 | 变量 | 作用 |
+|---|---|---|
+| `game/vendor/deploy/.env` | `H5_LAUNCH_BASE_URL` / `GAME_ACCESS_ADDRESS` / `GAME_WS_ADDRESS` | WebGL 启动页地址、游戏服 TCP/WS 地址 |
+| `gaming-server/.../application-dev.yaml` | `public-base-url` | 厂商素材的绝对地址 |
+| `gamingclub/app.json` | `apiBaseUrl` / `wsBaseUrl` / `h5GameUrl` | 真机 App 连平台 |
+| `start-expo.bat` | `REACT_NATIVE_PACKAGER_HOSTNAME` | `exp://` 地址 |
+
+**改完必须重启三样**（容器内的环境变量是启动时固化的）：
+
+```powershell
+docker compose -f E:\my-projects\game\vendor\deploy\compose.yaml up -d
+E:\my-projects\start-platform.bat
+E:\my-projects\start-expo.bat
+```
+
+> WebGL 静态服务（18095）的 `config.json` 是按请求 Host 动态生成的，不用改也不用重启。
+
+验证（应回显新 IP）：
+
+```powershell
+curl.exe -s -X POST http://localhost:8080/api/v1/casino/niuma/launch `
+  -H "Authorization: Bearer <token>" | Select-String launchUrl
+docker exec vendor-server sh -c 'echo $ACCESS_ADDRESS $WS_ADDRESS'
+# 客户端进房日志里应出现：创建成功 venue=xxx addr=<新IP>:10086
+```
 ## 7. 新增/修改一款游戏要动哪些文件
 
 以「跑得快」为例（已在库里，可对照）：
