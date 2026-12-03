@@ -18,15 +18,13 @@ local _module = setmetatable({}, { __index = base });
 local TIER_DIZHU = { 1, 10, 100, 1000 };
 local TIER_NAME = { "初级场", "中级场", "高级场", "顶级场" };
 
+-- 说明：美术稿里四张场次卡都是全亮的，之前把未选中的卡压暗到 0.72 显得发灰，
+-- 现在不再改颜色；点击场次卡是「直接建房进桌」，不需要常驻的选中态。
 local function SetTint(go, on)
     if (go == nil) then return; end
     local img = go:GetComponent(typeof(CS.UnityEngine.UI.Image));
     if (img == nil) then return; end
-    if (on) then
-        img.color = CS.UnityEngine.Color(1, 1, 1, 1);
-    else
-        img.color = CS.UnityEngine.Color(0.72, 0.72, 0.72, 1);
-    end
+    img.color = CS.UnityEngine.Color(1, 1, 1, 1);
 end
 
 function _module:Awake()

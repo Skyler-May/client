@@ -75,10 +75,13 @@ namespace NiuMa.EditorTools
             var glow = MakeImage("Glow", design.transform, Load("room_lv4_glow"), Color.white);
             Place(glow, 982, 198, 265, 367);
 
-            MakeArtButton("Rm1", design.transform, "room_lv1_all", 309, 216, 214, 331);
-            MakeArtButton("Rm2", design.transform, "room_lv2_all", 535, 216, 217, 331);
-            MakeArtButton("Rm3", design.transform, "room_lv3_all", 764, 216, 221, 331);
-            MakeArtButton("Rm4", design.transform, "room_lv4_all", 998, 214, 233, 335);
+            // 场次卡用「拆件」拼，而不是用 room_lvN_all：
+            // all 图里烘死了假的在线人数（3211人 / 456123人 …），
+            // 拆开之后在线人数用 Text 显示，接上真实数据时只改 Text 即可。
+            MakeTierCard("Rm1", design.transform, 1, font, 309, 216, 214, 331, 352, 241, 127, 75, 338, 320, 155, 59, 376, 424, 80, 35, 352, 472, 131, 42);
+            MakeTierCard("Rm2", design.transform, 2, font, 535, 216, 217, 331, 583, 244, 121, 70, 569, 320, 155, 59, 595, 424, 100, 35, 573, 473, 147, 41);
+            MakeTierCard("Rm3", design.transform, 3, font, 764, 216, 221, 331, 816, 240, 120, 78, 800, 320, 158, 59, 823, 423, 113, 36, 808, 472, 138, 42);
+            MakeTierCard("Rm4", design.transform, 4, font, 998, 214, 233, 335, 1039, 264, 152, 56, 1031, 319, 171, 62, 1050, 424, 133, 35, 1032, 473, 174, 42);
 
             // 皇冠在顶级场卡片之后（画在上面）
             var crown = MakeImage("Crown", design.transform, Load("room_lv4_crown"), Color.white);
@@ -164,6 +167,43 @@ namespace NiuMa.EditorTools
             img.preserveAspect = false;
             img.raycastTarget = false;
             return go;
+        }
+
+        /// <summary>
+        /// 拼一个场次卡：底框 + 图标 + 场次名 + 底分图 + 在线人数文字（默认「在线 —」）。
+        /// 事件挂在底框上，整张卡都可点。
+        /// </summary>
+        private static void MakeTierCard(string name, Transform parent, int lv, Font font,
+            float fx, float fy, float fw, float fh,
+            float ix, float iy, float iw, float ih,
+            float nx, float ny, float nw, float nh,
+            float sx, float sy, float sw, float sh,
+            float ox, float oy, float ow, float oh)
+        {
+            var card = MakeImage(name, parent, Load("room_lv" + lv + "_frame"), Color.white);
+            card.GetComponent<Image>().raycastTarget = true;
+            card.AddComponent<Button>();
+            Place(card, fx, fy, fw, fh);
+
+            var icon = MakeImage("Icon", card.transform, Load("room_lv" + lv + "_icon"), Color.white);
+            // 子节点用卡内相对坐标：卡左上角为原点
+            PlaceRel(icon, ix - fx, iy - fy, iw, ih);
+
+            var label = MakeImage("Name", card.transform, Load("room_lv" + lv + "_name"), Color.white);
+            PlaceRel(label, nx - fx, ny - fy, nw, nh);
+
+            var score = MakeImage("Score", card.transform, Load("room_lv" + lv + "_score"), Color.white);
+            PlaceRel(score, sx - fx, sy - fy, sw, sh);
+
+            // 在线人数：美术图里是假数字，这里改成可动态更新的文字
+            var online = MakeText("Online", card.transform, font, "在线 —", 26, new Color(1f, 1f, 1f, 0.92f));
+            PlaceRel(online, ox - fx, oy - fy, ow, oh);
+        }
+
+        /// <summary>相对父节点左上角的定位（用于卡片内部件）</summary>
+        private static void PlaceRel(GameObject go, float x, float y, float w, float h)
+        {
+            Place(go, x, y, w, h);
         }
 
         private static GameObject MakeArtButton(string name, Transform parent, string spriteName,
