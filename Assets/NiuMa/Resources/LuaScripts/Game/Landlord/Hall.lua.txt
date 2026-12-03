@@ -1,78 +1,167 @@
--- 描述：斗地主大厅脚本（网狐规则移植，美术后续替换）
+-- 描述：斗地主大厅脚本（美术版：固定 4 个场次卡 + 3 个玩法页签）
+--
+-- 预制体：Assets/NiuMa/Resources/Prefabs/Game/Landlord/Hall.prefab
+-- 生成器：Assets/Editor/LandlordHallBuilder.cs（坐标来自美术的 图层坐标.csv）
+--
+-- 交互约定
+--   点场次卡（Rm1..Rm4）→ 按该场底分建房并进桌（初级 1 / 中级 10 / 高级 100 / 顶级 1000）
+--   点「创建」          → 用当前选中场次建房（默认初级）
+--   点「加入」          → 打开加入房间对话框（按房号加入尚未接入）
+--   点「返回」          → 关闭大厅
+--   点玩法页签          → 经典可用；天地癞子/不洗牌 服务端暂无对应 gameType，点了会提示
 local base = require 'BehaviourBase';
 local rapidjson = require('rapidjson');
-local RoomList = require "Game.Landlord.RoomList";
-local com_def = require 'Common.Defines';
 
 local _module = setmetatable({}, { __index = base });
 
+-- 4 个场次的底分（与服务端 diZhu 取值范围 1~1000 一致）
+local TIER_DIZHU = { 1, 10, 100, 1000 };
+local TIER_NAME = { "初级场", "中级场", "高级场", "顶级场" };
+
+local function SetTint(go, on)
+    if (go == nil) then return; end
+    local img = go:GetComponent(typeof(CS.UnityEngine.UI.Image));
+    if (img == nil) then return; end
+    if (on) then
+        img.color = CS.UnityEngine.Color(1, 1, 1, 1);
+    else
+        img.color = CS.UnityEngine.Color(0.72, 0.72, 0.72, 1);
+    end
+end
+
 function _module:Awake()
-    print("[LL] Hall.Awake 执行");
+    local self = _module;
+    print("[LL] Hall.Awake（美术版）");
     local obj = self.gameObject;
     local ui = CS.NiuMa.LuaUGUI;
 
-    local child = obj.transform:Find("RoomList");
-    if (child ~= nil) then
-        RoomList.gameObject = child.gameObject;
-        RoomList:Awake();
-        self._roomList = RoomList;
-    end
-    child = obj.transform:Find("EmptyTip");
-    if (child ~= nil) then
-        self._emptyTip = child.gameObject;
-    end
+    self._tier = 1;          -- 当前选中的场次（1..4）
+    self._mode = 1;          -- 当前玩法（1=经典，2=天地癞子，3=不洗牌）
+
+    local child = obj.transform:Find("EmptyTip");
+    if (child ~= nil) then self._emptyTip = child.gameObject; end
     child = obj.transform:Find("DlgCreate");
-    if (child ~= nil) then
-        self._dlgCreate = child.gameObject;
-    end
+    if (child ~= nil) then self._dlgCreate = child.gameObject; end
     child = obj.transform:Find("DlgJoin");
-    if (child ~= nil) then
-        self._dlgJoin = child.gameObject;
-    end
+    if (child ~= nil) then self._dlgJoin = child.gameObject; end
 
+    -- 底部按钮
     child = obj.transform:Find("BtnBack");
-    if (child ~= nil) then
-        ui.AddBtnClick(child.gameObject, self.OnBackClick);
-    end
+    if (child ~= nil) then ui.AddBtnClick(child.gameObject, self.OnBackClick); end
     child = obj.transform:Find("BtnCreate");
-    if (child ~= nil) then
-        ui.AddBtnClick(child.gameObject, self.OnCreateClick);
-    end
+    if (child ~= nil) then ui.AddBtnClick(child.gameObject, self.OnCreateClick); end
     child = obj.transform:Find("BtnJoin");
-    if (child ~= nil) then
-        ui.AddBtnClick(child.gameObject, self.OnJoinClick);
-    end
-    child = obj.transform:Find("BtnRefresh");
-    if (child ~= nil) then
-        ui.AddBtnClick(child.gameObject, self.OnRefreshClick);
+    if (child ~= nil) then ui.AddBtnClick(child.gameObject, self.OnJoinClick); end
+
+    -- 4 个场次卡
+    self._tierButtons = {};
+    for i = 1, 4 do
+        child = obj.transform:Find("Rm" .. i);
+        if (child ~= nil) then
+            self._tierButtons[i] = child.gameObject;
+            local idx = i;
+            ui.AddBtnClick(child.gameObject, function() _module:OnTierClick(idx); end);
+        end
     end
 
-    if (self._roomList ~= nil) then
-        self._roomList:SetEmptyTip(self._emptyTip);
-        self._roomList:SetEnterCallback(self.OnEnterVenue);
+    -- 3 个玩法页签
+    self._modeButtons = {};
+    for i = 1, 3 do
+        child = obj.transform:Find("BtnMode" .. (i - 1));
+        if (child ~= nil) then
+            self._modeButtons[i] = child.gameObject;
+            local idx = i;
+            ui.AddBtnClick(child.gameObject, function() _module:OnModeClick(idx); end);
+        end
     end
+
+    self:RefreshHighlight();
 end
 
 function _module:Start()
-    print("[LL] Hall.Start 执行 roomList=" .. tostring(self._roomList ~= nil));
-    if (self._roomList ~= nil) then
-        self._roomList:Start();
+    local self = _module;
+    print("[LL] Hall.Start tier=" .. tostring(self._tier));
 
-    -- 联调：autoroom=create 时直接建房进桌
+    -- 联调：autoroom=create 时直接按当前场次建房进桌
     if (CS.NiuMa.GameManager.AutoRoom == "create") then
         CS.NiuMa.GameManager.AutoRoom = "";
         print("[Debug] autoroom=create -> 建房");
-        _module.OnCreateClick();
-    end
+        self:OnCreateClick();
     end
 end
 
--- 进入房间：加载牌桌预制体
-function _module.OnEnterVenue()
-    local gm = CS.NiuMa.GameManager.Instance;
-    if (gm:GetGameRoom() ~= nil) then
+--- 刷新场次卡/玩法页签的高亮（选中亮，其余压暗）
+function _module:RefreshHighlight()
+    local self = _module;
+    if (self._tierButtons ~= nil) then
+        for i, go in ipairs(self._tierButtons) do
+            SetTint(go, i == self._tier);
+        end
+    end
+    if (self._modeButtons ~= nil) then
+        for i, go in ipairs(self._modeButtons) do
+            SetTint(go, i == self._mode);
+        end
+    end
+end
+
+function _module:OnTierClick(index)
+    local self = _module;
+    if (index == nil or TIER_DIZHU[index] == nil) then return; end
+    self._tier = index;
+    self:RefreshHighlight();
+    print("[LL] 选中场次 " .. TIER_NAME[index] .. " 底分 " .. TIER_DIZHU[index]);
+    -- 直接按该场次建房（美术稿的交互：点卡片即进该场）
+    self:CreateRoom(TIER_DIZHU[index]);
+end
+
+function _module:OnModeClick(index)
+    local self = _module;
+    if (index == nil) then return; end
+    if (index ~= 1) then
+        local gm = CS.NiuMa.GameManager.Instance;
+        gm:ShowPromptDialog("「" .. ((index == 2) and "天地癞子" or "不洗牌") .. "」暂未开放");
         return;
     end
+    self._mode = index;
+    self:RefreshHighlight();
+end
+
+function _module:OnCreateClick()
+    local self = _module;
+    self:CreateRoom(TIER_DIZHU[self._tier] or 1);
+end
+
+--- 建房：gameType 1031，参数 {"diZhu": N}
+function _module:CreateRoom(diZhu)
+    local gm = CS.NiuMa.GameManager.Instance;
+    local params = rapidjson.encode({ diZhu = diZhu });
+    local body = rapidjson.encode({ gameType = 1031, base64 = CS.NiuMa.Utility.EncodeBase64(params) });
+    print("[Debug] 创建房间 gameType=1031 diZhu=" .. tostring(diZhu));
+    gm:AuthPost("/player/game/create", body, _module.OnCreateResponse);
+end
+
+function _module.OnCreateResponse(code, text)
+    local self = _module;
+    local gm = CS.NiuMa.GameManager.Instance;
+    if (code ~= 200) then
+        print("[Debug] 创建房间失败 " .. tostring(code) .. " " .. tostring(text));
+        gm:ShowPromptDialog("创建房间失败：" .. tostring(text));
+        return;
+    end
+    local t = rapidjson.decode(text or "{}");
+    local venueId = tostring(t.venueId or "");
+    local addr = t.address or t.wsAddress;
+    print("[Debug] 创建成功 venue=" .. venueId .. " addr=" .. tostring(addr));
+    if (venueId == "") then return; end
+    gm:EnterVenue(addr, venueId, 1031, _module.OnEnterVenue);
+end
+
+--- 进入牌桌：加载 Room 预制体
+function _module.OnEnterVenue()
+    local self = _module;
+    local gm = CS.NiuMa.GameManager.Instance;
+    if (gm:GetGameRoom() ~= nil) then return; end
     local prefab = CS.NiuMa.ResourceManager.Instance:LoadResource(
         "Prefabs/Game/Landlord/Room", "prefabs/landlord.ab", "Assets/NiuMa/Resources/", ".prefab");
     if (prefab ~= nil) then
@@ -81,47 +170,14 @@ function _module.OnEnterVenue()
 end
 
 function _module.OnBackClick()
+    local self = _module;
     CS.NiuMa.GameManager.Instance:DestroyGameHall();
-end
-
-function _module.OnCreateClick()
-	-- 用默认参数建房：斗地主 底注 1（服务端接受 diZhu 1~1000）
-	local gm = CS.NiuMa.GameManager.Instance;
-	local params = rapidjson.encode({ diZhu = 1 });
-	local body = rapidjson.encode({ gameType = 1031, base64 = CS.NiuMa.Utility.EncodeBase64(params) });
-	print("[Debug] 创建房间 gameType=1031");
-	gm:AuthPost("/player/game/create", body, _module.OnCreateResponse);
-end
-
--- 建房回调：成功则直接进桌
-function _module.OnCreateResponse(code, text)
-	local gm = CS.NiuMa.GameManager.Instance;
-	if (code ~= 200) then
-		print("[Debug] 创建房间失败 " .. tostring(code) .. " " .. tostring(text));
-		gm:ShowPromptDialog("创建房间失败：" .. tostring(text));
-		return;
-	end
-	local t = rapidjson.decode(text or "{}");
-	local venueId = tostring(t.venueId or "");
-	local addr = t.address or t.wsAddress;
-	print("[Debug] 创建成功 venue=" .. venueId .. " addr=" .. tostring(addr));
-	if (venueId == "") then
-		return;
-	end
-	gm:EnterVenue(addr, venueId, 1031, _module.OnEnterVenue);
 end
 
 function _module.OnJoinClick()
     local self = _module;
-    if (self._dlgJoin ~= nil) then
-        self._dlgJoin:SetActive(true);
-    end
-end
-
-function _module.OnRefreshClick()
-    local self = _module;
-    if (self._roomList ~= nil) then
-        self._roomList:RefreshList();
+    if (_module._dlgJoin ~= nil) then
+        _module._dlgJoin:SetActive(true);
     end
 end
 

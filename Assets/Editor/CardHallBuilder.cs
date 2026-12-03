@@ -39,7 +39,7 @@ namespace NiuMa.EditorTools
 
         private static readonly HallCfg[] Configs =
         {
-            new HallCfg { Game = "Landlord",        Title = "斗 地 主",   BgPath = G + "Hall/bg.png",             AccentPath = G + "Common/button_bg_red.png" },
+            // Landlord 已改由 LandlordHallBuilder 用专门美术生成（见 Assets/Editor/LandlordHallBuilder.cs），这里跳过
             new HallCfg { Game = "PaoDeKuai",       Title = "跑 得 快",   BgPath = G + "Hall/bg.png",             AccentPath = G + "Common/button_bg_red.png" },
             new HallCfg { Game = "NiuNiu",          Title = "经 典 牛 牛", BgPath = G + "Hall/bg.png",            AccentPath = G + "Common/button_bg_red.png" },
             new HallCfg { Game = "ZhejiangMahjong", Title = "浙 江 麻 将", BgPath = M + "Hall/CreateRoom/create_bg.png",     AccentPath = M + "Hall/BtnCreateRoom.png" },
