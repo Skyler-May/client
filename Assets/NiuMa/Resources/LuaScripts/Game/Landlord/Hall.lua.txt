@@ -27,6 +27,39 @@ local function SetTint(go, on)
     img.color = CS.UnityEngine.Color(1, 1, 1, 1);
 end
 
+
+-- CAMPROBE: 量出相机实际可见区域（换算到 Design 局部坐标），
+-- 用来确定贴边元素该留多少边距，避免被厂商相机裁掉。
+local function ProbeVisibleRect(self)
+    local canvas = self.gameObject:GetComponentInParent(typeof(CS.UnityEngine.Canvas));
+    if (canvas == nil) then
+        print("[PROBE] 找不到 Canvas");
+        return;
+    end;
+    local cam = canvas.worldCamera;
+    print("[PROBE] renderMode=" .. tostring(canvas.renderMode)
+        .. " scaleFactor=" .. tostring(canvas.scaleFactor)
+        .. " canvasRect=" .. tostring(canvas.pixelRect.width) .. "x" .. tostring(canvas.pixelRect.height)
+        .. " worldCamera=" .. tostring(cam ~= nil));
+    if (cam == nil) then return; end;
+    local design = self.gameObject.transform:Find("Design");
+    if (design == nil) then return; end;
+    local minX, maxX = 9e9, -9e9;
+    local minY, maxY = 9e9, -9e9;
+    for _, vp in ipairs({ {0,0}, {1,0}, {0,1}, {1,1} }) do
+        local wp = cam:ViewportToWorldPoint(CS.UnityEngine.Vector3(vp[1], vp[2], 10));
+        local lp = design:InverseTransformPoint(wp);
+        if (lp.x < minX) then minX = lp.x; end;
+        if (lp.x > maxX) then maxX = lp.x; end;
+        if (lp.y < minY) then minY = lp.y; end;
+        if (lp.y > maxY) then maxY = lp.y; end;
+    end;
+    print("[PROBE] 可见区域(Design局部): x " .. string.format("%.0f..%.0f", minX, maxX)
+        .. "  y " .. string.format("%.0f..%.0f", minY, maxY)
+        .. "  设计层尺寸=" .. string.format("%.0fx%.0f",
+            design:GetComponent(typeof(CS.UnityEngine.RectTransform)).rect.width,
+            design:GetComponent(typeof(CS.UnityEngine.RectTransform)).rect.height));
+end;
 function _module:Awake()
     local self = _module;
     print("[LL] Hall.Awake（美术版）");
@@ -74,6 +107,7 @@ function _module:Awake()
     end
 
     self:RefreshHighlight();
+    ProbeVisibleRect(self);
 end
 
 function _module:Start()

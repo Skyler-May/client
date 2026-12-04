@@ -1,19 +1,18 @@
-// 斗地主大厅生成器（美术版）
+// 斗地主大厅生成器（美术版 · 自适应布局）
 //
 // 设计稿：C:\Users\71081\Desktop\vendor美术ui\blandlord\斗地主大厅.psd
-// 画布：1280 x 720，元素坐标来自同目录的「图层坐标.csv」
+// 画布：1280 x 720，元素坐标来自同目录「图层坐标.csv」
 // 图片：Assets/NiuMa/Game/Landlord/Hall/（命名与坐标对照见该目录 README.md）
 //
-// 结构（节点名必须与 Game/Landlord/Hall.lua 里 Find 的名字一致）：
-//   Hall(LuaBehaviour)
-//     └ Design(1280x720 居中，所有美术都挂在它下面)
-//         Bg / Logo / BtnMode0..2 / Glow / Rm1..Rm4 / Crown
-//         BtnBack / BtnJoin / BtnCreate
-//         RoomList(透明占位，兼容旧逻辑) / EmptyTip(隐藏) / BtnRefresh(隐藏)
-//         DlgCreate / DlgJoin(隐藏)
-//
-// 坐标换算：PSD 是「左上角原点、y 向下」，这里用 pivot(0,1) + anchor(0,1)，
-// 所以 anchoredPosition = (x, -y)，尺寸直接取 (w, h)，与 CSV 完全一致。
+// 为什么不用固定坐标：
+//   厂商客户端的 CanvasScaler 参考分辨率是 1600x900，而我们的设计稿是 1280x720。
+//   如果整块按 1280x720 固定摆放，两侧会露出厂商大厅背景（真机已验证）。
+//   所以这里改成「按设计稿坐标换算成锚点」：
+//     Logo   → 顶部居中
+//     页签   → 左侧垂直居中
+//     场次卡 → 水平居中、顶部对齐设计稿的卡片顶
+//     按钮   → 贴底（返回靠左、加入/创建靠右）
+//   这样在 1600x900、20:9 等各种比例下都不会露出底图，也不会被裁掉。
 //
 // 用法：
 //   Unity.exe -quit -batchmode -projectPath <client> \
@@ -30,8 +29,13 @@ namespace NiuMa.EditorTools
         private const string ART = "Assets/NiuMa/Game/Landlord/Hall/";
         private const string FONT = "Assets/NiuMa/Font/W120.ttf";
         private const string PREFAB = "Assets/NiuMa/Resources/Prefabs/Game/Landlord/Hall.prefab";
+
+        // 设计稿尺寸（只用于把 PSD 坐标换算成锚点偏移，不再当作实际尺寸）
         private const float DESIGN_W = 1280f;
         private const float DESIGN_H = 720f;
+        // 厂商相机把画布上下/左右裁掉一部分（真机与 20:9 截图都验证过），
+        // 所有贴边元素再往里收这么多，避免被裁。
+        private const float TOP_INSET = 70f;   // 只有顶部需要内缩（Logo 会被相机切）
 
         [MenuItem("NiuMa/Build Landlord Hall (美术大厅)")]
         public static void Build()
@@ -39,7 +43,6 @@ namespace NiuMa.EditorTools
             Font font = AssetDatabase.LoadAssetAtPath<Font>(FONT);
             if (font == null) Debug.LogWarning("[LLHall] 缺少字体 " + FONT);
 
-            // ---- 根节点：铺满父容器，挂 LuaBehaviour ----
             var root = new GameObject("Hall", typeof(RectTransform));
             var rootRt = root.GetComponent<RectTransform>();
             rootRt.anchorMin = Vector2.zero;
@@ -50,67 +53,64 @@ namespace NiuMa.EditorTools
             var lua = root.AddComponent<NiuMa.LuaBehaviour>();
             lua._luaScript = "Game.Landlord.Hall";
 
-            // ---- 设计层：固定 1280x720 居中，保证坐标表可用 ----
+            // 设计层：撑满整个父容器
             var design = new GameObject("Design", typeof(RectTransform));
             design.transform.SetParent(root.transform, false);
-            var dRt = design.GetComponent<RectTransform>();
-            dRt.anchorMin = dRt.anchorMax = new Vector2(0.5f, 0.5f);
-            dRt.pivot = new Vector2(0.5f, 0.5f);
-            dRt.sizeDelta = new Vector2(DESIGN_W, DESIGN_H);
-            dRt.anchoredPosition = Vector2.zero;
+            Stretch(design.GetComponent<RectTransform>());
 
-            // ---- 背景 ----
+            // ---- 背景：铺满 ----
             var bg = MakeImage("Bg", design.transform, Load("hall_bg"), Color.white);
             Stretch(bg.GetComponent<RectTransform>());
 
-            // ---- 标题 Logo ----
-            Place(MakeImage("Logo", design.transform, Load("hall_logo"), Color.white), 391, 23, 497, 155);
+            // ---- 标题 Logo：顶部居中（设计稿 y=23）----
+            PlaceTopCenter(MakeImage("Logo", design.transform, Load("hall_logo"), Color.white), 23f, 497f, 155f);
 
-            // ---- 玩法页签（经典 / 天地癞子 / 不洗牌）----
-            MakeArtButton("BtnMode0", design.transform, "mode_classic_all", 36, 224, 258, 89);
-            MakeArtButton("BtnMode1", design.transform, "mode_laizi_all", 36, 326, 258, 89);
-            MakeArtButton("BtnMode2", design.transform, "mode_noshuffle_all", 36, 426, 258, 89);
+            // ---- 玩法页签：左侧垂直居中（设计稿 x=36，中心 y=268/370/470）----
+            PlaceLeftCenter(MakeArtButton("BtnMode0", design.transform, "mode_classic_all", 258f, 89f), 36f, 224f, 258f, 89f);
+            PlaceLeftCenter(MakeArtButton("BtnMode1", design.transform, "mode_laizi_all", 258f, 89f), 36f, 326f, 258f, 89f);
+            PlaceLeftCenter(MakeArtButton("BtnMode2", design.transform, "mode_noshuffle_all", 258f, 89f), 36f, 426f, 258f, 89f);
 
-            // ---- 场次卡片：顶级场的外发光要在卡片之前（画在底下）----
+            // ---- 场次卡：以设计稿中心为基准水平居中，顶部对齐设计稿 ----
+            // 顶级场的外发光要在卡片下层
             var glow = MakeImage("Glow", design.transform, Load("room_lv4_glow"), Color.white);
-            Place(glow, 982, 198, 265, 367);
+            PlaceCenterTop(glow, 982f, 198f, 265f, 367f);
 
-            // 场次卡用「拆件」拼，而不是用 room_lvN_all：
-            // all 图里烘死了假的在线人数（3211人 / 456123人 …），
-            // 拆开之后在线人数用 Text 显示，接上真实数据时只改 Text 即可。
-            MakeTierCard("Rm1", design.transform, 1, font, 309, 216, 214, 331, 352, 241, 127, 75, 338, 320, 155, 59, 376, 424, 80, 35, 352, 472, 131, 42);
-            MakeTierCard("Rm2", design.transform, 2, font, 535, 216, 217, 331, 583, 244, 121, 70, 569, 320, 155, 59, 595, 424, 100, 35, 573, 473, 147, 41);
-            MakeTierCard("Rm3", design.transform, 3, font, 764, 216, 221, 331, 816, 240, 120, 78, 800, 320, 158, 59, 823, 423, 113, 36, 808, 472, 138, 42);
-            MakeTierCard("Rm4", design.transform, 4, font, 998, 214, 233, 335, 1039, 264, 152, 56, 1031, 319, 171, 62, 1050, 424, 133, 35, 1032, 473, 174, 42);
+            MakeTierCard("Rm1", design.transform, 1, font, 309f, 216f, 214f, 331f,
+                352f, 241f, 127f, 75f, 338f, 320f, 155f, 59f, 376f, 424f, 80f, 35f, 352f, 472f, 131f, 42f);
+            MakeTierCard("Rm2", design.transform, 2, font, 535f, 216f, 217f, 331f,
+                583f, 244f, 121f, 70f, 569f, 320f, 155f, 59f, 595f, 424f, 100f, 35f, 573f, 473f, 147f, 41f);
+            MakeTierCard("Rm3", design.transform, 3, font, 764f, 216f, 221f, 331f,
+                816f, 240f, 120f, 78f, 800f, 320f, 158f, 59f, 823f, 423f, 113f, 36f, 808f, 472f, 138f, 42f);
+            MakeTierCard("Rm4", design.transform, 4, font, 998f, 214f, 233f, 335f,
+                1039f, 264f, 152f, 56f, 1031f, 319f, 171f, 62f, 1050f, 424f, 133f, 35f, 1032f, 473f, 174f, 42f);
 
-            // 皇冠在顶级场卡片之后（画在上面）
+            // 皇冠在卡片上层
             var crown = MakeImage("Crown", design.transform, Load("room_lv4_crown"), Color.white);
-            Place(crown, 1058, 167, 110, 81);
+            PlaceCenterTop(crown, 1058f, 167f, 110f, 81f);
 
-            // ---- 底部三个按钮 ----
-            MakeArtButton("BtnBack", design.transform, "btn_back_all", 44, 584, 238, 83);
-            MakeArtButton("BtnJoin", design.transform, "btn_join_all", 740, 583, 241, 83);
-            MakeArtButton("BtnCreate", design.transform, "btn_create_all", 1001, 584, 234, 83);
+            // ---- 底部按钮：贴底（返回靠左，加入/创建靠右）----
+            PlaceBottomLeft(MakeArtButton("BtnBack", design.transform, "btn_back_all", 238f, 83f), 44f, 584f, 238f, 83f);
+            PlaceBottomRight(MakeArtButton("BtnJoin", design.transform, "btn_join_all", 241f, 83f), 299f, 583f, 241f, 83f);
+            PlaceBottomRight(MakeArtButton("BtnCreate", design.transform, "btn_create_all", 234f, 83f), 45f, 584f, 234f, 83f);
 
             // ---- 兼容旧逻辑的空节点 ----
-            // RoomList 仍然保留（Hall.lua 会 Find 它），但美术大厅用固定场次卡，不再拉公共房列表
             var listGo = new GameObject("RoomList", typeof(RectTransform));
             listGo.transform.SetParent(design.transform, false);
             var listRt = listGo.GetComponent<RectTransform>();
-            listRt.anchorMin = new Vector2(0f, 1f);
-            listRt.anchorMax = new Vector2(0f, 1f);
-            listRt.pivot = new Vector2(0f, 1f);
+            listRt.anchorMin = listRt.anchorMax = new Vector2(0.5f, 0.5f);
+            listRt.pivot = new Vector2(0.5f, 1f);
             listRt.sizeDelta = new Vector2(922f, 333f);
-            listRt.anchoredPosition = new Vector2(309f, -216f);
+            listRt.anchoredPosition = new Vector2(0f, DESIGN_H / 2f - 216f);
 
             var empty = MakeText("EmptyTip", design.transform, font, "", 30, new Color(1f, 1f, 1f, 0.85f));
-            Place(empty, 309, 400, 922, 60);
+            var eRt = empty.GetComponent<RectTransform>();
+            eRt.anchorMin = eRt.anchorMax = new Vector2(0.5f, 0.5f);
+            eRt.sizeDelta = new Vector2(900f, 60f);
             empty.SetActive(false);
 
-            var refresh = MakeArtButton("BtnRefresh", design.transform, Load("btn_join_all"), 0, 0, 10, 10);
+            var refresh = MakeArtButton("BtnRefresh", design.transform, Load("btn_join_all"), 10f, 10f);
             refresh.SetActive(false);
 
-            // ---- 对话框（默认隐藏，Hall.lua 点加入时打开）----
             Sprite dlgBg = A("Assets/NiuMa/Game/Guandan/Common/dialog_bg.png");
             Sprite white = A("Assets/NiuMa/Game/Common/ui_white.png");
             MakeDialog("DlgCreate", design.transform, dlgBg, white, font, "创建房间",
@@ -118,7 +118,6 @@ namespace NiuMa.EditorTools
             MakeDialog("DlgJoin", design.transform, dlgBg, white, font, "加入房间",
                 "请输入房号加入（待接入输入面板）。");
 
-            // ---- 保存 ----
             Directory.CreateDirectory(Path.GetDirectoryName(PREFAB));
             PrefabUtility.SaveAsPrefabAsset(root, PREFAB);
             Object.DestroyImmediate(root);
@@ -146,8 +145,63 @@ namespace NiuMa.EditorTools
             rt.offsetMax = Vector2.zero;
         }
 
-        /// <summary>按 PSD 坐标摆放：pivot(0,1)+anchor(0,1)，anchoredPosition=(x,-y)</summary>
-        private static void Place(GameObject go, float x, float y, float w, float h)
+        /// <summary>
+        /// 顶部居中：yTop 为距设计稿顶部的像素。
+        /// 注意：全部以「画布中心」为基准，而不是锚到画布边缘 ——
+        /// 厂商 Canvas 是 ScreenSpaceCamera，相机可视区域比画布逻辑尺寸小，
+        /// 锚边缘的元素会被裁到画面外（真机验证过 Logo/按钮消失）。
+        /// </summary>
+        private static void PlaceTopCenter(GameObject go, float yTop, float w, float h)
+        {
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(w, h);
+            rt.anchoredPosition = new Vector2(0f, DESIGN_H / 2f - TOP_INSET - yTop - h / 2f);
+        }
+
+        /// <summary>以设计稿中心为基准：x,y 是元素左上角的设计稿坐标</summary>
+        private static void PlaceCenterTop(GameObject go, float x, float y, float w, float h)
+        {
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 1f);
+            rt.sizeDelta = new Vector2(w, h);
+            rt.anchoredPosition = new Vector2(x + w / 2f - DESIGN_W / 2f, DESIGN_H / 2f - y);
+        }
+
+        /// <summary>左侧垂直居中：x,y 是元素左上角的设计稿坐标</summary>
+        private static void PlaceLeftCenter(GameObject go, float x, float y, float w, float h)
+        {
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0f, 0.5f);
+            rt.sizeDelta = new Vector2(w, h);
+            rt.anchoredPosition = new Vector2(x - DESIGN_W / 2f, DESIGN_H / 2f - (y + h / 2f));
+        }
+
+        /// <summary>贴底靠左：x,y 是设计稿坐标</summary>
+        private static void PlaceBottomLeft(GameObject go, float x, float y, float w, float h)
+        {
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0f, 0f);
+            rt.sizeDelta = new Vector2(w, h);
+            rt.anchoredPosition = new Vector2(x - DESIGN_W / 2f, DESIGN_H / 2f - y - h);
+        }
+
+        /// <summary>贴底靠右：rightGap 为距右边缘，y 是设计稿坐标</summary>
+        private static void PlaceBottomRight(GameObject go, float rightGap, float y, float w, float h)
+        {
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(1f, 0f);
+            rt.sizeDelta = new Vector2(w, h);
+            rt.anchoredPosition = new Vector2(DESIGN_W / 2f - rightGap, DESIGN_H / 2f - y - h);
+        }
+
+        /// <summary>卡片内部件：相对卡片左上角</summary>
+        private static void PlaceRel(GameObject go, float x, float y, float w, float h)
         {
             var rt = go.GetComponent<RectTransform>();
             rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
@@ -170,8 +224,8 @@ namespace NiuMa.EditorTools
         }
 
         /// <summary>
-        /// 拼一个场次卡：底框 + 图标 + 场次名 + 底分图 + 在线人数文字（默认「在线 —」）。
-        /// 事件挂在底框上，整张卡都可点。
+        /// 拼一个场次卡：底框 + 图标 + 场次名 + 底分图 + 「在线 —」文字。
+        /// 卡片本身按「水平居中 + 顶部对齐设计稿」摆放，内部件用设计稿绝对坐标换算成相对卡片的位置。
         /// </summary>
         private static void MakeTierCard(string name, Transform parent, int lv, Font font,
             float fx, float fy, float fw, float fh,
@@ -183,10 +237,9 @@ namespace NiuMa.EditorTools
             var card = MakeImage(name, parent, Load("room_lv" + lv + "_frame"), Color.white);
             card.GetComponent<Image>().raycastTarget = true;
             card.AddComponent<Button>();
-            Place(card, fx, fy, fw, fh);
+            PlaceCenterTop(card, fx, fy, fw, fh);
 
             var icon = MakeImage("Icon", card.transform, Load("room_lv" + lv + "_icon"), Color.white);
-            // 子节点用卡内相对坐标：卡左上角为原点
             PlaceRel(icon, ix - fx, iy - fy, iw, ih);
 
             var label = MakeImage("Name", card.transform, Load("room_lv" + lv + "_name"), Color.white);
@@ -195,30 +248,23 @@ namespace NiuMa.EditorTools
             var score = MakeImage("Score", card.transform, Load("room_lv" + lv + "_score"), Color.white);
             PlaceRel(score, sx - fx, sy - fy, sw, sh);
 
-            // 在线人数：美术图里是假数字，这里改成可动态更新的文字
+            // 在线人数：美术图里是假数字，这里换成可动态更新的文字
             var online = MakeText("Online", card.transform, font, "在线 —", 26, new Color(1f, 1f, 1f, 0.92f));
             PlaceRel(online, ox - fx, oy - fy, ow, oh);
         }
 
-        /// <summary>相对父节点左上角的定位（用于卡片内部件）</summary>
-        private static void PlaceRel(GameObject go, float x, float y, float w, float h)
+        private static GameObject MakeArtButton(string name, Transform parent, string spriteName, float w, float h)
         {
-            Place(go, x, y, w, h);
+            return MakeArtButton(name, parent, Load(spriteName), w, h);
         }
 
-        private static GameObject MakeArtButton(string name, Transform parent, string spriteName,
-            float x, float y, float w, float h)
-        {
-            return MakeArtButton(name, parent, Load(spriteName), x, y, w, h);
-        }
-
-        private static GameObject MakeArtButton(string name, Transform parent, Sprite sprite,
-            float x, float y, float w, float h)
+        private static GameObject MakeArtButton(string name, Transform parent, Sprite sprite, float w, float h)
         {
             var go = MakeImage(name, parent, sprite, Color.white);
             go.GetComponent<Image>().raycastTarget = true;
             go.AddComponent<Button>();
-            Place(go, x, y, w, h);
+            var rt = go.GetComponent<RectTransform>();
+            rt.sizeDelta = new Vector2(w, h);
             return go;
         }
 
