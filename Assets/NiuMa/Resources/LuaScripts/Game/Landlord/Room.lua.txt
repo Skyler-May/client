@@ -80,8 +80,47 @@ function _module:Awake()
     if (child ~= nil) then
         ui.AddBtnClick(child.gameObject, self.OnSyncClick);
     end
+    -- 新牌桌（准备阶段）的按钮
+    child = obj.transform:Find("BtnReady");
+    if (child ~= nil) then
+        ui.AddBtnClick(child.gameObject, self.OnReadyClick);
+        self._btnReady = child.gameObject;
+    end
+    child = obj.transform:Find("BtnBack");
+    if (child ~= nil) then
+        ui.AddBtnClick(child.gameObject, self.OnLeaveClick);
+    end
+    -- 托管/聊天/表情：功能未做，先给提示，避免点了没反应
+    for _, n in ipairs({ "BtnTrustee", "BtnChat", "BtnEmoji" }) do
+        child = obj.transform:Find(n);
+        if (child ~= nil) then
+            ui.AddBtnClick(child.gameObject, function()
+                CS.NiuMa.GameManager.Instance:ShowPromptDialog("该功能暂未开放");
+            end);
+        end
+    end
 
     self:EnableButtons(false);
+end
+
+--- 点「准备」：发送准备并收起按钮（服务端开局后走正常出牌流程）
+function _module:OnReadyClick()
+    CS.NiuMa.NetworkManager.Instance:SendInnerMessage("MsgPlayerReady");
+    print("[LL] 点了准备");
+    if (_module._btnReady ~= nil) then
+        _module._btnReady:SetActive(false);
+    end
+    if (_module._info ~= nil) then
+        CS.NiuMa.LuaUGUI.SetText(_module._info, "已准备，等待开局…");
+    end
+end
+
+--- 点「返回」：离开牌桌回大厅
+function _module:OnLeaveClick()
+    local gm = CS.NiuMa.GameManager.Instance;
+    print("[LL] 离开牌桌");
+    gm:DestroyGameRoom();
+    _module.OnEnterVenue();
 end
 
 function _module:SetInfo(text)
