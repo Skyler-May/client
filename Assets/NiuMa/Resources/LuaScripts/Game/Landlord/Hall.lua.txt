@@ -28,8 +28,59 @@ local function SetTint(go, on)
 end
 
 
+--- 让本界面可点击：厂商 GamePanel 是 WorldSpace 画布且没设 worldCamera，
+--- 这种画布的 GraphicRaycaster 收不到点击（界面能显示但点不动），这里补上。
+local function EnsureClickable(go)
+    local canvas = go:GetComponentInParent(typeof(CS.UnityEngine.Canvas));
+    if (canvas == nil) then
+        print("[UI] 找不到 Canvas");
+        return;
+    end
+    print("[UI] canvas renderMode=" .. tostring(canvas.renderMode)
+        .. " worldCamera=" .. tostring(canvas.worldCamera ~= nil));
+    if (canvas.worldCamera == nil) then
+        local cam = CS.UnityEngine.Camera.main;
+        if (cam == nil) then
+            local cams = CS.UnityEngine.Camera.allCameras;
+            if (cams ~= nil and cams.Length > 0) then cam = cams[0]; end
+        end
+        if (cam ~= nil) then
+            canvas.worldCamera = cam;
+            print("[UI] 已设置 worldCamera=" .. tostring(cam.name));
+        else
+            print("[UI] 找不到可用的 Camera");
+        end
+    end
+end
+
+--- 统一的点击绑定：优先用 LuaTouchRouter（自己算命中），没有就退回 Unity Button
+local function BindClick(go, cb)
+    local router = _module._router;
+    if (router ~= nil and go ~= nil) then
+        router:Add(go, cb);
+    else
+        CS.NiuMa.LuaUGUI.AddBtnClick(go, cb);
+    end
+end
 function _module:Awake()
     local self = _module;
+    EnsureClickable(self.gameObject);
+    -- 用自带命中路由替代 EventSystem（真机上 Button 收不到点击）
+    local okRouter, router = pcall(function() return CS.NiuMa.LuaTouchRouter.Install(self.gameObject); end);
+    self._router = (okRouter and router ~= nil) and router or nil;
+    print("[UI] touchRouter=" .. tostring(self._router ~= nil));
+    -- 诊断：任意按下都把坐标显示到大厅 Info 上，真机上一眼确认输入是否被 Unity 收到
+    if (self._router ~= nil) then
+        self._router:SetPressListener(function(x, y)
+            CS.UnityEngine.Debug.Log("[Touch] lua got " .. tostring(x) .. "," .. tostring(y));
+            -- 真机诊断：把坐标直接显示在大厅上（EmptyTip 平时是隐藏的，这里临时当提示条用）
+            if (_module._emptyTip ~= nil) then
+                _module._emptyTip:SetActive(true);
+                CS.NiuMa.LuaUGUI.SetText(_module._emptyTip, "点击已收到 " .. math.floor(x) .. "," .. math.floor(y));
+            end
+        end);
+    end
+    self.gameObject.transform:SetAsLastSibling();
     print("[LL] Hall.Awake（美术版）");
     local obj = self.gameObject;
     local ui = CS.NiuMa.LuaUGUI;
@@ -46,11 +97,11 @@ function _module:Awake()
 
     -- 底部按钮
     child = obj.transform:Find("BtnBack");
-    if (child ~= nil) then ui.AddBtnClick(child.gameObject, self.OnBackClick); end
+    if (child ~= nil) then BindClick(child.gameObject, self.OnBackClick); end
     child = obj.transform:Find("BtnCreate");
-    if (child ~= nil) then ui.AddBtnClick(child.gameObject, self.OnCreateClick); end
+    if (child ~= nil) then BindClick(child.gameObject, self.OnCreateClick); end
     child = obj.transform:Find("BtnJoin");
-    if (child ~= nil) then ui.AddBtnClick(child.gameObject, self.OnJoinClick); end
+    if (child ~= nil) then BindClick(child.gameObject, self.OnJoinClick); end
 
     -- 4 个场次卡
     self._tierButtons = {};
@@ -59,7 +110,7 @@ function _module:Awake()
         if (child ~= nil) then
             self._tierButtons[i] = child.gameObject;
             local idx = i;
-            ui.AddBtnClick(child.gameObject, function() _module:OnTierClick(idx); end);
+            BindClick(child.gameObject, function() _module:OnTierClick(idx); end);
         end
     end
 
@@ -70,7 +121,7 @@ function _module:Awake()
         if (child ~= nil) then
             self._modeButtons[i] = child.gameObject;
             local idx = i;
-            ui.AddBtnClick(child.gameObject, function() _module:OnModeClick(idx); end);
+            BindClick(child.gameObject, function() _module:OnModeClick(idx); end);
         end
     end
 

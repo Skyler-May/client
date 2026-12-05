@@ -28,7 +28,36 @@ local function cardText(cardId)
     return name .. (SUITS[suit] or "");
 end
 
+--- 同 Hall：WorldSpace 画布没设 worldCamera 时收不到点击
+local function EnsureClickable(go)
+    local canvas = go:GetComponentInParent(typeof(CS.UnityEngine.Canvas));
+    if (canvas == nil) then return; end
+    if (canvas.worldCamera == nil) then
+        local cam = CS.UnityEngine.Camera.main;
+        if (cam == nil) then
+            local cams = CS.UnityEngine.Camera.allCameras;
+            if (cams ~= nil and cams.Length > 0) then cam = cams[0]; end
+        end
+        if (cam ~= nil) then canvas.worldCamera = cam; end
+    end
+end
+
+--- 统一的点击绑定：优先用 LuaTouchRouter（自己算命中），没有就退回 Unity Button
+local function BindClick(go, cb)
+    local router = _module._router;
+    if (router ~= nil and go ~= nil) then
+        router:Add(go, cb);
+    else
+        CS.NiuMa.LuaUGUI.AddBtnClick(go, cb);
+    end
+end
 function _module:Awake()
+    EnsureClickable(self.gameObject);
+    -- 用自带命中路由替代 EventSystem（真机上 Button 收不到点击）
+    local okRouter, router = pcall(function() return CS.NiuMa.LuaTouchRouter.Install(self.gameObject); end);
+    self._router = (okRouter and router ~= nil) and router or nil;
+    print("[UI] touchRouter=" .. tostring(self._router ~= nil));
+    self.gameObject.transform:SetAsLastSibling();
     local obj = self.gameObject;
     local ui = CS.NiuMa.LuaUGUI;
 
@@ -68,33 +97,28 @@ function _module:Awake()
 
     child = obj.transform:Find("BtnPlay");
     if (child ~= nil) then
-        ui.AddBtnClick(child.gameObject, self.OnPlayClick);
+        BindClick(child.gameObject, self.OnPlayClick);
         self._btnPlay = child.gameObject;
     end
     child = obj.transform:Find("BtnPass");
     if (child ~= nil) then
-        ui.AddBtnClick(child.gameObject, self.OnPassClick);
+        BindClick(child.gameObject, self.OnPassClick);
         self._btnPass = child.gameObject;
     end
-    child = obj.transform:Find("BtnSync");
-    if (child ~= nil) then
-        ui.AddBtnClick(child.gameObject, self.OnSyncClick);
-    end
-    -- 新牌桌（准备阶段）的按钮
     child = obj.transform:Find("BtnReady");
     if (child ~= nil) then
-        ui.AddBtnClick(child.gameObject, self.OnReadyClick);
+        BindClick(child.gameObject, self.OnReadyClick);
         self._btnReady = child.gameObject;
     end
     child = obj.transform:Find("BtnBack");
     if (child ~= nil) then
-        ui.AddBtnClick(child.gameObject, self.OnLeaveClick);
+        BindClick(child.gameObject, self.OnLeaveClick);
     end
     -- 托管/聊天/表情：功能未做，先给提示，避免点了没反应
     for _, n in ipairs({ "BtnTrustee", "BtnChat", "BtnEmoji" }) do
         child = obj.transform:Find(n);
         if (child ~= nil) then
-            ui.AddBtnClick(child.gameObject, function()
+            BindClick(child.gameObject, function()
                 CS.NiuMa.GameManager.Instance:ShowPromptDialog("该功能暂未开放");
             end);
         end

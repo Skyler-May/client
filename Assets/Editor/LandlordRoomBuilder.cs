@@ -128,9 +128,9 @@ namespace NiuMa.EditorTools
             Center(info, 0f, TOP_LINE - 50f, 900f, 32f, 0.5f, 1f);
             info.GetComponent<Text>().alignment = TextAnchor.MiddleCenter;
 
-            MakeOpButton("BtnSync", root.transform, "同步", 400f, 130f, 56f, 22);
-            MakeOpButton("BtnPass", root.transform, "不出", 260f, 130f, 56f, 22);
-            MakeOpButton("BtnPlay", root.transform, "出牌", 120f, 130f, 56f, 22);
+            // 斗地主没有「同步」这个概念，已移除；只有 出牌 / 不出
+            MakeOpButton("BtnPass", root.transform, "不出", 210f, 130f, 56f, 22);
+            MakeOpButton("BtnPlay", root.transform, "出牌", 60f, 130f, 56f, 22);
 
             var table = new GameObject("Table", typeof(RectTransform));
             table.transform.SetParent(root.transform, false);
