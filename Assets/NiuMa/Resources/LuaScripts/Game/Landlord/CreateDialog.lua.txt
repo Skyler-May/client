@@ -1,0 +1,201 @@
+-- 运行时构建「创建房间」对话框（按腾讯斗地主截图的结构，选项按服务端能力分级）
+--
+-- 服务端现状（LandlordRoom 构造只接收 diZhu）：
+--   人数固定 3、玩法固定经典、规则/时长/封顶/轮数均未实现
+-- 因此：
+--   · 只有「底分」可点（1/10/100/1000，直接对应 diZhu）
+--   · 其余项展示但置灰，点击只在状态栏提示「服务端待实现」
+--   · 「开设房间」按当前底分建房
+--
+-- 对外接口：
+--   Create(hallGo, font, bindClick, onTrace, onCreateRoom)
+--     返回 { root=..., Show=fn }
+local M = {};
+
+-- 行定义：key, 标题, 选项, 是否可用, 默认选中(1-based)
+local ROWS = {
+    { key = "players",  label = "人数选择",  options = { "三人", "二人", "四人", "五人" }, enabled = false, sel = 1 },
+    { key = "mode",     label = "玩法选择",  options = { "经典", "不洗牌", "癞子", "天地癞子" }, enabled = false, sel = 1 },
+    { key = "landlord", label = "地主选择",  options = { "叫抢", "叫分" }, enabled = false, sel = 1 },
+    { key = "call",     label = "先叫规则",  options = { "每局随机", "赢家先叫" }, enabled = false, sel = 1 },
+    { key = "rule1",    label = "游戏规则",  options = { "允许加倍", "允许明牌" }, enabled = false, sel = 0 },
+    { key = "set1",     label = "通用设置",  options = { "使用记牌器", "剩三张才显示牌数" }, enabled = false, sel = 0 },
+    { key = "set2",     label = "通用设置",  options = { "双王/4个2必叫", "不能4带2" }, enabled = false, sel = 0 },
+    { key = "set3",     label = "通用设置",  options = { "不能4带两对", "不能三带对" }, enabled = false, sel = 0 },
+    { key = "time",     label = "出牌时长",  options = { "10秒", "20秒", "60秒", "999秒" }, enabled = false, sel = 2 },
+    { key = "cap",      label = "地主封顶",  options = { "32分", "64分", "128分", "512分" }, enabled = false, sel = 1 },
+    { key = "rounds",   label = "一局轮数",  options = { "3局", "6局", "15局", "24局" }, enabled = false, sel = 1 },
+    { key = "dizhu",    label = "底分",      options = { "1", "10", "100", "1000" }, enabled = true, sel = 1 }
+}
+
+local COLOR_ON = CS.UnityEngine.Color(1.0, 0.82, 0.25, 1);
+local COLOR_OFF = CS.UnityEngine.Color(0.35, 0.45, 0.60, 1);
+local COLOR_TEXT_ON = CS.UnityEngine.Color(1, 1, 1, 1);
+local COLOR_TEXT_OFF = CS.UnityEngine.Color(1, 1, 1, 0.42);
+
+local function AddImage(parent, name, color)
+    local go = CS.UnityEngine.GameObject(name, typeof(CS.UnityEngine.RectTransform));
+    if (parent ~= nil and parent.transform ~= nil) then parent = parent.transform; end
+    go.transform:SetParent(parent, false);
+    local img = go:AddComponent(typeof(CS.UnityEngine.UI.Image));
+    img.color = color;
+    img.raycastTarget = true;
+    return go;
+end
+
+local function AddText(parent, name, text, size, color, font)
+    local go = CS.UnityEngine.GameObject(name, typeof(CS.UnityEngine.RectTransform));
+    if (parent ~= nil and parent.transform ~= nil) then parent = parent.transform; end
+    go.transform:SetParent(parent, false);
+    local t = go:AddComponent(typeof(CS.UnityEngine.UI.Text));
+    t.font = font;
+    t.fontSize = size;
+    t.color = color;
+    t.text = text;
+    t.alignment = CS.UnityEngine.TextAnchor.MiddleLeft;
+    t.raycastTarget = false;
+    return go;
+end
+
+local function SetRect(go, ax, ay, px, py, w, h)
+    local rt = go:GetComponent(typeof(CS.UnityEngine.RectTransform));
+    rt.anchorMin = CS.UnityEngine.Vector2(ax, ay);
+    rt.anchorMax = CS.UnityEngine.Vector2(ax, ay);
+    rt.pivot = CS.UnityEngine.Vector2(0.5, 0.5);
+    rt.sizeDelta = CS.UnityEngine.Vector2(w, h);
+    rt.anchoredPosition = CS.UnityEngine.Vector2(px, py);
+    return go;
+end
+
+function M.Create(hallGo, font, bindClick, onTrace, onCreateRoom)
+    local root = CS.UnityEngine.GameObject("DlgCreateRoom", typeof(CS.UnityEngine.RectTransform));
+    root.transform:SetParent(hallGo.transform, false);
+    local rrt = root:GetComponent(typeof(CS.UnityEngine.RectTransform));
+    rrt.anchorMin = CS.UnityEngine.Vector2(0, 0);
+    rrt.anchorMax = CS.UnityEngine.Vector2(1, 1);
+    rrt.offsetMin = CS.UnityEngine.Vector2(0, 0);
+    rrt.offsetMax = CS.UnityEngine.Vector2(0, 0);
+
+    local mask = AddImage(root, "Mask", CS.UnityEngine.Color(0, 0, 0, 0.55));
+    local mrt = mask:GetComponent(typeof(CS.UnityEngine.RectTransform));
+    mrt.anchorMin = CS.UnityEngine.Vector2(0, 0);
+    mrt.anchorMax = CS.UnityEngine.Vector2(1, 1);
+    mrt.offsetMin = CS.UnityEngine.Vector2(0, 0);
+    mrt.offsetMax = CS.UnityEngine.Vector2(0, 0);
+
+    local panel = AddImage(root, "Frame", CS.UnityEngine.Color(0.10, 0.20, 0.38, 0.98));
+    SetRect(panel, 0.5, 0.5, 0, 0, 900, 680);
+
+    local title = AddText(panel, "Title", "创建房间", 34, COLOR_TEXT_ON, font);
+    title:GetComponent(typeof(CS.UnityEngine.UI.Text)).alignment = CS.UnityEngine.TextAnchor.MiddleCenter;
+    SetRect(title, 0.5, 0.5, 0, 310, 700, 50);
+
+    local close = AddImage(panel, "BtnClose", CS.UnityEngine.Color(0.62, 0.20, 0.20, 1));
+    SetRect(close, 0.5, 0.5, 420, 310, 54, 44);
+    close:AddComponent(typeof(CS.UnityEngine.UI.Button));
+    local ct = AddText(close, "Text", "×", 34, COLOR_TEXT_ON, font);
+    ct:GetComponent(typeof(CS.UnityEngine.UI.Text)).alignment = CS.UnityEngine.TextAnchor.MiddleCenter;
+    local crt = ct:GetComponent(typeof(CS.UnityEngine.RectTransform));
+    crt.anchorMin = CS.UnityEngine.Vector2(0, 0);
+    crt.anchorMax = CS.UnityEngine.Vector2(1, 1);
+    crt.offsetMin = CS.UnityEngine.Vector2(0, 0);
+    crt.offsetMax = CS.UnityEngine.Vector2(0, 0);
+    bindClick(close, function() root:SetActive(false); end);
+
+    -- 逐行构建
+    local dots = {};     -- dots[key][idx] = 圆点
+    local labels = {};   -- labels[key][idx] = 文本
+    local startY = 250;
+    local stepY = 44;
+
+    for rowIdx, row in ipairs(ROWS) do
+        local y = startY - (rowIdx - 1) * stepY;
+        local lbl = AddText(panel, "Label_" .. row.key, row.label, 22, COLOR_TEXT_ON, font);
+        SetRect(lbl, 0.5, 0.5, -380, y, 160, 34);
+
+        dots[row.key] = {};
+        labels[row.key] = {};
+        local optX = -170;
+        for i, opt in ipairs(row.options) do
+            local dot = AddImage(panel, string.format("Dot_%s_%d", row.key, i), COLOR_OFF);
+            SetRect(dot, 0.5, 0.5, optX, y, 22, 22);
+            dots[row.key][i] = dot;
+
+            local txt = AddText(panel, string.format("Opt_%s_%d", row.key, i), opt, 20,
+                row.enabled and COLOR_TEXT_ON or COLOR_TEXT_OFF, font);
+            SetRect(txt, 0.5, 0.5, optX + 82, y, 130, 30);
+            labels[row.key][i] = txt;
+
+            local key = row.key;
+            local idx = i;
+            local enabled = row.enabled;
+            bindClick(dot, function()
+                if (not enabled) then
+                    onTrace("「" .. ROWS_LOOKUP(key).label .. "」服务端待实现");
+                    return;
+                end
+                M.state[key] = idx;
+                M.Refresh();
+            end);
+
+            optX = optX + 175;
+        end
+    end
+
+    -- 开设房间
+    local ok = AddImage(panel, "BtnCreate", CS.UnityEngine.Color(0.98, 0.62, 0.12, 1));
+    SetRect(ok, 0.5, 0.5, 0, -292, 280, 64);
+    ok:AddComponent(typeof(CS.UnityEngine.UI.Button));
+    local okt = AddText(ok, "Text", "开设房间", 30, CS.UnityEngine.Color(1, 1, 1, 1), font);
+    okt:GetComponent(typeof(CS.UnityEngine.UI.Text)).alignment = CS.UnityEngine.TextAnchor.MiddleCenter;
+    local okrt = okt:GetComponent(typeof(CS.UnityEngine.RectTransform));
+    okrt.anchorMin = CS.UnityEngine.Vector2(0, 0);
+    okrt.anchorMax = CS.UnityEngine.Vector2(1, 1);
+    okrt.offsetMin = CS.UnityEngine.Vector2(0, 0);
+    okrt.offsetMax = CS.UnityEngine.Vector2(0, 0);
+    bindClick(ok, function()
+        local diZhu = tonumber(ROWS_LOOKUP("dizhu").options[M.state.dizhu]) or 1;
+        onCreateRoom(diZhu);
+        root:SetActive(false);
+    end);
+
+    M.state = { dizhu = 1 };
+    for _, row in ipairs(ROWS) do
+        if (row.sel ~= nil and row.sel > 0) then M.state[row.key] = row.sel; end
+    end
+
+    --- 刷新圆点/文字颜色
+    M.Refresh = function()
+        for _, row in ipairs(ROWS) do
+            local sel = M.state[row.key] or 0;
+            for i = 1, #row.options do
+                local on = (i == sel);
+                local dot = dots[row.key][i];
+                if (dot ~= nil) then
+                    dot:GetComponent(typeof(CS.UnityEngine.UI.Image)).color = on and COLOR_ON or COLOR_OFF;
+                end
+                local txt = labels[row.key][i];
+                if (txt ~= nil) then
+                    local c = COLOR_TEXT_OFF;
+                    if (row.enabled) then c = COLOR_TEXT_ON; end
+                    if (on and row.enabled) then c = COLOR_TEXT_ON; end
+                    txt:GetComponent(typeof(CS.UnityEngine.UI.Text)).color = c;
+                end
+            end
+        end
+    end
+    M.Refresh();
+
+    root:SetActive(false);
+    return { root = root, Show = function(v) root:SetActive(v); end };
+end
+
+--- 按 key 找行定义
+function ROWS_LOOKUP(key)
+    for _, r in ipairs(ROWS) do
+        if (r.key == key) then return r; end
+    end
+    return { label = key, options = {} };
+end
+
+return M;

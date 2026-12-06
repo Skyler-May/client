@@ -11,6 +11,7 @@
 --   点玩法页签          → 经典可用；天地癞子/不洗牌 服务端暂无对应 gameType，点了会提示
 local base = require 'BehaviourBase';
 local DlgJoinRoom = require 'Hall.DlgJoinRoom';
+local CreateDialog = require 'Game.Landlord.CreateDialog';
 local rapidjson = require('rapidjson');
 
 local _module = setmetatable({}, { __index = base });
@@ -196,6 +197,10 @@ function _module:Start()
         CS.NiuMa.GameManager.AutoRoom = "";
         print("[Debug] autoroom=create -> 建房");
         self:CreateRoom(TIER_DIZHU[self._tier] or 1);
+    elseif (autoRoom == "create_dlg") then
+        CS.NiuMa.GameManager.AutoRoom = "";
+        print("[Debug] autoroom=create_dlg -> 打开创建弹窗");
+        self.OnCreateClick();
     elseif (autoRoom == "join") then
         CS.NiuMa.GameManager.AutoRoom = "";
         print("[Debug] autoroom=join -> 打开加入弹窗");
@@ -241,8 +246,18 @@ function _module:OnModeClick(index)
 end
 
 function _module:OnCreateClick()
-    -- 创建房间的配置面板还没做（待定）：先只给反馈，不直接建房
-    Trace("创建房间功能待定，请从场次卡进入");
+    local self = _module;
+    if (self._createDialog == nil) then
+        if (self._font == nil) then
+            Trace("缺少字体，无法创建面板");
+            return;
+        end
+        self._createDialog = CreateDialog.Create(self.gameObject, self._font, BindClick, Trace,
+            function(diZhu) _module:CreateRoom(diZhu); end);
+        print("[LL] 创建房间弹窗已创建");
+    end
+    self._createDialog:Show(true);
+    Trace("创建房间：当前仅底分生效");
 end
 
 --- 建房：gameType 1031，参数 {"diZhu": N}

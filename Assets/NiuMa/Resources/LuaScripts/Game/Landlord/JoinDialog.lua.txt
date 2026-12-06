@@ -7,6 +7,7 @@ local rapidjson = require('rapidjson');
 
 local function AddImage(parent, name, color)
     local go = CS.UnityEngine.GameObject(name, typeof(CS.UnityEngine.RectTransform));
+    if (parent ~= nil and parent.transform ~= nil) then parent = parent.transform; end
     go.transform:SetParent(parent, false);
     local img = go:AddComponent(typeof(CS.UnityEngine.UI.Image));
     img.color = color;
@@ -16,6 +17,7 @@ end
 
 local function AddText(parent, name, text, size, color, font)
     local go = CS.UnityEngine.GameObject(name, typeof(CS.UnityEngine.RectTransform));
+    if (parent ~= nil and parent.transform ~= nil) then parent = parent.transform; end
     go.transform:SetParent(parent, false);
     local t = go:AddComponent(typeof(CS.UnityEngine.UI.Text));
     t.font = font;
