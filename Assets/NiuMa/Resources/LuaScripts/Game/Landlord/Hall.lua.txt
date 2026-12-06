@@ -10,6 +10,7 @@
 --   点「返回」          → 关闭大厅
 --   点玩法页签          → 经典可用；天地癞子/不洗牌 服务端暂无对应 gameType，点了会提示
 local base = require 'BehaviourBase';
+local JoinDialog = require "Game.Landlord.JoinDialog";
 local rapidjson = require('rapidjson');
 
 local _module = setmetatable({}, { __index = base });
@@ -128,6 +129,20 @@ function _module:Awake()
 
     local child = FindDeep(obj.transform, "EmptyTip");
     if (child ~= nil) then self._emptyTip = child.gameObject; end
+    -- 取字体给运行时对话框用
+    if (self._emptyTip ~= nil) then
+        local txt = self._emptyTip:GetComponent(typeof(CS.UnityEngine.UI.Text));
+        if (txt ~= nil) then self._font = txt.font; end
+        -- 状态文字挪到下方空白区（预制体里的位置会压在卡片上）
+        local tipRt = self._emptyTip:GetComponent(typeof(CS.UnityEngine.RectTransform));
+        if (tipRt ~= nil) then
+            tipRt.anchorMin = CS.UnityEngine.Vector2(0.5, 0);
+            tipRt.anchorMax = CS.UnityEngine.Vector2(0.5, 0);
+            tipRt.pivot = CS.UnityEngine.Vector2(0.5, 0);
+            tipRt.sizeDelta = CS.UnityEngine.Vector2(1000, 46);
+            tipRt.anchoredPosition = CS.UnityEngine.Vector2(0, 145);
+        end
+    end
     child = FindDeep(obj.transform, "DlgCreate");
     if (child ~= nil) then self._dlgCreate = child.gameObject; end
     child = FindDeep(obj.transform, "DlgJoin");
@@ -168,6 +183,9 @@ end
 
 function _module:Start()
     local self = _module;
+    -- 当前玩法（默认经典）：页签高亮 + 这行状态文字都能区分
+    self:RefreshHighlight();
+    Trace("当前玩法：" .. MODE_NAME[self._mode or 1]);
     print("[LL] Hall.Start tier=" .. tostring(self._tier));
 
     -- 联调：autoroom=create 时直接按当前场次建房进桌
@@ -216,8 +234,8 @@ function _module:OnModeClick(index)
 end
 
 function _module:OnCreateClick()
-    local self = _module;
-    self:CreateRoom(TIER_DIZHU[self._tier] or 1);
+    -- 创建房间的配置面板还没做（待定）：先只给反馈，不直接建房
+    Trace("创建房间功能待定，请从场次卡进入");
 end
 
 --- 建房：gameType 1031，参数 {"diZhu": N}
@@ -266,9 +284,37 @@ function _module.OnBackClick()
 end
 
 function _module.OnJoinClick()
-    -- 先用公共层提示：按房号加入的面板还没做
-    Trace("按房号加入暂未开放");
-    Trace("点击了「加入」");
+    local self = _module;
+    -- 第一次点的时候再创建对话框（避免无谓开销）
+    if (self._joinDialog == nil) then
+        if (self._font == nil) then
+            CS.UnityEngine.Debug.LogError("[LL] 缺少字体，无法创建加入对话框");
+            return;
+        end
+        self._joinDialog = JoinDialog.Create(self.gameObject, self._font, BindClick, _module.OnJoinNumber);
+        print("[LL] 加入房间对话框已创建");
+    end
+    self._joinDialog.root:SetActive(true);
+    Trace("请输入 6 位房号");
+end
+
+--- 6 位房号输入完成：POST /player/game/enter/number
+function _module.OnJoinNumber(number)
+    local body = rapidjson.encode({ number = number, gameType = 1031 });
+    print("[LL] 加入房间 number=" .. tostring(number));
+    CS.NiuMa.GameManager.Instance:AuthPost("/player/game/enter/number", body, _module.OnJoinResponse);
+end
+
+function _module.OnJoinResponse(code, text)
+    local gm = CS.NiuMa.GameManager.Instance;
+    local t = rapidjson.decode(text or "{}");
+    if (code ~= 200) then
+        local msg = (t ~= nil and t.msg ~= nil) and t.msg or tostring(text);
+        Trace("加入失败：" .. tostring(msg));
+        return;
+    end
+    if (_module._joinDialog ~= nil) then _module._joinDialog.root:SetActive(false); end
+    gm:EnterVenue(t.address, t.venueId, 1031, _module.OnEnterVenue);
 end
 
 return _module;

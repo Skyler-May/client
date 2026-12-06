@@ -1,0 +1,151 @@
+-- 运行时构建「加入房间」6 位房号对话框（不改预制体，避免覆盖 Unity 里的手工布局）
+-- 结构参考厂商 Hall.DlgJoinRoom：6 个数字格 + 0-9 键盘 + 删除/重输
+-- 提交：POST /player/game/enter/number { number, gameType }
+local M = {};
+
+local rapidjson = require('rapidjson');
+
+local function AddImage(parent, name, color)
+    local go = CS.UnityEngine.GameObject(name, typeof(CS.UnityEngine.RectTransform));
+    go.transform:SetParent(parent, false);
+    local img = go:AddComponent(typeof(CS.UnityEngine.UI.Image));
+    img.color = color;
+    img.raycastTarget = true;
+    return go;
+end
+
+local function AddText(parent, name, text, size, color, font)
+    local go = CS.UnityEngine.GameObject(name, typeof(CS.UnityEngine.RectTransform));
+    go.transform:SetParent(parent, false);
+    local t = go:AddComponent(typeof(CS.UnityEngine.UI.Text));
+    t.font = font;
+    t.fontSize = size;
+    t.color = color;
+    t.text = text;
+    t.alignment = CS.UnityEngine.TextAnchor.MiddleCenter;
+    t.raycastTarget = false;
+    return go;
+end
+
+local function SetRect(go, ax, ay, px, py, w, h)
+    local rt = go:GetComponent(typeof(CS.UnityEngine.RectTransform));
+    rt.anchorMin = CS.UnityEngine.Vector2(ax, ay);
+    rt.anchorMax = CS.UnityEngine.Vector2(ax, ay);
+    rt.pivot = CS.UnityEngine.Vector2(0.5, 0.5);
+    rt.sizeDelta = CS.UnityEngine.Vector2(w, h);
+    rt.anchoredPosition = CS.UnityEngine.Vector2(px, py);
+    return go;
+end
+
+--- 创建对话框（只创建一次），返回句柄
+--- @param hallGo 大厅根节点
+--- @param font 字体（从现有 Text 上取）
+--- @param bindClick 绑定点击的函数
+--- @param onEnter 6 位输入完成后的回调(numberString)
+function M.Create(hallGo, font, bindClick, onEnter)
+    local root = CS.UnityEngine.GameObject("DlgJoinRoom", typeof(CS.UnityEngine.RectTransform));
+    root.transform:SetParent(hallGo.transform, false);
+    local rrt = root:GetComponent(typeof(CS.UnityEngine.RectTransform));
+    rrt.anchorMin = CS.UnityEngine.Vector2(0, 0);
+    rrt.anchorMax = CS.UnityEngine.Vector2(1, 1);
+    rrt.offsetMin = CS.UnityEngine.Vector2(0, 0);
+    rrt.offsetMax = CS.UnityEngine.Vector2(0, 0);
+
+    -- 半透明遮罩（点它不穿透）
+    local mask = AddImage(root, "Mask", CS.UnityEngine.Color(0, 0, 0, 0.55));
+    local mrt = mask:GetComponent(typeof(CS.UnityEngine.RectTransform));
+    mrt.anchorMin = CS.UnityEngine.Vector2(0, 0);
+    mrt.anchorMax = CS.UnityEngine.Vector2(1, 1);
+    mrt.offsetMin = CS.UnityEngine.Vector2(0, 0);
+    mrt.offsetMax = CS.UnityEngine.Vector2(0, 0);
+
+    -- 面板
+    local panel = AddImage(root, "Frame", CS.UnityEngine.Color(0.07, 0.16, 0.30, 0.98));
+    SetRect(panel, 0.5, 0.5, 0, 0, 620, 780);
+
+    local title = AddText(panel, "Title", "输入 6 位房号", 40, CS.UnityEngine.Color(1, 1, 1, 1), font);
+    SetRect(title, 0.5, 0.5, 0, 330, 560, 60);
+
+    -- 6 个数字格
+    local slots = {};
+    for i = 1, 6 do
+        local box = AddImage(panel, "num" .. i, CS.UnityEngine.Color(0.12, 0.24, 0.42, 1));
+        SetRect(box, 0.5, 0.5, (i - 3.5) * 88, 240, 76, 84);
+        local t = AddText(box, "Text", "", 44, CS.UnityEngine.Color(1, 1, 1, 1), font);
+        local trt = t:GetComponent(typeof(CS.UnityEngine.RectTransform));
+        trt.anchorMin = CS.UnityEngine.Vector2(0, 0);
+        trt.anchorMax = CS.UnityEngine.Vector2(1, 1);
+        trt.offsetMin = CS.UnityEngine.Vector2(0, 0);
+        trt.offsetMax = CS.UnityEngine.Vector2(0, 0);
+        slots[i] = t;
+    end
+
+    -- 键盘 3x4
+    local keys = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "删除", "0", "重输" };
+    local buttons = {};
+    for idx, label in ipairs(keys) do
+        local row = math.floor((idx - 1) / 3);
+        local col = (idx - 1) % 3;
+        local b = AddImage(panel, "Btn" .. label, CS.UnityEngine.Color(0.16, 0.34, 0.58, 1));
+        SetRect(b, 0.5, 0.5, (col - 1) * 180, 100 - row * 110, 160, 92);
+        b:AddComponent(typeof(CS.UnityEngine.UI.Button));
+        local t = AddText(b, "Text", label, 40, CS.UnityEngine.Color(1, 1, 1, 1), font);
+        local trt = t:GetComponent(typeof(CS.UnityEngine.RectTransform));
+        trt.anchorMin = CS.UnityEngine.Vector2(0, 0);
+        trt.anchorMax = CS.UnityEngine.Vector2(1, 1);
+        trt.offsetMin = CS.UnityEngine.Vector2(0, 0);
+        trt.offsetMax = CS.UnityEngine.Vector2(0, 0);
+        buttons[label] = b;
+    end
+
+    -- 关闭
+    local close = AddImage(panel, "BtnClose", CS.UnityEngine.Color(0.6, 0.16, 0.16, 1));
+    SetRect(close, 0.5, 0.5, 0, -330, 200, 76);
+    close:AddComponent(typeof(CS.UnityEngine.UI.Button));
+    local ct = AddText(close, "Text", "关闭", 36, CS.UnityEngine.Color(1, 1, 1, 1), font);
+    local crt = ct:GetComponent(typeof(CS.UnityEngine.RectTransform));
+    crt.anchorMin = CS.UnityEngine.Vector2(0, 0);
+    crt.anchorMax = CS.UnityEngine.Vector2(1, 1);
+    crt.offsetMin = CS.UnityEngine.Vector2(0, 0);
+    crt.offsetMax = CS.UnityEngine.Vector2(0, 0);
+
+    local state = { digits = {}, root = root, slots = slots, close = close, buttons = buttons };
+
+    local function Refresh()
+        for i = 1, 6 do
+            if (state.slots[i] ~= nil) then
+                CS.NiuMa.LuaUGUI.SetText(state.slots[i], state.digits[i] or "");
+            end
+        end
+    end
+
+    local function Submit()
+        local number = table.concat(state.digits);
+        if (#number == 6) then
+            onEnter(number);
+        end
+    end
+
+    local function Press(label)
+        if (label == "删除") then
+            if (#state.digits > 0) then table.remove(state.digits); end
+        elseif (label == "重输") then
+            state.digits = {};
+        else
+            if (#state.digits < 6) then table.insert(state.digits, label); end
+        end
+        Refresh();
+        if (#state.digits == 6) then Submit(); end
+    end
+
+    for label, b in pairs(buttons) do
+        local l = label;
+        bindClick(b, function() Press(l); end);
+    end
+    bindClick(close, function() state.root:SetActive(false); end);
+
+    state.root:SetActive(false);
+    return state;
+end
+
+return M;
