@@ -43,6 +43,17 @@ local function EnsureClickable(go)
 end
 
 --- 统一的点击绑定：优先用 LuaTouchRouter（自己算命中），没有就退回 Unity Button
+--- 递归查找子节点（同 Hall：按钮可能不在第一层）
+local function FindDeep(root, name)
+    if (root == nil) then return nil; end
+    local direct = root:Find(name);
+    if (direct ~= nil) then return direct; end
+    for i = 0, root.childCount - 1 do
+        local found = FindDeep(root:GetChild(i), name);
+        if (found ~= nil) then return found; end
+    end
+    return nil;
+end
 local function BindClick(go, cb)
     if (go == nil or cb == nil) then return; end
     -- 两条路都绑：Unity Button.onClick + 自算命中路由，带去抖
@@ -85,22 +96,22 @@ function _module:Awake()
     self._mySeat = 0;
     self._myTurn = false;
 
-    local child = obj.transform:Find("Info");
+    local child = FindDeep(obj.transform, "Info");
     if (child ~= nil) then
         self._info = child.gameObject;
     end
-    child = obj.transform:Find("Table");
+    child = FindDeep(obj.transform, "Table");
     if (child ~= nil) then
         self._table = child.gameObject;
     end
-    child = obj.transform:Find("Hand");
+    child = FindDeep(obj.transform, "Hand");
     if (child ~= nil) then
         self._handParent = child.gameObject;
     end
     -- 牌模板可能在根节点，也可能挂在 Hand 下面（我们的 Room 预制体是后者）
-    child = obj.transform:Find("CardTemplate");
+    child = FindDeep(obj.transform, "CardTemplate");
     if (child == nil) then
-        child = obj.transform:Find("Hand/CardTemplate");
+        child = FindDeep(obj.transform, "Hand/CardTemplate");
     end
     if (child ~= nil) then
         self._cardTemplate = child.gameObject;
@@ -108,34 +119,34 @@ function _module:Awake()
     end
 
     for i = 0, 2 do
-        child = obj.transform:Find("Player" .. i);
+        child = FindDeep(obj.transform, "Player" .. i);
         if (child ~= nil) then
             self["_player" .. i] = child.gameObject;
         end
     end
 
-    child = obj.transform:Find("BtnPlay");
+    child = FindDeep(obj.transform, "BtnPlay");
     if (child ~= nil) then
         BindClick(child.gameObject, self.OnPlayClick);
         self._btnPlay = child.gameObject;
     end
-    child = obj.transform:Find("BtnPass");
+    child = FindDeep(obj.transform, "BtnPass");
     if (child ~= nil) then
         BindClick(child.gameObject, self.OnPassClick);
         self._btnPass = child.gameObject;
     end
-    child = obj.transform:Find("BtnReady");
+    child = FindDeep(obj.transform, "BtnReady");
     if (child ~= nil) then
         BindClick(child.gameObject, self.OnReadyClick);
         self._btnReady = child.gameObject;
     end
-    child = obj.transform:Find("BtnBack");
+    child = FindDeep(obj.transform, "BtnBack");
     if (child ~= nil) then
         BindClick(child.gameObject, self.OnLeaveClick);
     end
     -- 托管/聊天/表情：功能未做，先给提示，避免点了没反应
     for _, n in ipairs({ "BtnTrustee", "BtnChat", "BtnEmoji" }) do
-        child = obj.transform:Find(n);
+        child = FindDeep(obj.transform, n);
         if (child ~= nil) then
             BindClick(child.gameObject, function()
                 CS.NiuMa.GameManager.Instance:ShowPromptDialog("该功能暂未开放");

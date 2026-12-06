@@ -55,6 +55,20 @@ local function EnsureClickable(go)
 end
 
 --- 统一的点击绑定：优先用 LuaTouchRouter（自己算命中），没有就退回 Unity Button
+--- 递归查找子节点。
+--- 关键：卡片/按钮都在 Design 子节点下面，transform:Find 只在第一层找 → 之前全部返回 nil，
+--- 所以按钮一个都没绑上（点了当然没反应）。
+local function FindDeep(root, name)
+    if (root == nil) then return nil; end
+    local direct = root:Find(name);
+    if (direct ~= nil) then return direct; end
+    for i = 0, root.childCount - 1 do
+        local found = FindDeep(root:GetChild(i), name);
+        if (found ~= nil) then return found; end
+    end
+    return nil;
+end
+
 --- 把一行提示显示到大厅的 EmptyTip 上（借它当状态栏，用于确认点击是否生效）
 local function Trace(text)
     local tip = _module._emptyTip;
@@ -112,25 +126,25 @@ function _module:Awake()
     self._tier = 1;          -- 当前选中的场次（1..4）
     self._mode = 1;          -- 当前玩法（1=经典，2=天地癞子，3=不洗牌）
 
-    local child = obj.transform:Find("EmptyTip");
+    local child = FindDeep(obj.transform, "EmptyTip");
     if (child ~= nil) then self._emptyTip = child.gameObject; end
-    child = obj.transform:Find("DlgCreate");
+    child = FindDeep(obj.transform, "DlgCreate");
     if (child ~= nil) then self._dlgCreate = child.gameObject; end
-    child = obj.transform:Find("DlgJoin");
+    child = FindDeep(obj.transform, "DlgJoin");
     if (child ~= nil) then self._dlgJoin = child.gameObject; end
 
     -- 底部按钮
-    child = obj.transform:Find("BtnBack");
-    if (child ~= nil) then BindClick(child.gameObject, self.OnBackClick); end
-    child = obj.transform:Find("BtnCreate");
-    if (child ~= nil) then BindClick(child.gameObject, self.OnCreateClick); end
-    child = obj.transform:Find("BtnJoin");
-    if (child ~= nil) then BindClick(child.gameObject, self.OnJoinClick); end
+    child = FindDeep(obj.transform, "BtnBack");
+    if (child ~= nil) then self._btnBack = child.gameObject; BindClick(child.gameObject, self.OnBackClick); end
+    child = FindDeep(obj.transform, "BtnCreate");
+    if (child ~= nil) then self._btnCreate = child.gameObject; BindClick(child.gameObject, self.OnCreateClick); end
+    child = FindDeep(obj.transform, "BtnJoin");
+    if (child ~= nil) then self._btnJoin = child.gameObject; BindClick(child.gameObject, self.OnJoinClick); end
 
     -- 4 个场次卡
     self._tierButtons = {};
     for i = 1, 4 do
-        child = obj.transform:Find("Rm" .. i);
+        child = FindDeep(obj.transform, "Rm" .. i);
         if (child ~= nil) then
             self._tierButtons[i] = child.gameObject;
             local idx = i;
@@ -141,7 +155,7 @@ function _module:Awake()
     -- 3 个玩法页签
     self._modeButtons = {};
     for i = 1, 3 do
-        child = obj.transform:Find("BtnMode" .. (i - 1));
+        child = FindDeep(obj.transform, "BtnMode" .. (i - 1));
         if (child ~= nil) then
             self._modeButtons[i] = child.gameObject;
             local idx = i;
@@ -150,6 +164,12 @@ function _module:Awake()
     end
 
     self:RefreshHighlight();
+    -- 绑定结果汇总（日志里一眼确认按钮是否都找到了）
+    print("[LL] 绑定: tier=" .. tostring(#(self._tierButtons or {}))
+        .. " mode=" .. tostring(#(self._modeButtons or {}))
+        .. " back=" .. tostring(self._btnBack ~= nil)
+        .. " create=" .. tostring(self._btnCreate ~= nil)
+        .. " join=" .. tostring(self._btnJoin ~= nil));
 end
 
 function _module:Start()
@@ -184,6 +204,12 @@ function _module:OnTierClick(index)
     if (index == nil or TIER_DIZHU[index] == nil) then return; end
     self._tier = index;
     self:RefreshHighlight();
+    -- 绑定结果汇总（日志里一眼确认按钮是否都找到了）
+    print("[LL] 绑定: tier=" .. tostring(#(self._tierButtons or {}))
+        .. " mode=" .. tostring(#(self._modeButtons or {}))
+        .. " back=" .. tostring(self._btnBack ~= nil)
+        .. " create=" .. tostring(self._btnCreate ~= nil)
+        .. " join=" .. tostring(self._btnJoin ~= nil));
     print("[LL] 点场次 " .. TIER_NAME[index] .. " 底分 " .. TIER_DIZHU[index]);
     Trace("点场次：" .. TIER_NAME[index]);
     if (self._mode ~= 1) then
@@ -198,6 +224,12 @@ function _module:OnModeClick(index)
     if (index == nil) then return; end
     self._mode = index;
     self:RefreshHighlight();
+    -- 绑定结果汇总（日志里一眼确认按钮是否都找到了）
+    print("[LL] 绑定: tier=" .. tostring(#(self._tierButtons or {}))
+        .. " mode=" .. tostring(#(self._modeButtons or {}))
+        .. " back=" .. tostring(self._btnBack ~= nil)
+        .. " create=" .. tostring(self._btnCreate ~= nil)
+        .. " join=" .. tostring(self._btnJoin ~= nil));
     print("[LL] 切换玩法 -> " .. tostring(index));
     Trace("玩法：" .. MODE_NAME[index]);
     if (index ~= 1) then
