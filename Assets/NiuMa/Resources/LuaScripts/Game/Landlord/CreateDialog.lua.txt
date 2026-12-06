@@ -121,6 +121,11 @@ function M.Create(hallGo, font, bindClick, onTrace, onCreateRoom)
             SetRect(dot, 0.5, 0.5, optX, y, 22, 22);
             dots[row.key][i] = dot;
 
+            -- 选项热区：透明 Image + Button（之前圆点没有 Button，真机点不动）
+            local hit = AddImage(panel, string.format("Hit_%s_%d", row.key, i), CS.UnityEngine.Color(0, 0, 0, 0));
+            SetRect(hit, 0.5, 0.5, optX + 60, y, 140, 34);
+            hit:AddComponent(typeof(CS.UnityEngine.UI.Button));
+
             local txt = AddText(panel, string.format("Opt_%s_%d", row.key, i), opt, 20,
                 row.enabled and COLOR_TEXT_ON or COLOR_TEXT_OFF, font);
             SetRect(txt, 0.5, 0.5, optX + 82, y, 130, 30);
@@ -129,7 +134,7 @@ function M.Create(hallGo, font, bindClick, onTrace, onCreateRoom)
             local key = row.key;
             local idx = i;
             local enabled = row.enabled;
-            bindClick(dot, function()
+            bindClick(hit, function()
                 if (not enabled) then
                     onTrace("「" .. ROWS_LOOKUP(key).label .. "」服务端待实现");
                     return;

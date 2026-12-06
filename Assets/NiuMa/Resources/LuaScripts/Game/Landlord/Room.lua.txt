@@ -324,13 +324,20 @@ function _module:OnMessage(msgType, json)
     if (msgType == "MsgLandlordSyncResp") then
         self._venueId = msg.venueId or self._venueId;
         self._mySeat = msg.seat or 0;
-        if (msg.handCards ~= nil) then
+        -- 只有牌局真正开始（Playing=2）才显示手牌；Waiting 时不能露牌
+        local st = tonumber(msg.gameState) or 0;
+        if (st == 2 and msg.handCards ~= nil and #msg.handCards > 0) then
             self:RenderHand(msg.handCards);
+            if (self._btnReady ~= nil) then self._btnReady:SetActive(false); end
+        else
+            self:ClearHand();
+            self:EnableButtons(false);
+            if (self._btnReady ~= nil) then self._btnReady:SetActive(true); end
         end
-        self._myTurn = (msg.current == self._mySeat);
-        self:EnableButtons(self._myTurn);
+        if (st == 2) then self:EnableButtons(self._myTurn); end
         self:SetInfo("房间 " .. tostring(msg.number) .. " 底注 " .. tostring(msg.diZhu));
     elseif (msgType == "MsgLandlordDealCard") then
+        if (self._btnReady ~= nil) then self._btnReady:SetActive(false); end
         self:SetInfo("发牌中，地主座位 " .. tostring(msg.landlord));
     elseif (msgType == "MsgLandlordHandCard") then
         self:RenderHand(msg.cards);
@@ -448,19 +455,6 @@ function _module:Update()
             end
         end
     end
-	self._autoReadyElapsed = (self._autoReadyElapsed or 0) + CS.UnityEngine.Time.unscaledDeltaTime;
-	if (self._readySent ~= true and self._autoReadyElapsed > 1.0) then
-		self._readySent = true;
-		CS.NiuMa.NetworkManager.Instance:SendInnerMessage("MsgPlayerReady");
-		print("[Landlord] 已发送准备");
-	end
-	if (self._autoReadyElapsed > 3.0) then
-		self._autoReadyElapsed = 0;
-		if (self._hand == nil or #self._hand == 0) then
-			local syncBody = rapidjson.encode({ venueId = CS.NiuMa.GameManager.Instance.VenueId });
-    CS.NiuMa.NetworkManager.Instance:SendMessage("MsgLandlordSync", syncBody, true);
-		end
-	end
     return true;   -- 让 C# 的 handler 拿到明确的 bool（返回 nil 会抛 NullReferenceException）
 end
 
