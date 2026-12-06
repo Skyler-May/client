@@ -50,6 +50,7 @@ namespace NiuMa.EditorTools
             root.AddComponent<NiuMa.LuaMessageBehaviour>()._luaScript = "Game.Landlord.Room";
 
             var bg = MakeImage("Bg", root.transform, Load("scene_bg"), Color.white);
+            bg.GetComponent<Image>().raycastTarget = true;   // 挡住穿透
             Stretch(bg.GetComponent<RectTransform>());
 
             // ===== 顶部 =====

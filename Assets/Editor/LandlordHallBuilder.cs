@@ -49,8 +49,11 @@ namespace NiuMa.EditorTools
             design.transform.SetParent(root.transform, false);
             Stretch(design.GetComponent<RectTransform>());
 
-            // 背景铺满
-            Stretch(MakeImage("Bg", design.transform, Load("hall_bg"), Color.white).GetComponent<RectTransform>());
+            // 背景铺满，并开启 raycastTarget：
+            // 否则点大厅空白处会穿透到下面厂商项目级大厅的按钮（真机上会弹「下载地址复制成功」）
+            var bgGo = MakeImage("Bg", design.transform, Load("hall_bg"), Color.white);
+            bgGo.GetComponent<Image>().raycastTarget = true;
+            Stretch(bgGo.GetComponent<RectTransform>());
 
             // Logo
             PlaceTopCenter(MakeImage("Logo", design.transform, Load("hall_logo"), Color.white), 23f, 497f, 155f);

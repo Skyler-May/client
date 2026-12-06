@@ -62,6 +62,24 @@ local function BindClick(go, cb)
         CS.NiuMa.LuaUGUI.AddBtnClick(go, cb);
     end
 end
+--- 给界面加独立 Canvas（overrideSorting + 高 sortingOrder + 自带 GraphicRaycaster）：
+--- 这样它永远渲染在最上层，并且有自己的射线接收点击 ——
+--- 之前挂在 GamePanel 下时，点击会穿透到厂商项目级大厅的按钮上。
+local function MakeOverlayCanvas(go)
+    local canvas = go:GetComponent(typeof(CS.UnityEngine.Canvas));
+    if (canvas == nil) then
+        canvas = go:AddComponent(typeof(CS.UnityEngine.Canvas));
+    end
+    if (canvas ~= nil) then
+        canvas.overrideSorting = true;
+        canvas.sortingOrder = 1000;
+    end
+    local raycaster = go:GetComponent(typeof(CS.UnityEngine.UI.GraphicRaycaster));
+    if (raycaster == nil) then
+        go:AddComponent(typeof(CS.UnityEngine.UI.GraphicRaycaster));
+    end
+    print("[UI] overlay canvas ready sortingOrder=1000 raycaster=" .. tostring(go:GetComponent(typeof(CS.UnityEngine.UI.GraphicRaycaster)) ~= nil));
+end
 function _module:Awake()
     local self = _module;
     EnsureClickable(self.gameObject);
@@ -69,18 +87,7 @@ function _module:Awake()
     local okRouter, router = pcall(function() return CS.NiuMa.LuaTouchRouter.Install(self.gameObject); end);
     self._router = (okRouter and router ~= nil) and router or nil;
     print("[UI] touchRouter=" .. tostring(self._router ~= nil));
-    -- 诊断：任意按下都把坐标显示到大厅 Info 上，真机上一眼确认输入是否被 Unity 收到
-    if (self._router ~= nil) then
-        self._router:SetPressListener(function(x, y)
-            CS.UnityEngine.Debug.Log("[Touch] lua got " .. tostring(x) .. "," .. tostring(y));
-            -- 真机诊断：把坐标直接显示在大厅上（EmptyTip 平时是隐藏的，这里临时当提示条用）
-            if (_module._emptyTip ~= nil) then
-                _module._emptyTip:SetActive(true);
-                CS.NiuMa.LuaUGUI.SetText(_module._emptyTip, "点击已收到 " .. math.floor(x) .. "," .. math.floor(y));
-            end
-        end);
-    end
-    self.gameObject.transform:SetAsLastSibling();
+    MakeOverlayCanvas(self.gameObject);
     print("[LL] Hall.Awake（美术版）");
     local obj = self.gameObject;
     local ui = CS.NiuMa.LuaUGUI;

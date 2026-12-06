@@ -51,13 +51,25 @@ local function BindClick(go, cb)
         CS.NiuMa.LuaUGUI.AddBtnClick(go, cb);
     end
 end
+--- 给界面加独立 Canvas（overrideSorting + 高 sortingOrder + 自带 GraphicRaycaster）
+local function MakeOverlayCanvas(go)
+    local canvas = go:GetComponent(typeof(CS.UnityEngine.Canvas));
+    if (canvas == nil) then canvas = go:AddComponent(typeof(CS.UnityEngine.Canvas)); end
+    if (canvas ~= nil) then
+        canvas.overrideSorting = true;
+        canvas.sortingOrder = 1000;
+    end
+    if (go:GetComponent(typeof(CS.UnityEngine.UI.GraphicRaycaster)) == nil) then
+        go:AddComponent(typeof(CS.UnityEngine.UI.GraphicRaycaster));
+    end
+end
 function _module:Awake()
     EnsureClickable(self.gameObject);
     -- 用自带命中路由替代 EventSystem（真机上 Button 收不到点击）
     local okRouter, router = pcall(function() return CS.NiuMa.LuaTouchRouter.Install(self.gameObject); end);
     self._router = (okRouter and router ~= nil) and router or nil;
     print("[UI] touchRouter=" .. tostring(self._router ~= nil));
-    self.gameObject.transform:SetAsLastSibling();
+    MakeOverlayCanvas(self.gameObject);
     local obj = self.gameObject;
     local ui = CS.NiuMa.LuaUGUI;
 
