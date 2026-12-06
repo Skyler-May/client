@@ -164,12 +164,6 @@ function _module:Awake()
     end
 
     self:RefreshHighlight();
-    -- 绑定结果汇总（日志里一眼确认按钮是否都找到了）
-    print("[LL] 绑定: tier=" .. tostring(#(self._tierButtons or {}))
-        .. " mode=" .. tostring(#(self._modeButtons or {}))
-        .. " back=" .. tostring(self._btnBack ~= nil)
-        .. " create=" .. tostring(self._btnCreate ~= nil)
-        .. " join=" .. tostring(self._btnJoin ~= nil));
 end
 
 function _module:Start()
@@ -204,18 +198,9 @@ function _module:OnTierClick(index)
     if (index == nil or TIER_DIZHU[index] == nil) then return; end
     self._tier = index;
     self:RefreshHighlight();
-    -- 绑定结果汇总（日志里一眼确认按钮是否都找到了）
-    print("[LL] 绑定: tier=" .. tostring(#(self._tierButtons or {}))
-        .. " mode=" .. tostring(#(self._modeButtons or {}))
-        .. " back=" .. tostring(self._btnBack ~= nil)
-        .. " create=" .. tostring(self._btnCreate ~= nil)
-        .. " join=" .. tostring(self._btnJoin ~= nil));
     print("[LL] 点场次 " .. TIER_NAME[index] .. " 底分 " .. TIER_DIZHU[index]);
     Trace("点场次：" .. TIER_NAME[index]);
-    if (self._mode ~= 1) then
-        CS.NiuMa.GameManager.Instance:ShowPromptDialog("「" .. MODE_NAME[self._mode] .. "」暂未开放，请先切回「经典」");
-        return;
-    end
+    -- 三种玩法共用同一套场次，直接建房
     self:CreateRoom(TIER_DIZHU[index]);
 end
 
@@ -224,18 +209,10 @@ function _module:OnModeClick(index)
     if (index == nil) then return; end
     self._mode = index;
     self:RefreshHighlight();
-    -- 绑定结果汇总（日志里一眼确认按钮是否都找到了）
-    print("[LL] 绑定: tier=" .. tostring(#(self._tierButtons or {}))
-        .. " mode=" .. tostring(#(self._modeButtons or {}))
-        .. " back=" .. tostring(self._btnBack ~= nil)
-        .. " create=" .. tostring(self._btnCreate ~= nil)
-        .. " join=" .. tostring(self._btnJoin ~= nil));
     print("[LL] 切换玩法 -> " .. tostring(index));
     Trace("玩法：" .. MODE_NAME[index]);
-    if (index ~= 1) then
-        -- 服务端目前只有 1031（经典），另两种先只做界面切换
-        CS.NiuMa.GameManager.Instance:ShowPromptDialog("「" .. MODE_NAME[index] .. "」服务端暂未开放，仅切换界面");
-    end
+    -- 三种玩法当前共用同一套 4 个场次（服务端只有 1031），只做高亮切换
+    print("[LL] 玩法切换完成 -> " .. MODE_NAME[index]);
 end
 
 function _module:OnCreateClick()
@@ -257,7 +234,7 @@ function _module.OnCreateResponse(code, text)
     local gm = CS.NiuMa.GameManager.Instance;
     if (code ~= 200) then
         print("[Debug] 创建房间失败 " .. tostring(code) .. " " .. tostring(text));
-        gm:ShowPromptDialog("创建房间失败：" .. tostring(text));
+        Trace("建房失败：" .. tostring(text));
         return;
     end
     local t = rapidjson.decode(text or "{}");
@@ -276,6 +253,9 @@ function _module.OnEnterVenue()
     local prefab = CS.NiuMa.ResourceManager.Instance:LoadResource(
         "Prefabs/Game/Landlord/Room", "prefabs/landlord.ab", "Assets/NiuMa/Resources/", ".prefab");
     if (prefab ~= nil) then
+        -- 关键：先把自己隐藏，否则房间会被大厅的 Overlay Canvas（sortingOrder 1000）盖住，
+        -- 表现为「点了场次没反应，点一下返回才看到房间」
+        self.gameObject:SetActive(false);
         gm:CreateHallRoom("Landlord-Room", prefab, false);
     end
 end
@@ -287,7 +267,7 @@ end
 
 function _module.OnJoinClick()
     -- 先用公共层提示：按房号加入的面板还没做
-    CS.NiuMa.GameManager.Instance:ShowPromptDialog("按房号加入暂未开放，请从场次卡进入");
+    Trace("按房号加入暂未开放");
     Trace("点击了「加入」");
 end
 

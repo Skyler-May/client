@@ -75,7 +75,7 @@ local function MakeOverlayCanvas(go)
     if (canvas == nil) then canvas = go:AddComponent(typeof(CS.UnityEngine.Canvas)); end
     if (canvas ~= nil) then
         canvas.overrideSorting = true;
-        canvas.sortingOrder = 1000;
+        canvas.sortingOrder = 1100;   -- 要比大厅（1000）高，否则进桌后还会被大厅盖住
     end
     if (go:GetComponent(typeof(CS.UnityEngine.UI.GraphicRaycaster)) == nil) then
         go:AddComponent(typeof(CS.UnityEngine.UI.GraphicRaycaster));
@@ -149,7 +149,7 @@ function _module:Awake()
         child = FindDeep(obj.transform, n);
         if (child ~= nil) then
             BindClick(child.gameObject, function()
-                CS.NiuMa.GameManager.Instance:ShowPromptDialog("该功能暂未开放");
+                _module:SetInfo("该功能暂未开放");
             end);
         end
     end
@@ -174,7 +174,13 @@ function _module:OnLeaveClick()
     local gm = CS.NiuMa.GameManager.Instance;
     print("[LL] 离开牌桌");
     gm:DestroyGameRoom();
-    _module.OnEnterVenue();
+    -- 进桌时大厅被隐藏了，这里恢复它
+    local hall = gm:GetGameHall();
+    if (hall ~= nil) then
+        hall:SetActive(true);
+    else
+        _module.OnEnterVenue();
+    end
 end
 
 function _module:SetInfo(text)
