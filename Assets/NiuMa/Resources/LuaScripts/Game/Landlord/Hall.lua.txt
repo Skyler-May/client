@@ -17,6 +17,7 @@ local _module = setmetatable({}, { __index = base });
 -- 4 个场次的底分（与服务端 diZhu 取值范围 1~1000 一致）
 local TIER_DIZHU = { 1, 10, 100, 1000 };
 local TIER_NAME = { "初级场", "中级场", "高级场", "顶级场" };
+local MODE_NAME = { "经典", "天地癞子", "不洗牌" };
 
 -- 说明：美术稿里四张场次卡都是全亮的，之前把未选中的卡压暗到 0.72 显得发灰，
 -- 现在不再改颜色；点击场次卡是「直接建房进桌」，不需要常驻的选中态。
@@ -54,12 +55,28 @@ local function EnsureClickable(go)
 end
 
 --- 统一的点击绑定：优先用 LuaTouchRouter（自己算命中），没有就退回 Unity Button
+--- 把一行提示显示到大厅的 EmptyTip 上（借它当状态栏，用于确认点击是否生效）
+local function Trace(text)
+    local tip = _module._emptyTip;
+    if (tip == nil) then return; end
+    tip:SetActive(true);
+    CS.NiuMa.LuaUGUI.SetText(tip, text);
+end
+
 local function BindClick(go, cb)
-    local router = _module._router;
-    if (router ~= nil and go ~= nil) then
-        router:Add(go, cb);
-    else
-        CS.NiuMa.LuaUGUI.AddBtnClick(go, cb);
+    if (go == nil or cb == nil) then return; end
+    -- 两条路都绑：Unity Button.onClick（标准路径）+ 自算命中路由（兜底）
+    -- 加去抖，避免两条路同时生效导致建两次房
+    local wrapped = function()
+        local now = os.clock();
+        local last = _module._lastClickAt;
+        if (last ~= nil and (now - last) < 0.5) then return; end
+        _module._lastClickAt = now;
+        cb();
+    end
+    CS.NiuMa.LuaUGUI.AddBtnClick(go, wrapped);
+    if (_module._router ~= nil) then
+        _module._router:Add(go, wrapped);
     end
 end
 --- 给界面加独立 Canvas（overrideSorting + 高 sortingOrder + 自带 GraphicRaycaster）：
@@ -167,21 +184,26 @@ function _module:OnTierClick(index)
     if (index == nil or TIER_DIZHU[index] == nil) then return; end
     self._tier = index;
     self:RefreshHighlight();
-    print("[LL] 选中场次 " .. TIER_NAME[index] .. " 底分 " .. TIER_DIZHU[index]);
-    -- 直接按该场次建房（美术稿的交互：点卡片即进该场）
+    print("[LL] 点场次 " .. TIER_NAME[index] .. " 底分 " .. TIER_DIZHU[index]);
+    Trace("点场次：" .. TIER_NAME[index]);
+    if (self._mode ~= 1) then
+        CS.NiuMa.GameManager.Instance:ShowPromptDialog("「" .. MODE_NAME[self._mode] .. "」暂未开放，请先切回「经典」");
+        return;
+    end
     self:CreateRoom(TIER_DIZHU[index]);
 end
 
 function _module:OnModeClick(index)
     local self = _module;
     if (index == nil) then return; end
-    if (index ~= 1) then
-        local gm = CS.NiuMa.GameManager.Instance;
-        gm:ShowPromptDialog("「" .. ((index == 2) and "天地癞子" or "不洗牌") .. "」暂未开放");
-        return;
-    end
     self._mode = index;
     self:RefreshHighlight();
+    print("[LL] 切换玩法 -> " .. tostring(index));
+    Trace("玩法：" .. MODE_NAME[index]);
+    if (index ~= 1) then
+        -- 服务端目前只有 1031（经典），另两种先只做界面切换
+        CS.NiuMa.GameManager.Instance:ShowPromptDialog("「" .. MODE_NAME[index] .. "」服务端暂未开放，仅切换界面");
+    end
 end
 
 function _module:OnCreateClick()
@@ -232,10 +254,9 @@ function _module.OnBackClick()
 end
 
 function _module.OnJoinClick()
-    local self = _module;
-    if (_module._dlgJoin ~= nil) then
-        _module._dlgJoin:SetActive(true);
-    end
+    -- 先用公共层提示：按房号加入的面板还没做
+    CS.NiuMa.GameManager.Instance:ShowPromptDialog("按房号加入暂未开放，请从场次卡进入");
+    Trace("点击了「加入」");
 end
 
 return _module;

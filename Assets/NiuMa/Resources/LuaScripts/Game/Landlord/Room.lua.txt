@@ -44,11 +44,18 @@ end
 
 --- 统一的点击绑定：优先用 LuaTouchRouter（自己算命中），没有就退回 Unity Button
 local function BindClick(go, cb)
-    local router = _module._router;
-    if (router ~= nil and go ~= nil) then
-        router:Add(go, cb);
-    else
-        CS.NiuMa.LuaUGUI.AddBtnClick(go, cb);
+    if (go == nil or cb == nil) then return; end
+    -- 两条路都绑：Unity Button.onClick + 自算命中路由，带去抖
+    local wrapped = function()
+        local now = os.clock();
+        local last = _module._lastClickAt;
+        if (last ~= nil and (now - last) < 0.5) then return; end
+        _module._lastClickAt = now;
+        cb();
+    end
+    CS.NiuMa.LuaUGUI.AddBtnClick(go, wrapped);
+    if (_module._router ~= nil) then
+        _module._router:Add(go, wrapped);
     end
 end
 --- 给界面加独立 Canvas（overrideSorting + 高 sortingOrder + 自带 GraphicRaycaster）
