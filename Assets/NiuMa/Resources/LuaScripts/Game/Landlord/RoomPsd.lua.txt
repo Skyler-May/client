@@ -1,0 +1,202 @@
+-- 运行时按 PSD 清单构建斗地主牌桌 UI（绕开预制体，避免预制体里 Lua 不触发的问题）
+-- 清单来源：Game/Landlord/RoomLayout（由 tools/gen_room_layout.py 从 PSD 生成）
+-- 图片：Assets/NiuMa/Game/Landlord/room_art/images/*.png（已归入 prefabs/landlord.ab）
+-- 文字：Unity Text，字串/字号/颜色来自 PSD 元数据（不烤进图片）
+local Layout = require 'Game.Landlord.RoomLayout';
+
+local M = {};
+M.__index = M;
+
+local function rnd(v) return math.floor(v + 0.5); end
+
+local function NewNode(parent, name)
+    local go = CS.UnityEngine.GameObject(name, typeof(CS.UnityEngine.RectTransform));
+    if (parent ~= nil and parent.transform ~= nil) then parent = parent.transform; end
+    go.transform:SetParent(parent, false);
+    return go;
+end
+
+local function StretchToDesign(go, layoutW, layoutH)
+    local rt = go:GetComponent(typeof(CS.UnityEngine.RectTransform));
+    rt.anchorMin = CS.UnityEngine.Vector2(0.5, 0.5);
+    rt.anchorMax = CS.UnityEngine.Vector2(0.5, 0.5);
+    rt.pivot = CS.UnityEngine.Vector2(0.5, 0.5);
+    rt.sizeDelta = CS.UnityEngine.Vector2(layoutW, layoutH);
+    rt.anchoredPosition = CS.UnityEngine.Vector2(0, 0);
+end
+
+--- PSD 左上原点 → Unity 中心原点（父节点尺寸 = 设计稿尺寸）
+local function Place(go, l, W, H)
+    local rt = go:GetComponent(typeof(CS.UnityEngine.RectTransform));
+    rt.anchorMin = CS.UnityEngine.Vector2(0.5, 0.5);
+    rt.anchorMax = CS.UnityEngine.Vector2(0.5, 0.5);
+    rt.pivot = CS.UnityEngine.Vector2(0.5, 0.5);
+    rt.sizeDelta = CS.UnityEngine.Vector2(l.w, l.h);
+    local cx = l.x + l.w * 0.5;
+    local cy = l.y + l.h * 0.5;
+    rt.anchoredPosition = CS.UnityEngine.Vector2(cx - W * 0.5, H * 0.5 - cy);
+end
+
+-- LoadResource 返回的可能是 Texture2D，Image.sprite 只认 Sprite，
+-- 直接赋值会被静默置空（同 Cards.lua 的处理）
+local function toSprite(obj)
+    if (obj == nil) then return nil; end
+    local okTex, tex = pcall(function() return obj.texture end);
+    if (okTex and tex ~= nil) then return obj; end
+    local w = obj.width;
+    local h = obj.height;
+    if (w == nil or h == nil) then return nil; end
+    local ok, sprite = pcall(function()
+        local rect = CS.UnityEngine.Rect(0, 0, w, h);
+        local pivot = CS.UnityEngine.Vector2(0.5, 0.5);
+        return CS.UnityEngine.Sprite.Create(obj, rect, pivot);
+    end);
+    if (ok) then return sprite; end
+    return nil;
+end
+
+local _spriteCache = {};
+
+--- 从 assetbundle 取一张切片
+local function LoadSprite(relPath)
+    if (relPath == nil or relPath == "") then return nil; end
+    local cached = _spriteCache[relPath];
+    if (cached ~= nil) then return cached or nil; end
+    local res = CS.NiuMa.ResourceManager.Instance;
+    -- manifest 里的 file 已经带 .png，这里要去掉，否则会拼成 xxx.png.png
+    local clean = relPath;
+    if (string.sub(clean, -4) == ".png") then clean = string.sub(clean, 1, #clean - 4); end
+    local full = "Game/Landlord/room_art/" .. clean;
+    -- Resources 优先：WebGL 打包一定包含，避免 bundle 资源名对不上的坑
+    -- Resources 路径：LandlordRoomArt/<文件名>（去掉 manifest 里的 images/ 前缀）
+    local base = string.gsub(clean, "^images/", "");
+    local resName = "LandlordRoomArt/" .. base;
+    local ok, obj = pcall(function()
+        return res:LoadResource(resName, "", "", "");
+    end);
+    if (obj == nil) then
+        ok, obj = pcall(function()
+            return res:LoadResource(full, "prefabs/landlord.ab", "Assets/NiuMa/", ".png");
+        end);
+    end
+    if (_spriteCache._debugFirst == nil) then
+        _spriteCache._debugFirst = true;
+        print("[PsdRoom] 首次取图 key=Assets/NiuMa/" .. full .. ".png ok=" .. tostring(ok) .. " obj=" .. tostring(obj));
+    end
+    local sprite = nil;
+    if (ok) then sprite = toSprite(obj); end
+    _spriteCache[relPath] = sprite or false;
+    return sprite;
+end
+
+--- 构建整个房间
+--- @param rootGo 牌桌根节点
+--- @param font 字体（取自现有 Text）
+--- @return table 节点表（按 PSD 图层名索引，重名取第一个）
+function M.Build(rootGo, font)
+    local self = setmetatable({}, M);
+    self.W = Layout.width;
+    self.H = Layout.height;
+    self.nodes = {};
+
+    local root = NewNode(rootGo, "PsdRoom");
+    StretchToDesign(root, self.W, self.H);
+    self.root = root;
+
+    local containers = {};     -- group 路径 → Transform
+    local missing = 0;
+    local imageCount, textCount = 0, 0;
+
+    for _, l in ipairs(Layout.layers) do
+        if (l.kind == "group") then
+            local parent = (l.group == "" and root) or containers[l.group] or root;
+            local go = NewNode(parent, l.name);
+            local rt = go:GetComponent(typeof(CS.UnityEngine.RectTransform));
+            rt.anchorMin = CS.UnityEngine.Vector2(0.5, 0.5);
+            rt.anchorMax = CS.UnityEngine.Vector2(0.5, 0.5);
+            rt.pivot = CS.UnityEngine.Vector2(0.5, 0.5);
+            rt.sizeDelta = CS.UnityEngine.Vector2(l.w, l.h);
+            local cx = l.x + l.w * 0.5;
+            local cy = l.y + l.h * 0.5;
+            rt.anchoredPosition = CS.UnityEngine.Vector2(cx - self.W * 0.5, self.H * 0.5 - cy);
+            containers[l.name] = go.transform;
+            if (l.group ~= "") then
+                containers[l.group .. "/" .. l.name] = go.transform;
+            end
+            go:SetActive(l.visible);
+            self.nodes[l.name] = self.nodes[l.name] or go;
+        elseif (l.kind == "text") then
+            local parent = (l.group == "" and root) or containers[l.group] or root;
+            local go = NewNode(parent, l.name);
+            Place(go, l, self.W, self.H);
+            local t = go:AddComponent(typeof(CS.UnityEngine.UI.Text));
+            t.font = font;
+            t.fontSize = math.max(12, rnd(l.size > 0 and l.size or (l.h * 0.72)));
+            t.text = l.text or l.name;
+            t.alignment = CS.UnityEngine.TextAnchor.MiddleCenter;
+            t.horizontalOverflow = CS.UnityEngine.HorizontalWrapMode.Overflow;
+            t.verticalOverflow = CS.UnityEngine.VerticalWrapMode.Overflow;
+            t.raycastTarget = false;
+            if (l.color ~= nil) then
+                t.color = CS.UnityEngine.Color(l.color[1], l.color[2], l.color[3], 1);
+            else
+                t.color = CS.UnityEngine.Color(1, 1, 1, 1);
+            end
+            go:SetActive(l.visible);
+            self.nodes[l.name] = self.nodes[l.name] or go;
+            textCount = textCount + 1;
+        else
+            local parent = (l.group == "" and root) or containers[l.group] or root;
+            local sprite = LoadSprite(l.file);
+            if (sprite == nil) then
+                missing = missing + 1;
+            end
+            local go = NewNode(parent, l.name);
+            Place(go, l, self.W, self.H);
+            local img = go:AddComponent(typeof(CS.UnityEngine.UI.Image));
+            img.sprite = sprite;
+            img.color = CS.UnityEngine.Color(1, 1, 1, 1);
+            img.raycastTarget = false;
+            go:SetActive(l.visible and sprite ~= nil);
+            self.nodes[l.name] = self.nodes[l.name] or go;
+            imageCount = imageCount + 1;
+        end
+    end
+
+    print("[PsdRoom] 构建完成 图片=" .. tostring(imageCount) .. " 文字=" .. tostring(textCount) .. " 缺图=" .. tostring(missing));
+    return self;
+end
+
+function M:Get(name)
+    return self.nodes[name];
+end
+
+--- 把某个节点设为可点击（PSD 里按钮只有图片，没有 Button）
+function M:MakeClickable(name, cb)
+    local go = self:Get(name);
+    if (go == nil or cb == nil) then return false; end
+    local btn = go:GetComponent(typeof(CS.UnityEngine.UI.Button));
+    if (btn == nil) then btn = go:AddComponent(typeof(CS.UnityEngine.UI.Button)); end
+    local img = go:GetComponent(typeof(CS.UnityEngine.UI.Image));
+    if (img == nil) then
+        img = go:AddComponent(typeof(CS.UnityEngine.UI.Image));
+        if (img ~= nil) then img.color = CS.UnityEngine.Color(0, 0, 0, 0); end
+    end
+    if (img ~= nil) then img.raycastTarget = true; end
+    btn.onClick:AddListener(function() cb(); end);
+    return true;
+end
+
+function M:SetActive(name, v)
+    local go = self:Get(name);
+    if (go ~= nil) then go:SetActive(v); end
+end
+
+function M:SetText(name, text)
+    local go = self:Get(name);
+    if (go == nil) then return; end
+    local t = go:GetComponent(typeof(CS.UnityEngine.UI.Text));
+    if (t ~= nil) then t.text = text; end
+end
+
+return M;

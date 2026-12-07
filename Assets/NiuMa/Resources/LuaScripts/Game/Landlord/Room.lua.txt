@@ -171,6 +171,57 @@ function _module:Awake()
         print("[LL] 找不到字体，牌桌显示层未创建");
     end
 
+    -- ==== 运行时按 PSD 构建房间 UI（绕开预制体）====
+    do
+        local okLua, RoomPsd = pcall(require, "Game.Landlord.RoomPsd");
+        if (okLua and RoomPsd ~= nil and self._font ~= nil) then
+            local okBuild, psd = pcall(function() return RoomPsd.Build(obj, self._font); end);
+            if (okBuild and psd ~= nil) then
+                self._psd = psd;
+                -- 隐藏旧预制体的美术节点，只保留手牌容器/牌模板
+                for i = 0, obj.transform.childCount - 1 do
+                    local c = obj.transform:GetChild(i);
+                    local n = c.name;
+                    if (n ~= "Hand" and n ~= "CardTemplate" and n ~= "PsdRoom") then
+                        c.gameObject:SetActive(false);
+                    end
+                end
+                -- 手牌改到 PSD 设计的位置（底部居中）
+                if (self._handParent ~= nil) then
+                    local hrt = self._handParent:GetComponent(typeof(CS.UnityEngine.RectTransform));
+                    if (hrt ~= nil) then
+                        hrt.anchorMin = CS.UnityEngine.Vector2(0.5, 0.5);
+                        hrt.anchorMax = CS.UnityEngine.Vector2(0.5, 0.5);
+                        hrt.pivot = CS.UnityEngine.Vector2(0.5, 0.5);
+                        hrt.sizeDelta = CS.UnityEngine.Vector2(1180, 160);
+                        hrt.anchoredPosition = CS.UnityEngine.Vector2(0, -250);
+                    end
+                end
+                -- 绑定 PSD 按钮
+                -- 准备：点它的底框，显隐由上层组合节点控制（组合 bbox 为 0）
+                psd:MakeClickable("底框", function() _module:OnReadyClick(); end);
+                psd:MakeClickable("出牌", function() _module:OnPlayClick(); end);
+                psd:MakeClickable("不出", function() _module:OnPassClick(); end);
+                psd:MakeClickable("提示", function() _module:SetInfo("提示功能待实现"); end);
+                psd:MakeClickable("箭头", function() _module:OnLeaveClick(); end);
+                psd:MakeClickable("齿轮", function() _module:SetInfo("设置未开放"); end);
+                psd:MakeClickable("托管器", function() _module:SetInfo("托管未开放"); end);
+                psd:MakeClickable("聊天", function() _module:SetInfo("聊天未开放"); end);
+                psd:MakeClickable("记牌器", function() _module:SetInfo("记牌器未开放"); end);
+                psd:SetActive("准备", false);
+                psd:SetActive("出牌", false);
+                psd:SetActive("不出", false);
+                psd:SetActive("提示", false);
+                self._btnPlay = psd:Get("出牌");
+                self._btnPass = psd:Get("不出");
+                self._btnReady = psd:Get("准备");
+                print("[PsdRoom] 已接管牌桌 UI");
+            else
+                print("[PsdRoom] 构建失败，保留旧美术");
+            end
+        end
+    end
+
     self:EnableButtons(false);
 end
 

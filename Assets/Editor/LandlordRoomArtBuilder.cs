@@ -18,6 +18,7 @@ namespace NiuMa.EditorTools
     public static class LandlordRoomArtBuilder
     {
         private const string ART_DIR = "Assets/NiuMa/Game/Landlord/room_art";
+        private const string RES_DIR = "Assets/NiuMa/Resources/LandlordRoomArt";
         private const string MANIFEST = ART_DIR + "/manifest.json";
         private const string PREFAB = "Assets/NiuMa/Resources/Prefabs/Game/Landlord/Room.prefab";
         private const string FONT_PATH = "Assets/NiuMa/Font/W120.ttf";
@@ -51,7 +52,7 @@ namespace NiuMa.EditorTools
         [MenuItem("NiuMa/Assign Landlord Art Bundles")]
         public static void AssignBundles()
         {
-            var guids = AssetDatabase.FindAssets("t:Texture2D", new[] { ART_DIR });
+            var guids = AssetDatabase.FindAssets("t:Texture2D", new[] { ART_DIR, RES_DIR });
             int n = 0;
             foreach (var guid in guids)
             {

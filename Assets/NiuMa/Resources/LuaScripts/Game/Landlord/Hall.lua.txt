@@ -292,12 +292,20 @@ function _module.OnEnterVenue()
     if (gm:GetGameRoom() ~= nil) then return; end
     local prefab = CS.NiuMa.ResourceManager.Instance:LoadResource(
         "Prefabs/Game/Landlord/Room", "prefabs/landlord.ab", "Assets/NiuMa/Resources/", ".prefab");
-    if (prefab ~= nil) then
-        -- 关键：先把自己隐藏，否则房间会被大厅的 Overlay Canvas（sortingOrder 1000）盖住，
-        -- 表现为「点了场次没反应，点一下返回才看到房间」
-        self.gameObject:SetActive(false);
-        gm:CreateHallRoom("Landlord-Room", prefab, false);
+    if (prefab == nil) then
+        print("[LL] 房间预制体加载失败");
+        return;
     end
+    -- 不隐藏也不销毁自己：牌桌自带 sortingOrder=1100 的 Canvas 会盖住大厅，
+    -- 销毁/隐藏正在执行 Lua 的节点会中断后续语句（之前踩过）
+    gm:CreateHallRoom("Landlord-Room", prefab, false);
+    local room = gm:GetGameRoom();
+    if (room ~= nil) then
+        local p = room.transform.parent;
+        if (p ~= nil) then p.gameObject:SetActive(true); end
+        room:SetActive(true);
+    end
+    print("[LL] 房间实例=" .. tostring(room ~= nil));
 end
 
 function _module.OnBackClick()
