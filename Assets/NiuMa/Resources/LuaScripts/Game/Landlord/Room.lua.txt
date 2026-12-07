@@ -2,6 +2,7 @@
 -- 协议：与服务端 MsgLandlord* 对齐
 local base = require 'BehaviourBase';
 local Cards = require 'Game.CardShared.Cards';
+local TableUi = require 'Game.Landlord.TableUi';
 
 -- 联调开关：URL 带 autoplay=1 时 GameManager.AutoPlay 为 true，客户端会自动出牌/过牌
 local rapidjson = require('rapidjson');
@@ -152,6 +153,22 @@ function _module:Awake()
                 _module:SetInfo("该功能暂未开放");
             end);
         end
+    end
+
+    -- 牌桌显示层：底牌 / 地主 / 出牌区 / 倒计时 / 剩余牌数 / 结算
+    if (self._info ~= nil) then
+        local infoText = self._info:GetComponent(typeof(CS.UnityEngine.UI.Text));
+        if (infoText ~= nil) then self._font = infoText.font; end
+    end
+    if (self._font == nil) then
+        local anyText = obj:GetComponentInChildren(typeof(CS.UnityEngine.UI.Text));
+        if (anyText ~= nil) then self._font = anyText.font; end
+    end
+    if (self._font ~= nil) then
+        self._tableUi = TableUi.Create(obj, self._cardTemplate, self._font);
+        print("[LL] 牌桌显示层已创建");
+    else
+        print("[LL] 找不到字体，牌桌显示层未创建");
     end
 
     self:EnableButtons(false);
@@ -336,9 +353,22 @@ function _module:OnMessage(msgType, json)
         end
         if (st == 2) then self:EnableButtons(self._myTurn); end
         self:SetInfo("房间 " .. tostring(msg.number) .. " 底注 " .. tostring(msg.diZhu));
+        if (self._tableUi ~= nil) then
+            if (msg.landlord ~= nil) then self._tableUi:SetLandlord(msg.landlord); end
+            if (msg.handCardNums ~= nil) then self._tableUi:SetSeatCounts(msg.handCardNums); end
+            if (msg.playedCards ~= nil and #msg.playedCards > 0) then
+                self._tableUi:ShowPlayed(msg.playedSeat, msg.playedCards, false);
+            else
+                self._tableUi:ClearPlayed();
+            end
+        end
     elseif (msgType == "MsgLandlordDealCard") then
         if (self._btnReady ~= nil) then self._btnReady:SetActive(false); end
         self:SetInfo("发牌中，地主座位 " .. tostring(msg.landlord));
+        if (self._tableUi ~= nil) then
+            self._tableUi:Reset();
+            self._tableUi:ShowBottom(msg.bottomCards, msg.landlord);
+        end
     elseif (msgType == "MsgLandlordHandCard") then
         self:RenderHand(msg.cards);
     elseif (msgType == "MsgLandlordTurn") then
@@ -349,6 +379,9 @@ function _module:OnMessage(msgType, json)
         self._myTurn = (seatNum == myNum);
         print("[LL] myTurn=" .. tostring(self._myTurn) .. " hand=" .. tostring(self._hand ~= nil and #self._hand or -1));
         self:EnableButtons(self._myTurn);
+        if (self._tableUi ~= nil) then
+            self._tableUi:SetCountdown(msg.second);
+        end
         if (self._myTurn) then
             self:SetInfo("轮到你");
             -- 联调：autoplay=1 时立即打出第一张牌，用于验证出牌链路
@@ -387,6 +420,10 @@ function _module:OnMessage(msgType, json)
             end
         else
             self:SetInfo((msg.passed and "不出" or "出牌") .. "，剩余 " .. tostring(msg.leftNums));
+            if (self._tableUi ~= nil) then
+                self._tableUi:ShowPlayed(msg.seat, msg.cards, msg.passed);
+                self._tableUi:SetSeatCount(msg.seat, msg.leftNums);
+            end
             -- 出牌成功后把手牌里打出去的牌移除，否则会一直重复出同一张
             if (not msg.passed and msg.cards ~= nil and self._hand ~= nil) then
                 local outIds = {};
@@ -412,6 +449,12 @@ function _module:OnMessage(msgType, json)
         self:EnableButtons(false);
         local win = (msg.landlordWin and "地主胜") or "农民胜";
         self:SetInfo("本局结束：" .. win .. "，赢家座位 " .. tostring(msg.winner));
+        if (self._tableUi ~= nil) then
+            self._tableUi:SetCountdown(0);
+            self._tableUi:ShowResult(win .. "（赢家座位 " .. tostring(msg.winner) .. "）");
+            -- 一局结束后回到等待状态，准备按钮重新出现
+            if (self._btnReady ~= nil) then self._btnReady:SetActive(true); end
+        end
     end
 end
 
@@ -419,6 +462,10 @@ end
 -- 联调：进入牌桌后自动「准备」并周期性请求同步，直到拿到手牌。
 -- 正式版应改为点击「准备」按钮触发。
 function _module:Start()
+    -- 仅联调：autoplay=1 时自动准备，便于无人值守验证发牌/出牌/结算
+    if (CS.NiuMa.GameManager.AutoPlay) then
+        self._autoReadyDev = 1.0;
+    end
 	self._autoReadyElapsed = 0;
 	self._readySent = false;
 	print("[Landlord] Room.Start");
@@ -454,6 +501,17 @@ function _module:Update()
                 self._myTurn = false;
             end
         end
+    end
+    if (self._autoReadyDev ~= nil and self._autoReadyDev > 0) then
+        self._autoReadyDev = self._autoReadyDev - CS.UnityEngine.Time.unscaledDeltaTime;
+        if (self._autoReadyDev <= 0) then
+            self._autoReadyDev = nil;
+            CS.NiuMa.NetworkManager.Instance:SendInnerMessage("MsgPlayerReady");
+            print("[LL] 联调自动准备");
+        end
+    end
+    if (self._tableUi ~= nil) then
+        self._tableUi:Tick(CS.UnityEngine.Time.unscaledDeltaTime);
     end
     return true;   -- 让 C# 的 handler 拿到明确的 bool（返回 nil 会抛 NullReferenceException）
 end

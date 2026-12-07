@@ -1,0 +1,245 @@
+-- 牌桌显示层（运行时构建，不改预制体）
+-- 负责：底牌 + 地主标识 + 桌面出牌区 + 回合倒计时 + 各家剩余牌数 + 结算提示
+-- 数据来源：MsgLandlordDealCard / MsgLandlordSyncResp / MsgLandlordTurn /
+--           MsgLandlordPlayCardResp / MsgLandlordGameOver
+local Cards = require 'Game.CardShared.Cards';
+
+local M = {};
+M.__index = M;
+
+local COLOR_GOLD = CS.UnityEngine.Color(1.0, 0.82, 0.25, 1);
+local COLOR_WHITE = CS.UnityEngine.Color(1, 1, 1, 1);
+local COLOR_DIM = CS.UnityEngine.Color(1, 1, 1, 0.55);
+local COLOR_PANEL = CS.UnityEngine.Color(0, 0, 0, 0.35);
+
+local function NewNode(parent, name)
+    local go = CS.UnityEngine.GameObject(name, typeof(CS.UnityEngine.RectTransform));
+    -- parent 可能是 GameObject 也可能是 Transform
+    if (parent ~= nil and parent.transform ~= nil) then parent = parent.transform; end
+    go.transform:SetParent(parent, false);
+    return go;
+end
+
+local function SetRect(go, x, y, w, h)
+    local rt = go:GetComponent(typeof(CS.UnityEngine.RectTransform));
+    rt.anchorMin = CS.UnityEngine.Vector2(0.5, 0.5);
+    rt.anchorMax = CS.UnityEngine.Vector2(0.5, 0.5);
+    rt.pivot = CS.UnityEngine.Vector2(0.5, 0.5);
+    rt.sizeDelta = CS.UnityEngine.Vector2(w, h);
+    rt.anchoredPosition = CS.UnityEngine.Vector2(x, y);
+end
+
+local function AddText(parent, name, text, size, color, font)
+    local go = NewNode(parent, name);
+    local t = go:AddComponent(typeof(CS.UnityEngine.UI.Text));
+    t.font = font;
+    t.fontSize = size;
+    t.color = color;
+    t.text = text;
+    t.alignment = CS.UnityEngine.TextAnchor.MiddleCenter;
+    t.raycastTarget = false;
+    return go, t;
+end
+
+--- @param rootGo 牌桌根节点
+--- @param cardTemplate 手牌模板（复用其牌面）
+--- @param font 字体
+function M.Create(rootGo, cardTemplate, font)
+    local self = setmetatable({}, M);
+    self.root = rootGo.transform;
+    self.cardTpl = cardTemplate;
+    self.font = font;
+
+    -- 底牌区（牌桌上方）
+    self.bottomRow = NewNode(self.root, "BottomCards");
+    SetRect(self.bottomRow, 0, 366, 320, 96);
+    self.bottomCards = {};
+    for i = 1, 3 do
+        local slot = NewNode(self.bottomRow, "Bottom" .. i);
+        SetRect(slot, (i - 2) * 86, 0, 60, 82);
+        self.bottomCards[i] = slot;
+    end
+    self.bottomLabel = AddText(self.root, "BottomLabel", "底牌", 24, COLOR_DIM, font);
+    SetRect(self.bottomLabel, -210, 366, 100, 32);
+
+    -- 地主标识
+    self.landlordLabel = AddText(self.root, "LandlordLabel", "", 26, COLOR_GOLD, font);
+    SetRect(self.landlordLabel, 0, 322, 420, 34);
+
+    -- 倒计时
+    self.countdownLabel = AddText(self.root, "Countdown", "", 34, COLOR_GOLD, font);
+    SetRect(self.countdownLabel, -430, 250, 200, 44);
+
+    -- 桌面出牌区
+    self.playedRow = NewNode(self.root, "PlayedCards");
+    SetRect(self.playedRow, 0, 46, 620, 96);
+    self.playedCards = {};
+    self.playedLabel = AddText(self.root, "PlayedLabel", "", 24, COLOR_WHITE, font);
+    SetRect(self.playedLabel, 0, 96, 480, 32);
+
+    -- 各家剩余牌数
+    self.countsLabel = AddText(self.root, "SeatCounts", "", 22, COLOR_DIM, font);
+    SetRect(self.countsLabel, 430, 396, 380, 32);
+
+    -- 结算提示
+    self.resultLabel = AddText(self.root, "ResultLabel", "", 40, COLOR_GOLD, font);
+    SetRect(self.resultLabel, 0, -40, 900, 70);
+
+    -- 底牌先隐藏，等发牌消息
+    self.bottomRow:SetActive(false);
+    self.bottomLabel:SetActive(false);
+    return self;
+end
+
+--- 生成一张小牌（复用牌面；没有模板就退化成文字）
+function M:MakeCard(parent, cardId, w, h)
+    if (self.cardTpl ~= nil) then
+        local go = CS.UnityEngine.GameObject.Instantiate(self.cardTpl, parent);
+        go:SetActive(true);
+        Cards.ApplyCard(go, cardId);
+        local rt = go:GetComponent(typeof(CS.UnityEngine.RectTransform));
+        if (rt ~= nil) then
+            rt.anchorMin = CS.UnityEngine.Vector2(0.5, 0.5);
+            rt.anchorMax = CS.UnityEngine.Vector2(0.5, 0.5);
+            rt.pivot = CS.UnityEngine.Vector2(0.5, 0.5);
+            rt.sizeDelta = CS.UnityEngine.Vector2(w, h);
+        end
+        return go;
+    end
+    local go = NewNode(parent, "Card");
+    local t = go:AddComponent(typeof(CS.UnityEngine.UI.Text));
+    t.font = self.font;
+    t.fontSize = 20;
+    t.color = CS.UnityEngine.Color(0, 0, 0, 1);
+    t.text = tostring(cardId);
+    t.alignment = CS.UnityEngine.TextAnchor.MiddleCenter;
+    local img = go:AddComponent(typeof(CS.UnityEngine.UI.Image));
+    img.color = CS.UnityEngine.Color(1, 1, 1, 1);
+    return go;
+end
+
+function M:ClearChildren(row)
+    for i = row.transform.childCount - 1, 0, -1 do
+        CS.UnityEngine.Object.Destroy(row.transform:GetChild(i).gameObject);
+    end
+end
+
+--- 显示底牌（发牌时）
+function M:ShowBottom(cards, landlord)
+    self.bottomRow:SetActive(true);
+    self.bottomLabel:SetActive(true);
+    self:ClearChildren(self.bottomRow);
+    for i = 1, 3 do
+        local go = self:MakeCard(self.bottomRow.transform, (cards ~= nil and cards[i]) or 0, 60, 82);
+        local rt = go:GetComponent(typeof(CS.UnityEngine.RectTransform));
+        rt.anchoredPosition = CS.UnityEngine.Vector2((i - 2) * 86, 0);
+    end
+    if (landlord ~= nil) then
+        self:SetLandlord(landlord);
+    end
+end
+
+function M:SetLandlord(seat)
+    if (seat ~= nil and seat >= 0) then
+        CS.NiuMa.LuaUGUI.SetText(self.landlordLabel, "地主：座位 " .. tostring(seat));
+    end
+end
+
+--- 桌面出牌：seat 出的牌 / 不出
+function M:ShowPlayed(seat, cards, passed)
+    self:ClearChildren(self.playedRow);
+    if (passed) then
+        CS.NiuMa.LuaUGUI.SetText(self.playedLabel, "座位 " .. tostring(seat) .. "：不出");
+        return;
+    end
+    local n = (cards ~= nil) and #cards or 0;
+    if (n == 0) then
+        CS.NiuMa.LuaUGUI.SetText(self.playedLabel, "");
+        return;
+    end
+    CS.NiuMa.LuaUGUI.SetText(self.playedLabel, "座位 " .. tostring(seat) .. " 出牌");
+    local step = 46;
+    for i, cardId in ipairs(cards) do
+        local go = self:MakeCard(self.playedRow.transform, cardId, 54, 74);
+        local rt = go:GetComponent(typeof(CS.UnityEngine.RectTransform));
+        rt.anchoredPosition = CS.UnityEngine.Vector2((i - (n + 1) / 2) * step, 0);
+    end
+end
+
+function M:ClearPlayed()
+    self:ClearChildren(self.playedRow);
+    CS.NiuMa.LuaUGUI.SetText(self.playedLabel, "");
+end
+
+--- 倒计时（由 MsgLandlordTurn.second 驱动，本地按秒递减）
+function M:SetCountdown(seconds)
+    self.countdown = tonumber(seconds) or 0;
+    self:RefreshCountdown();
+end
+
+function M:RefreshCountdown()
+    local s = math.floor(self.countdown or 0);
+    if (s > 0) then
+        CS.NiuMa.LuaUGUI.SetText(self.countdownLabel, tostring(s) .. "s");
+        self.countdownLabel:GetComponent(typeof(CS.UnityEngine.UI.Text)).color = (s <= 5) and CS.UnityEngine.Color(1, 0.35, 0.3, 1) or COLOR_GOLD;
+    else
+        CS.NiuMa.LuaUGUI.SetText(self.countdownLabel, "");
+    end
+end
+
+function M:Tick(dt)
+    if (self.countdown ~= nil and self.countdown > 0) then
+        self.countdown = self.countdown - dt;
+        self._tickAcc = (self._tickAcc or 0) + dt;
+        if (self._tickAcc >= 0.2) then
+            self._tickAcc = 0;
+            self:RefreshCountdown();
+        end
+    end
+end
+
+--- 各家剩余牌数（msgpack 数组 1 基，做个兼容取值）
+local function pickNum(nums, seat)
+    if (nums == nil) then return nil; end
+    if (nums[seat + 1] ~= nil) then return nums[seat + 1]; end
+    return nums[seat];
+end
+
+function M:SetSeatCounts(nums)
+    if (nums == nil) then return; end
+    self._seatLeft = {};
+    local parts = {};
+    for i = 0, 2 do
+        local v = pickNum(nums, i);
+        self._seatLeft[i] = v;
+        table.insert(parts, tostring(v or "-"));
+    end
+    CS.NiuMa.LuaUGUI.SetText(self.countsLabel, "剩余牌数  " .. table.concat(parts, " / "));
+end
+
+function M:SetSeatCount(seat, leftNums)
+    if (seat == nil or leftNums == nil) then return; end
+    self._seatLeft = self._seatLeft or {};
+    self._seatLeft[seat] = leftNums;
+    local parts = {};
+    for i = 0, 2 do
+        table.insert(parts, tostring(self._seatLeft[i] or "-"));
+    end
+    CS.NiuMa.LuaUGUI.SetText(self.countsLabel, "剩余牌数  " .. table.concat(parts, " / "));
+end
+
+--- 结算
+function M:ShowResult(text)
+    CS.NiuMa.LuaUGUI.SetText(self.resultLabel, text or "");
+end
+
+function M:Reset()
+    self:ClearPlayed();
+    self:ShowResult("");
+    self.countdown = 0;
+    self:RefreshCountdown();
+    self._seatLeft = nil;
+    CS.NiuMa.LuaUGUI.SetText(self.countsLabel, "");
+end
+
+return M;
