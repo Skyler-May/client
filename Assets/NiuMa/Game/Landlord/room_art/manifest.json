@@ -1,0 +1,1801 @@
+{
+ "source": "C:\\Users\\71081\\Desktop\\vendor美术\\blandlord\\ddz_room\\斗地主房间_可编辑.psd",
+ "width": 1672,
+ "height": 941,
+ "layers": [
+  {
+   "name": "场景",
+   "group": "",
+   "bbox": [
+    -8,
+    0,
+    1680,
+    945
+   ],
+   "size": [
+    1688,
+    945
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "group"
+  },
+  {
+   "name": "背景",
+   "group": "场景",
+   "bbox": [
+    0,
+    0,
+    1672,
+    941
+   ],
+   "size": [
+    1672,
+    941
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "pixel",
+   "file": "images\\场景__背景__0.png"
+  },
+  {
+   "name": "牌桌",
+   "group": "场景",
+   "bbox": [
+    6,
+    349,
+    1672,
+    842
+   ],
+   "size": [
+    1666,
+    493
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "pixel",
+   "file": "images\\场景__牌桌__0.png"
+  },
+  {
+   "name": "欢乐 斗地主",
+   "group": "场景",
+   "bbox": [
+    704,
+    401,
+    967,
+    466
+   ],
+   "size": [
+    263,
+    65
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "text",
+   "text": "欢乐\u0003斗地主",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "底部功能栏",
+   "group": "场景",
+   "bbox": [
+    -8,
+    842,
+    1680,
+    945
+   ],
+   "size": [
+    1688,
+    103
+   ],
+   "visible": true,
+   "opacity": 128,
+   "kind": "shape",
+   "file": "images\\场景__底部功能栏__0.png"
+  },
+  {
+   "name": "模式_unity需要处理各个房间的变量",
+   "group": "场景",
+   "bbox": [
+    726,
+    470,
+    951,
+    499
+   ],
+   "size": [
+    225,
+    29
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "text",
+   "text": "经典初级场 底分1",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "玩家",
+   "group": "",
+   "bbox": [
+    34,
+    263,
+    1620,
+    931
+   ],
+   "size": [
+    1586,
+    668
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "group"
+  },
+  {
+   "name": "玩家_自己",
+   "group": "玩家",
+   "bbox": [
+    34,
+    851,
+    218,
+    931
+   ],
+   "size": [
+    184,
+    80
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "group"
+  },
+  {
+   "name": "头像框",
+   "group": "玩家/玩家_自己",
+   "bbox": [
+    34,
+    851,
+    114,
+    931
+   ],
+   "size": [
+    80,
+    80
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "pixel",
+   "file": "images\\玩家__玩家_自己__头像框__0.png"
+  },
+  {
+   "name": "昵称",
+   "group": "玩家/玩家_自己",
+   "bbox": [
+    123,
+    861,
+    218,
+    884
+   ],
+   "size": [
+    95,
+    23
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "text",
+   "text": "玩家昵称",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "金币图标",
+   "group": "玩家/玩家_自己",
+   "bbox": [
+    119,
+    896,
+    149,
+    926
+   ],
+   "size": [
+    30,
+    30
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "pixel",
+   "file": "images\\玩家__玩家_自己__金币图标__0.png"
+  },
+  {
+   "name": "金币数量",
+   "group": "玩家/玩家_自己",
+   "bbox": [
+    152,
+    900,
+    218,
+    922
+   ],
+   "size": [
+    66,
+    22
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "text",
+   "text": "12.5万",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "玩家_右_地主",
+   "group": "玩家",
+   "bbox": [
+    1416,
+    263,
+    1620,
+    344
+   ],
+   "size": [
+    204,
+    81
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "group"
+  },
+  {
+   "name": "信息框_半透明",
+   "group": "玩家/玩家_右_地主",
+   "bbox": [
+    1416,
+    263,
+    1620,
+    344
+   ],
+   "size": [
+    204,
+    81
+   ],
+   "visible": true,
+   "opacity": 128,
+   "kind": "shape",
+   "file": "images\\玩家__玩家_右_地主__信息框_半透明__0.png"
+  },
+  {
+   "name": "头像框",
+   "group": "玩家/玩家_右_地主",
+   "bbox": [
+    1426,
+    275,
+    1486,
+    333
+   ],
+   "size": [
+    60,
+    58
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "pixel",
+   "file": "images\\玩家__玩家_右_地主__头像框__0.png"
+  },
+  {
+   "name": "昵称",
+   "group": "玩家/玩家_右_地主",
+   "bbox": [
+    1498,
+    282,
+    1593,
+    305
+   ],
+   "size": [
+    95,
+    23
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "text",
+   "text": "玩家昵称",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "金币图标",
+   "group": "玩家/玩家_右_地主",
+   "bbox": [
+    1494,
+    313,
+    1518,
+    337
+   ],
+   "size": [
+    24,
+    24
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "pixel",
+   "file": "images\\玩家__玩家_右_地主__金币图标__0.png"
+  },
+  {
+   "name": "金币数量",
+   "group": "玩家/玩家_右_地主",
+   "bbox": [
+    1525,
+    314,
+    1591,
+    336
+   ],
+   "size": [
+    66,
+    22
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "text",
+   "text": "12.5万",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "玩家_左",
+   "group": "玩家",
+   "bbox": [
+    43,
+    266,
+    247,
+    347
+   ],
+   "size": [
+    204,
+    81
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "group"
+  },
+  {
+   "name": "信息框_半透明",
+   "group": "玩家/玩家_左",
+   "bbox": [
+    43,
+    266,
+    247,
+    347
+   ],
+   "size": [
+    204,
+    81
+   ],
+   "visible": true,
+   "opacity": 128,
+   "kind": "shape",
+   "file": "images\\玩家__玩家_左__信息框_半透明__0.png"
+  },
+  {
+   "name": "头像框",
+   "group": "玩家/玩家_左",
+   "bbox": [
+    54,
+    275,
+    114,
+    335
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "pixel",
+   "file": "images\\玩家__玩家_左__头像框__0.png"
+  },
+  {
+   "name": "昵称",
+   "group": "玩家/玩家_左",
+   "bbox": [
+    118,
+    282,
+    213,
+    305
+   ],
+   "size": [
+    95,
+    23
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "text",
+   "text": "玩家昵称",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "金币图标",
+   "group": "玩家/玩家_左",
+   "bbox": [
+    111,
+    303,
+    145,
+    337
+   ],
+   "size": [
+    34,
+    34
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "pixel",
+   "file": "images\\玩家__玩家_左__金币图标__0.png"
+  },
+  {
+   "name": "金币数量",
+   "group": "玩家/玩家_左",
+   "bbox": [
+    146,
+    309,
+    212,
+    331
+   ],
+   "size": [
+    66,
+    22
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "text",
+   "text": "12.5万",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "聊天",
+   "group": "",
+   "bbox": [
+    1520,
+    867,
+    1640,
+    927
+   ],
+   "size": [
+    120,
+    60
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "group"
+  },
+  {
+   "name": "底框",
+   "group": "聊天",
+   "bbox": [
+    1520,
+    867,
+    1640,
+    927
+   ],
+   "size": [
+    120,
+    60
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "pixel",
+   "file": "images\\聊天__底框__0.png"
+  },
+  {
+   "name": "图标",
+   "group": "聊天",
+   "bbox": [
+    1536,
+    877,
+    1576,
+    917
+   ],
+   "size": [
+    40,
+    40
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "pixel",
+   "file": "images\\聊天__图标__0.png"
+  },
+  {
+   "name": "文字_聊天",
+   "group": "聊天",
+   "bbox": [
+    1582,
+    883,
+    1629,
+    906
+   ],
+   "size": [
+    47,
+    23
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "text",
+   "text": "聊天",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "准备",
+   "group": "",
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "size": [
+    0,
+    0
+   ],
+   "visible": false,
+   "opacity": 255,
+   "kind": "group"
+  },
+  {
+   "name": "底框",
+   "group": "准备",
+   "bbox": [
+    774,
+    504,
+    897,
+    552
+   ],
+   "size": [
+    123,
+    48
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "pixel",
+   "file": "images\\准备__底框__0.png"
+  },
+  {
+   "name": "文字_准备",
+   "group": "准备",
+   "bbox": [
+    813,
+    517,
+    858,
+    539
+   ],
+   "size": [
+    45,
+    22
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "text",
+   "text": "准备",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "顶部",
+   "group": "",
+   "bbox": [
+    34,
+    8,
+    1640,
+    83
+   ],
+   "size": [
+    1606,
+    75
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "group"
+  },
+  {
+   "name": "底框",
+   "group": "顶部",
+   "bbox": [
+    34,
+    19,
+    94,
+    79
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "pixel",
+   "file": "images\\顶部__底框__0.png"
+  },
+  {
+   "name": "箭头",
+   "group": "顶部",
+   "bbox": [
+    44,
+    29,
+    84,
+    69
+   ],
+   "size": [
+    40,
+    40
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "pixel",
+   "file": "images\\顶部__箭头__0.png"
+  },
+  {
+   "name": "底框",
+   "group": "顶部",
+   "bbox": [
+    1580,
+    19,
+    1640,
+    79
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "pixel",
+   "file": "images\\顶部__底框__1.png"
+  },
+  {
+   "name": "齿轮",
+   "group": "顶部",
+   "bbox": [
+    1589,
+    28,
+    1629,
+    68
+   ],
+   "size": [
+    40,
+    40
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "pixel",
+   "file": "images\\顶部__齿轮__0.png"
+  },
+  {
+   "name": "换桌器",
+   "group": "顶部",
+   "bbox": [
+    1428,
+    8,
+    1478,
+    83
+   ],
+   "size": [
+    50,
+    75
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "group"
+  },
+  {
+   "name": "换桌",
+   "group": "顶部/换桌器",
+   "bbox": [
+    1431,
+    60,
+    1478,
+    83
+   ],
+   "size": [
+    47,
+    23
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "text",
+   "text": "换桌",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "换桌图标_这里先代替",
+   "group": "顶部/换桌器",
+   "bbox": [
+    1428,
+    8,
+    1474,
+    54
+   ],
+   "size": [
+    46,
+    46
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "pixel",
+   "file": "images\\顶部__换桌器__换桌图标_这里先代替__0.png"
+  },
+  {
+   "name": "记牌器",
+   "group": "顶部",
+   "bbox": [
+    127,
+    19,
+    208,
+    73
+   ],
+   "size": [
+    81,
+    54
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "group"
+  },
+  {
+   "name": "记牌器_收起与展开按钮",
+   "group": "顶部/记牌器",
+   "bbox": [
+    188,
+    42,
+    207,
+    71
+   ],
+   "size": [
+    19,
+    29
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "pixel",
+   "file": "images\\顶部__记牌器__记牌器_收起与展开按钮__0.png"
+  },
+  {
+   "name": "记牌器图标_的数量是变量",
+   "group": "顶部/记牌器",
+   "bbox": [
+    127,
+    19,
+    208,
+    73
+   ],
+   "size": [
+    81,
+    54
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "pixel",
+   "file": "images\\顶部__记牌器__记牌器图标_的数量是变量__0.png"
+  },
+  {
+   "name": "记牌器",
+   "group": "顶部/记牌器",
+   "bbox": [
+    218,
+    19,
+    819,
+    94
+   ],
+   "size": [
+    601,
+    75
+   ],
+   "visible": false,
+   "opacity": 255,
+   "kind": "pixel",
+   "file": "images\\顶部__记牌器__记牌器__0.png"
+  },
+  {
+   "name": "托管器",
+   "group": "顶部",
+   "bbox": [
+    1496,
+    15,
+    1544,
+    82
+   ],
+   "size": [
+    48,
+    67
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "group"
+  },
+  {
+   "name": "文字_托管",
+   "group": "顶部/托管器",
+   "bbox": [
+    1497,
+    59,
+    1544,
+    82
+   ],
+   "size": [
+    47,
+    23
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "text",
+   "text": "托管",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "托管图标",
+   "group": "顶部/托管器",
+   "bbox": [
+    1496,
+    15,
+    1541,
+    55
+   ],
+   "size": [
+    45,
+    40
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "pixel",
+   "file": "images\\顶部__托管器__托管图标__0.png"
+  },
+  {
+   "name": "倍率",
+   "group": "",
+   "bbox": [
+    1300,
+    862,
+    1504,
+    926
+   ],
+   "size": [
+    204,
+    64
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "group"
+  },
+  {
+   "name": "底框_半透明",
+   "group": "倍率",
+   "bbox": [
+    1300,
+    862,
+    1504,
+    926
+   ],
+   "size": [
+    204,
+    64
+   ],
+   "visible": true,
+   "opacity": 69,
+   "kind": "shape",
+   "file": "images\\倍率__底框_半透明__0.png"
+  },
+  {
+   "name": "圆",
+   "group": "倍率",
+   "bbox": [
+    1301,
+    862,
+    1365,
+    926
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "shape",
+   "file": "images\\倍率__圆__0.png"
+  },
+  {
+   "name": "倍",
+   "group": "倍率",
+   "bbox": [
+    1315,
+    874,
+    1352,
+    912
+   ],
+   "size": [
+    37,
+    38
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "text",
+   "text": "倍",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "0",
+   "group": "倍率",
+   "bbox": [
+    1418,
+    879,
+    1440,
+    909
+   ],
+   "size": [
+    22,
+    30
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "text",
+   "text": "0",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "开局",
+   "group": "",
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "size": [
+    0,
+    0
+   ],
+   "visible": false,
+   "opacity": 255,
+   "kind": "group"
+  },
+  {
+   "name": "按钮与文本",
+   "group": "开局",
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "size": [
+    0,
+    0
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "group"
+  },
+  {
+   "name": "不叫_按钮",
+   "group": "开局/按钮与文本",
+   "bbox": [
+    883,
+    556,
+    1067,
+    620
+   ],
+   "size": [
+    184,
+    64
+   ],
+   "visible": false,
+   "opacity": 255,
+   "kind": "shape",
+   "file": "images\\开局__按钮与文本__不叫_按钮__0.png"
+  },
+  {
+   "name": "叫地主_按钮",
+   "group": "开局/按钮与文本",
+   "bbox": [
+    579,
+    553,
+    763,
+    617
+   ],
+   "size": [
+    184,
+    64
+   ],
+   "visible": false,
+   "opacity": 255,
+   "kind": "shape",
+   "file": "images\\开局__按钮与文本__叫地主_按钮__0.png"
+  },
+  {
+   "name": "按钮_小尺寸",
+   "group": "开局/按钮与文本",
+   "bbox": [
+    1015,
+    557,
+    1139,
+    621
+   ],
+   "size": [
+    124,
+    64
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "shape",
+   "file": "images\\开局__按钮与文本__按钮_小尺寸__0.png"
+  },
+  {
+   "name": "按钮_小尺寸",
+   "group": "开局/按钮与文本",
+   "bbox": [
+    639,
+    554,
+    763,
+    618
+   ],
+   "size": [
+    124,
+    64
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "shape",
+   "file": "images\\开局__按钮与文本__按钮_小尺寸__1.png"
+  },
+  {
+   "name": "叫地主",
+   "group": "开局/按钮与文本",
+   "bbox": [
+    618,
+    570,
+    721,
+    603
+   ],
+   "size": [
+    103,
+    33
+   ],
+   "visible": false,
+   "opacity": 255,
+   "kind": "text",
+   "text": "叫地主",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "不叫",
+   "group": "开局/按钮与文本",
+   "bbox": [
+    942,
+    574,
+    1009,
+    607
+   ],
+   "size": [
+    67,
+    33
+   ],
+   "visible": false,
+   "opacity": 255,
+   "kind": "text",
+   "text": "不叫",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "抢地主",
+   "group": "开局/按钮与文本",
+   "bbox": [
+    618,
+    569,
+    723,
+    602
+   ],
+   "size": [
+    105,
+    33
+   ],
+   "visible": false,
+   "opacity": 255,
+   "kind": "text",
+   "text": "抢地主",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "不抢",
+   "group": "开局/按钮与文本",
+   "bbox": [
+    940,
+    572,
+    1009,
+    605
+   ],
+   "size": [
+    69,
+    33
+   ],
+   "visible": false,
+   "opacity": 255,
+   "kind": "text",
+   "text": "不抢",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "明牌",
+   "group": "开局/按钮与文本",
+   "bbox": [
+    666,
+    571,
+    735,
+    605
+   ],
+   "size": [
+    69,
+    34
+   ],
+   "visible": false,
+   "opacity": 255,
+   "kind": "text",
+   "text": "明牌",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "出牌",
+   "group": "开局/按钮与文本",
+   "bbox": [
+    1046,
+    574,
+    1114,
+    608
+   ],
+   "size": [
+    68,
+    34
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "text",
+   "text": "出牌",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "提示",
+   "group": "开局/按钮与文本",
+   "bbox": [
+    916,
+    570,
+    986,
+    605
+   ],
+   "size": [
+    70,
+    35
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "text",
+   "text": "提示",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "不出",
+   "group": "开局/按钮与文本",
+   "bbox": [
+    663,
+    570,
+    730,
+    603
+   ],
+   "size": [
+    67,
+    33
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "text",
+   "text": "不出",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "加倍",
+   "group": "开局/按钮与文本",
+   "bbox": [
+    637,
+    567,
+    706,
+    602
+   ],
+   "size": [
+    69,
+    35
+   ],
+   "visible": false,
+   "opacity": 255,
+   "kind": "text",
+   "text": "加倍",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "不加倍",
+   "group": "开局/按钮与文本",
+   "bbox": [
+    1100,
+    573,
+    1205,
+    608
+   ],
+   "size": [
+    105,
+    35
+   ],
+   "visible": false,
+   "opacity": 255,
+   "kind": "text",
+   "text": "不加倍",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "超级加倍",
+   "group": "开局/按钮与文本",
+   "bbox": [
+    904,
+    572,
+    1046,
+    607
+   ],
+   "size": [
+    142,
+    35
+   ],
+   "visible": false,
+   "opacity": 255,
+   "kind": "text",
+   "text": "超级加倍",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "ui反馈效果",
+   "group": "开局",
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "size": [
+    0,
+    0
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "group"
+  },
+  {
+   "name": "叫地主",
+   "group": "开局/ui反馈效果",
+   "bbox": [
+    1169,
+    283,
+    1325,
+    329
+   ],
+   "size": [
+    156,
+    46
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "text",
+   "text": "叫地主",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "抢地主",
+   "group": "开局/ui反馈效果",
+   "bbox": [
+    1165,
+    279,
+    1325,
+    326
+   ],
+   "size": [
+    160,
+    47
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "text",
+   "text": "抢地主",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "加倍",
+   "group": "开局/ui反馈效果",
+   "bbox": [
+    1164,
+    280,
+    1276,
+    328
+   ],
+   "size": [
+    112,
+    48
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "text",
+   "text": "加倍",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "超级加倍",
+   "group": "开局/ui反馈效果",
+   "bbox": [
+    1160,
+    280,
+    1373,
+    328
+   ],
+   "size": [
+    213,
+    48
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "text",
+   "text": "超级加倍",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "不叫",
+   "group": "开局/ui反馈效果",
+   "bbox": [
+    280,
+    281,
+    387,
+    328
+   ],
+   "size": [
+    107,
+    47
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "text",
+   "text": "不叫",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "不抢",
+   "group": "开局/ui反馈效果",
+   "bbox": [
+    277,
+    280,
+    381,
+    327
+   ],
+   "size": [
+    104,
+    47
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "text",
+   "text": "不抢",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "不加倍",
+   "group": "开局/ui反馈效果",
+   "bbox": [
+    277,
+    277,
+    433,
+    325
+   ],
+   "size": [
+    156,
+    48
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "text",
+   "text": "不加倍",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "倒计时",
+   "group": "开局",
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "size": [
+    0,
+    0
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "group"
+  },
+  {
+   "name": "倒计时钟_图标",
+   "group": "开局/倒计时",
+   "bbox": [
+    773,
+    526,
+    873,
+    630
+   ],
+   "size": [
+    100,
+    104
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "pixel",
+   "file": "images\\开局__倒计时__倒计时钟_图标__0.png"
+  },
+  {
+   "name": "倒计时_8秒",
+   "group": "开局/倒计时",
+   "bbox": [
+    810,
+    567,
+    836,
+    604
+   ],
+   "size": [
+    26,
+    37
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "text",
+   "text": "8",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "发牌",
+   "group": "开局",
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "size": [
+    0,
+    0
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "group"
+  },
+  {
+   "name": "自己-地主",
+   "group": "开局/发牌",
+   "bbox": [
+    333,
+    669,
+    1333,
+    842
+   ],
+   "size": [
+    1000,
+    173
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "pixel",
+   "file": "images\\开局__发牌__自己-地主__0.png"
+  },
+  {
+   "name": "右上玩家",
+   "group": "开局/发牌",
+   "bbox": [
+    1292,
+    265,
+    1392,
+    395
+   ],
+   "size": [
+    100,
+    130
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "pixel",
+   "file": "images\\开局__发牌__右上玩家__0.png"
+  },
+  {
+   "name": "坐上玩家",
+   "group": "开局/发牌",
+   "bbox": [
+    268,
+    268,
+    368,
+    399
+   ],
+   "size": [
+    100,
+    131
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "pixel",
+   "file": "images\\开局__发牌__坐上玩家__0.png"
+  },
+  {
+   "name": "地主标识",
+   "group": "开局",
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "size": [
+    0,
+    0
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "group"
+  },
+  {
+   "name": "玩家当地主徽章",
+   "group": "开局/地主标识",
+   "bbox": [
+    222,
+    853,
+    262,
+    930
+   ],
+   "size": [
+    40,
+    77
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "pixel",
+   "file": "images\\开局__地主标识__玩家当地主徽章__0.png"
+  },
+  {
+   "name": "地主牌徽章",
+   "group": "开局/地主标识",
+   "bbox": [
+    1253,
+    669,
+    1333,
+    761
+   ],
+   "size": [
+    80,
+    92
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "pixel",
+   "file": "images\\开局__地主标识__地主牌徽章__0.png"
+  },
+  {
+   "name": "结束",
+   "group": "",
+   "bbox": [
+    -1,
+    -1,
+    1674,
+    942
+   ],
+   "size": [
+    1675,
+    943
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "group"
+  },
+  {
+   "name": "遮罩",
+   "group": "结束",
+   "bbox": [
+    -1,
+    -1,
+    1674,
+    942
+   ],
+   "size": [
+    1675,
+    943
+   ],
+   "visible": true,
+   "opacity": 153,
+   "kind": "shape",
+   "file": "images\\结束__遮罩__0.png"
+  },
+  {
+   "name": "矩形 1",
+   "group": "结束",
+   "bbox": [
+    338,
+    214,
+    1340,
+    716
+   ],
+   "size": [
+    1002,
+    502
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "shape",
+   "file": "images\\结束__矩形_1__0.png"
+  },
+  {
+   "name": "胜利",
+   "group": "结束",
+   "bbox": [
+    767,
+    223,
+    905,
+    290
+   ],
+   "size": [
+    138,
+    67
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "text",
+   "text": "胜利",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  },
+  {
+   "name": "失败",
+   "group": "结束",
+   "bbox": [
+    765,
+    223,
+    906,
+    290
+   ],
+   "size": [
+    141,
+    67
+   ],
+   "visible": true,
+   "opacity": 255,
+   "kind": "text",
+   "text": "失败",
+   "font_size": null,
+   "font_names": [
+    "JCuYuan"
+   ],
+   "color": null
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+-- 斗地主牌桌：按 PSD 生成的预制体做节点适配（运行时补手牌容器与牌模板）
+-- 预制体：Prefabs/Game/Landlord/Room.prefab（由 LandlordRoomArtBuilder 从 PSD 生成）
+-- 节点命名沿用 PSD 图层名，所以这里用中文路径查找
+local M = {};
+
+local function FindDeep(root, name)
+    if (root == nil) then return nil; end
+    local direct = root:Find(name);
+    if (direct ~= nil) then return direct; end
+    for i = 0, root.childCount - 1 do
+        local found = FindDeep(root:GetChild(i), name);
+        if (found ~= nil) then return found; end
+    end
+    return nil;
+end
+
+local function NewNode(parent, name)
+    local go = CS.UnityEngine.GameObject(name, typeof(CS.UnityEngine.RectTransform));
+    if (parent ~= nil and parent.transform ~= nil) then parent = parent.transform; end
+    go.transform:SetParent(parent, false);
+    return go;
+end
+
+local function SetRect(go, x, y, w, h)
+    local rt = go:GetComponent(typeof(CS.UnityEngine.RectTransform));
+    rt.anchorMin = CS.UnityEngine.Vector2(0.5, 0.5);
+    rt.anchorMax = CS.UnityEngine.Vector2(0.5, 0.5);
+    rt.pivot = CS.UnityEngine.Vector2(0.5, 0.5);
+    rt.sizeDelta = CS.UnityEngine.Vector2(w, h);
+    rt.anchoredPosition = CS.UnityEngine.Vector2(x, y);
+end
+
+--- 建手牌容器 + 牌模板（PSD 里没有动态手牌，只能运行时建）
+function M.BuildHand(rootGo, font)
+    local hand = NewNode(rootGo, "Hand");
+    SetRect(hand, 0, -236, 1180, 160);
+
+    local tpl = NewNode(hand, "CardTemplate");
+    SetRect(tpl, 0, 0, 96, 132);
+    local bg = tpl:AddComponent(typeof(CS.UnityEngine.UI.Image));
+    bg.color = CS.UnityEngine.Color(1, 1, 1, 1);
+    bg.raycastTarget = false;
+
+    local face = NewNode(tpl, "Face");
+    local frt = face:GetComponent(typeof(CS.UnityEngine.RectTransform));
+    frt.anchorMin = CS.UnityEngine.Vector2(0, 0);
+    frt.anchorMax = CS.UnityEngine.Vector2(1, 1);
+    frt.offsetMin = CS.UnityEngine.Vector2(2, 2);
+    frt.offsetMax = CS.UnityEngine.Vector2(-2, -2);
+    local fi = face:AddComponent(typeof(CS.UnityEngine.UI.Image));
+    fi.color = CS.UnityEngine.Color(1, 1, 1, 1);
+    fi.raycastTarget = true;
+
+    local txt = NewNode(tpl, "Text");
+    local trt = txt:GetComponent(typeof(CS.UnityEngine.RectTransform));
+    trt.anchorMin = CS.UnityEngine.Vector2(0, 0);
+    trt.anchorMax = CS.UnityEngine.Vector2(1, 1);
+    trt.offsetMin = CS.UnityEngine.Vector2(0, 0);
+    trt.offsetMax = CS.UnityEngine.Vector2(0, 0);
+    local tt = txt:AddComponent(typeof(CS.UnityEngine.UI.Text));
+    tt.font = font;
+    tt.fontSize = 34;
+    tt.color = CS.UnityEngine.Color(0.1, 0.1, 0.1, 1);
+    tt.alignment = CS.UnityEngine.TextAnchor.MiddleCenter;
+    tt.raycastTarget = false;
+    tt.enabled = false;
+
+    tpl:SetActive(false);
+    return hand, tpl;
+end
+
+--- 收集 PSD 里的关键节点（名字来自图层）
+function M.CollectPsdNodes(rootGo)
+    local n = {};
+    n.ready = FindDeep(rootGo.transform, "准备");            -- 组合节点（含底框+文字）
+    n.btnPlay = FindDeep(rootGo.transform, "出牌");
+    n.btnPass = FindDeep(rootGo.transform, "不出");
+    n.btnHint = FindDeep(rootGo.transform, "提示");
+    n.btnBack = FindDeep(rootGo.transform, "顶部");          -- 顶部第一个底框就是返回
+    n.backCircle = FindDeep(rootGo.transform, "箭头");
+    n.btnSetting = FindDeep(rootGo.transform, "齿轮");
+    n.btnTrustee = FindDeep(rootGo.transform, "托管器");
+    n.btnChat = FindDeep(rootGo.transform, "聊天");
+    n.btnChangeTable = FindDeep(rootGo.transform, "换桌器");
+    n.btnCardRecorder = FindDeep(rootGo.transform, "记牌器");
+    n.countdown = FindDeep(rootGo.transform, "倒计时_8秒");
+    n.clock = FindDeep(rootGo.transform, "倒计时钟_图标");
+    n.landlordBadge = FindDeep(rootGo.transform, "地主牌徽章");
+    n.selfBadge = FindDeep(rootGo.transform, "玩家当地主徽章");
+    n.mask = FindDeep(rootGo.transform, "遮罩");
+    n.resultBox = FindDeep(rootGo.transform, "矩形 1");
+    n.winText = FindDeep(rootGo.transform, "胜利");
+    n.loseText = FindDeep(rootGo.transform, "失败");
+    n.modeText = FindDeep(rootGo.transform, "模式_unity需要处理各个房间的变量");
+    n.multiple = FindDeep(rootGo.transform, "0");
+    n.nickSelf = FindDeep(rootGo.transform, "昵称");
+    return n;
+end
+
+--- 让「准备」按钮能被点击：给组合节点下所有 Image 打开 raycast，并在组合上挂 Button
+function M.MakeReadyClickable(readyGroup, onClick)
+    if (readyGroup == nil) then return; end
+    local btn = readyGroup:GetComponent(typeof(CS.UnityEngine.UI.Button));
+    if (btn == nil) then
+        btn = readyGroup.gameObject:AddComponent(typeof(CS.UnityEngine.UI.Button));
+    end
+    btn.onClick:AddListener(function() onClick(); end);
+    -- 组合本身没有 Image 时点击不会被射线命中，这里挂一层透明底板
+    local img = readyGroup:GetComponent(typeof(CS.UnityEngine.UI.Image));
+    if (img == nil) then
+        img = readyGroup.gameObject:AddComponent(typeof(CS.UnityEngine.UI.Image));
+        img.color = CS.UnityEngine.Color(0, 0, 0, 0);
+        img.raycastTarget = true;
+        local rt = readyGroup:GetComponent(typeof(CS.UnityEngine.RectTransform));
+        if (rt ~= nil and (rt.rect.width < 10 or rt.rect.height < 10)) then
+            rt.sizeDelta = CS.UnityEngine.Vector2(140, 56);
+        end
+    end
+    for i = 0, readyGroup.childCount - 1 do
+        local child = readyGroup:GetChild(i);
+        local ci = child:GetComponent(typeof(CS.UnityEngine.UI.Image));
+        if (ci ~= nil) then ci.raycastTarget = true; end
+    end
+end
+
+--- 统一给按钮节点挂点击（PTD 里按钮只有图片，没有 Button 组件）
+function M.MakeClickable(node, onClick)
+    if (node == nil) then return false; end
+    local go = node.gameObject;
+    local btn = go:GetComponent(typeof(CS.UnityEngine.UI.Button));
+    if (btn == nil) then btn = go:AddComponent(typeof(CS.UnityEngine.UI.Button)); end
+    local img = go:GetComponent(typeof(CS.UnityEngine.UI.Image));
+    if (img == nil) then
+        -- 文字节点没有 Image，射线打不到：补一层透明底板
+        img = go:AddComponent(typeof(CS.UnityEngine.UI.Image));
+        img.color = CS.UnityEngine.Color(0, 0, 0, 0);
+        local rt = go:GetComponent(typeof(CS.UnityEngine.RectTransform));
+        if (rt ~= nil) then
+            if (rt.rect.width < 120) then rt.sizeDelta = CS.UnityEngine.Vector2(140, math.max(rt.rect.height, 60)); end
+        end
+    end
+    img.raycastTarget = true;
+    btn.onClick:AddListener(function() onClick(); end);
+    return true;
+end
+
+return M;
