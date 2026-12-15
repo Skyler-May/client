@@ -36,3 +36,22 @@
    - 让插件 AI 识别用 owner(memberNodeIds) 把文本和底图合并为一个 Button
 2. 出牌/不出/提示三个按钮目前**没有各自的底图**，可能还需要补图
 3. 示例图层（chupaiquyu 4 张 + ziji-dizhu-fapaideweizhi）不导出
+
+---
+
+# 更新（D2026-12-15 19:48 PSD 补图后重新解析）
+
+- PSD 更新为 10.5MB（补全了按钮底图），重新用插件解析，中间资产 418.6KB / 202 个节点
+- 新增按钮底图（全部在 `打牌进行中/按钮与文本` 下，与文字为兄弟节点）：
+  chupai_anniu、buchu_anniu、chupaitishi_anniu、bujiao_anniu、jiaodizhu_anniu、qiangdizhu_anniu、
+  buqiang_anniu、jiabei_anniu、bujiabei_anniu、chaojijiabei_anniu、mingpai_anniu
+- `打牌进行中/uifankuixiaoguo`（UI反馈效果）7 个 Text **不需要底图**：
+  这是点击按钮后自己屏幕上即时反馈给其他玩家看的（如超级加倍），按纯 Text 处理
+- 文字与底图仍是平铺兄弟节点（未分组），要变成 Button 需要：在编辑器窗口标注成 Button 组合，
+  或由插件的 AI 识别用 owner(memberNodeIds) 把「底图 + 文字」合并成一个 Button
+
+## 生成阻塞点
+- 插件「导出Images」「生成UIForm」是 Inspector 窗口按钮；batchmode 下反射调用
+  `Psd2UIFormConverter.jD2lxVptil` 返回 False；反射调用其打开 Prefab Stage 的
+  `hOslC9H7Tr` 会在 Unity 原生层崩溃（Size overflow in allocator）
+- 结论：生成这一步必须在 Unity 编辑器 GUI 里点一下
