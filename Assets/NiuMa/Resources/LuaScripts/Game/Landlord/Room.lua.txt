@@ -1,5 +1,5 @@
 -- 描述：斗地主牌桌脚本（新版 PSD 导出的预制体，中文节点层级）
--- 预制体：Prefabs/Game/Landlord/Room.prefab（由 PSD to UGUI Editor 生成，图片/文字均已导出）
+-- 预制体：Game/Landlord/RoomPrefab/Room.prefab（由 PSD to UGUI Editor 生成，图片/文字均已导出，随 prefabs/landlord.ab 加载）
 -- 协议：与服务端 MsgLandlord* 对齐
 local base = require 'BehaviourBase';
 local Cards = require 'Game.CardShared.Cards';
@@ -17,20 +17,6 @@ _module.messages = "MsgLandlordSyncResp,MsgLandlordDealCard,MsgLandlordHandCard,
 
 _module.GameState = { Waiting = 0, Dealing = 1, Playing = 2 };
 
--- 牌面显示：花色 + 点数（服务端 cardId 编码，与服务端 PokerCard 一致）
-local SUITS = { "♠", "♥", "♣", "♦" };
-
-local function cardText(cardId)
-    local value = cardId % 100;
-    local suit = math.floor(cardId / 100) % 10;
-    if (value == 0) then
-        return "王";
-    end
-    local names = { "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A", "2" };
-    local name = names[value] or tostring(value);
-    return name .. (SUITS[suit] or "");
-end
-
 --- 同 Hall：WorldSpace 画布没设 worldCamera 时收不到点击
 local function EnsureClickable(go)
     local canvas = go:GetComponentInParent(typeof(CS.UnityEngine.Canvas));
@@ -43,18 +29,6 @@ local function EnsureClickable(go)
         end
         if (cam ~= nil) then canvas.worldCamera = cam; end
     end
-end
-
---- 递归查找子节点
-local function FindDeep(root, name)
-    if (root == nil) then return nil; end
-    local direct = root:Find(name);
-    if (direct ~= nil) then return direct; end
-    for i = 0, root.childCount - 1 do
-        local found = FindDeep(root:GetChild(i), name);
-        if (found ~= nil) then return found; end
-    end
-    return nil;
 end
 
 --- 按层级路径查找：FindPath(root, "房间/顶部/设置底框按钮")
@@ -83,6 +57,34 @@ local function BindClick(go, cb)
     if (_module._router ~= nil) then
         _module._router:Add(go, wrapped);
     end
+end
+
+--- 无去抖点击绑定（选牌这类连续点击用）
+local function BindClickRaw(go, cb)
+    if (go == nil or cb == nil) then return; end
+    CS.NiuMa.LuaUGUI.AddBtnClick(go, cb);
+    if (_module._router ~= nil) then
+        _module._router:Add(go, cb);
+    end
+end
+
+--- 倒计时跟随当前出牌玩家：坐标按 PSD 玩家头像换算（父节点=打牌进行中）
+local COUNTDOWN_POS = {
+    self  = { -733, -293.5 },
+    left  = { -724, 291 },
+    right = { 659, 294 },
+};
+
+function _module:MoveCountdown(seat)
+    if (self._grpCountdown == nil) then return; end
+    local my = tonumber(self._mySeat) or 0;
+    local s = tonumber(seat);
+    local pos = COUNTDOWN_POS.self;
+    if (s ~= nil and s ~= my) then
+        if (s == (my + 1) % 3) then pos = COUNTDOWN_POS.right; else pos = COUNTDOWN_POS.left; end
+    end
+    local rt = self._grpCountdown:GetComponent(typeof(CS.UnityEngine.RectTransform));
+    if (rt ~= nil) then rt.anchoredPosition = CS.UnityEngine.Vector2(pos[1], pos[2]); end
 end
 
 --- 给界面加独立 Canvas（overrideSorting + 高 sortingOrder + 自带 GraphicRaycaster）
@@ -215,10 +217,6 @@ function _module:Awake()
     -- 牌桌显示层：底牌 / 出牌区 / 剩余牌数（PSD 里没有这几样动态内容）
     if (self._font ~= nil) then
         self._tableUi = TableUi.Create(obj, self._cardTemplate, self._font);
-        -- 地主身份改用 PSD 的 地主标识 徽章，隐藏运行时文字标签
-        if (self._tableUi.landlordLabel ~= nil) then
-            self._tableUi.landlordLabel:SetActive(false);
-        end
         print("[LL] 牌桌显示层已创建");
     else
         print("[LL] 找不到字体，牌桌显示层未创建");
@@ -235,6 +233,8 @@ function _module:Awake()
         end
     end
     self._chatOpen = false;
+    pc(self._chatParts["内容按钮"], unavailable("聊天功能待实现"));
+    pc(self._chatParts["表情按钮"], unavailable("聊天功能待实现"));
 
     self:EnableButtons(false);
     self:ShowReady(true);
@@ -364,10 +364,6 @@ end
 
 function _module:RenderHand(cards)
     self._hand = cards or {};
-    print("[LL] RenderHand n=" .. tostring(#self._hand)
-        .. " parent=" .. tostring(self._handParent ~= nil)
-        .. " tpl=" .. tostring(self._cardTemplate ~= nil)
-        .. " t1=" .. tostring(type(self._hand[1])));
     self._selected = {};
     if (self._handParent == nil or self._cardTemplate == nil) then
         return;
@@ -395,10 +391,12 @@ function _module:RenderHand(cards)
             local total = #self._hand;
             local step = 70;
             local x = (i - (total + 1) / 2) * step;
+            self._cardBase = self._cardBase or {};
+            self._cardBase[i] = { x = x, y = 6 };
             rt.anchoredPosition = CS.UnityEngine.Vector2(x, 6);
         end
         local index = i;
-        CS.NiuMa.LuaUGUI.AddBtnClick(go, function()
+        BindClickRaw(go, function()
             _module:ToggleSelect(index, go);
         end);
     end
@@ -410,12 +408,17 @@ function _module:ToggleSelect(index, go)
     if (cardId == nil) then
         return;
     end
-    if (self._selected[index]) then
-        self._selected[index] = nil;
-        go.transform.localPosition = CS.UnityEngine.Vector3(0, 0, 0);
-    else
+    local base = self._cardBase and self._cardBase[index];
+    if (base == nil) then return; end
+    local picked = not self._selected[index];
+    if (picked) then
         self._selected[index] = cardId;
-        go.transform.localPosition = CS.UnityEngine.Vector3(0, 18, 0);
+    else
+        self._selected[index] = nil;
+    end
+    local rt = go:GetComponent(typeof(CS.UnityEngine.RectTransform));
+    if (rt ~= nil) then
+        rt.anchoredPosition = CS.UnityEngine.Vector2(base.x, base.y + (picked and 22 or 0));
     end
 end
 
@@ -454,12 +457,6 @@ function _module:OnPassClick()
     local json = rapidjson.encode({ venueId = CS.NiuMa.GameManager.Instance.VenueId, cardIds = {} });
     CS.NiuMa.NetworkManager.Instance:SendMessage("MsgLandlordPlayCard", json, true);
     print("[Landlord] 不出");
-end
-
-function _module:OnSyncClick()
-    local syncBody = rapidjson.encode({ venueId = CS.NiuMa.GameManager.Instance.VenueId });
-    CS.NiuMa.NetworkManager.Instance:SendMessage("MsgLandlordSync", syncBody, true);
-    print("[Landlord] 请求同步");
 end
 
 function _module:OnMessage(msgType, json)
@@ -502,7 +499,7 @@ function _module:OnMessage(msgType, json)
         self:SetInfo("发牌中，地主座位 " .. tostring(msg.landlord));
         if (self._tableUi ~= nil) then
             self._tableUi:Reset();
-            self._tableUi:ShowBottom(msg.bottomCards, msg.landlord);
+            self._tableUi:ShowBottom(msg.bottomCards);
             -- 三家手牌 17 张，地主 +3 底牌
             self._tableUi:SetSeatCounts({ 17, 17, 17 });
             local ls = tonumber(msg.landlord);
@@ -519,6 +516,7 @@ function _module:OnMessage(msgType, json)
         print("[LL] myTurn=" .. tostring(self._myTurn) .. " hand=" .. tostring(self._hand ~= nil and #self._hand or -1));
         self:EnableButtons(self._myTurn);
         self:SetCountdown(msg.second);
+        self:MoveCountdown(msg.seat);
         if (self._myTurn) then
             self:SetInfo("轮到你");
             if (CS.NiuMa.GameManager.AutoPlay and self._hand ~= nil and #self._hand > 0) then
@@ -643,9 +641,6 @@ function _module:Update()
             CS.NiuMa.NetworkManager.Instance:SendInnerMessage("MsgPlayerReady");
             print("[LL] 联调自动准备");
         end
-    end
-    if (self._tableUi ~= nil) then
-        self._tableUi:Tick(CS.UnityEngine.Time.unscaledDeltaTime);
     end
     -- 回合倒计时本地递减
     if (self._countdownLeft ~= nil and self._countdownLeft > 0) then

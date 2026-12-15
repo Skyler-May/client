@@ -6,6 +6,7 @@ namespace NiuMa.EditorTools
     /// <summary>
     /// 为斗地主资源设置 AssetBundle 名称（prefabs/landlord.ab）
     /// 与现有游戏保持一致（如 prefabs/lackey.ab）
+    /// 牌桌预制体在新版 PSD 流程下位于 Assets/NiuMa/Game/Landlord/RoomPrefab/，图片在 RoomArt/（由预制体依赖自动入包，这里一并显式归包）
     /// </summary>
     public static class LandlordBundleSetup
     {
@@ -17,11 +18,15 @@ namespace NiuMa.EditorTools
             string[] prefabs =
             {
                 "Assets/NiuMa/Resources/Prefabs/Game/Landlord/Hall.prefab",
-                "Assets/NiuMa/Resources/Prefabs/Game/Landlord/Room.prefab",
-                "Assets/NiuMa/Resources/Prefabs/Game/Landlord/RoomItem.prefab"
+                "Assets/NiuMa/Resources/Prefabs/Game/Landlord/RoomItem.prefab",
+                "Assets/NiuMa/Game/Landlord/RoomPrefab/Room.prefab"
             };
             foreach (string p in prefabs)
                 Assign(p);
+
+            foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { "Assets/NiuMa/Game/Landlord/RoomArt" }))
+                Assign(AssetDatabase.GUIDToAssetPath(guid));
+
             Assign("Assets/NiuMa/Game/Landlord/ui_white.png");
 
             AssetDatabase.SaveAssets();
