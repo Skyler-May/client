@@ -171,19 +171,34 @@ function M:Get(name)
     return self.nodes[name];
 end
 
---- 把某个节点设为可点击（PSD 里按钮只有图片，没有 Button）
+--- 把某个节点设为可点击。
+--- 注意：Unity 同一 GameObject 不能同时挂 Text 和 Image（会报 "Can't add 'Image' ... Text is already added"），
+--- 所以文字按钮用子节点做透明热区，图片按钮直接用自己的 Image。
 function M:MakeClickable(name, cb)
     local go = self:Get(name);
     if (go == nil or cb == nil) then return false; end
-    local btn = go:GetComponent(typeof(CS.UnityEngine.UI.Button));
-    if (btn == nil) then btn = go:AddComponent(typeof(CS.UnityEngine.UI.Button)); end
-    local img = go:GetComponent(typeof(CS.UnityEngine.UI.Image));
+
+    local hasText = go:GetComponent(typeof(CS.UnityEngine.UI.Text)) ~= nil;
+    local target = go;
+    if (hasText) then
+        target = NewNode(go, "Hit");
+        local rt = target:GetComponent(typeof(CS.UnityEngine.RectTransform));
+        rt.anchorMin = CS.UnityEngine.Vector2(0, 0);
+        rt.anchorMax = CS.UnityEngine.Vector2(1, 1);
+        rt.offsetMin = CS.UnityEngine.Vector2(-20, -14);
+        rt.offsetMax = CS.UnityEngine.Vector2(20, 14);
+    end
+
+    local img = target:GetComponent(typeof(CS.UnityEngine.UI.Image));
     if (img == nil) then
-        img = go:AddComponent(typeof(CS.UnityEngine.UI.Image));
+        img = target:AddComponent(typeof(CS.UnityEngine.UI.Image));
         if (img ~= nil) then img.color = CS.UnityEngine.Color(0, 0, 0, 0); end
     end
     if (img ~= nil) then img.raycastTarget = true; end
-    btn.onClick:AddListener(function() cb(); end);
+
+    local btn = target:GetComponent(typeof(CS.UnityEngine.UI.Button));
+    if (btn == nil) then btn = target:AddComponent(typeof(CS.UnityEngine.UI.Button)); end
+    if (btn ~= nil) then btn.onClick:AddListener(function() cb(); end); end
     return true;
 end
 
