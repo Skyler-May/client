@@ -122,7 +122,6 @@ function _module:Awake()
     if (self._font ~= nil) then
         self._handParent, self._cardTemplate = RoomArt.BuildHand(obj, self._font);
     end
-
     -- ===== 新版 PSD 导出的中文层级（Room/房间/...）=====
     self._uiMode = FindPath(root, "房间/模式_unity需要处理各个房间的变量");
 
@@ -209,17 +208,33 @@ function _module:Awake()
     pc(FindPath(root, TOP .. "换桌器/换桌"), unavailable("换桌未开放"));
     pc(FindPath(root, TOP .. "托管器/托管图标"), unavailable("托管未开放"));
     pc(FindPath(root, TOP .. "托管器/文字_托管"), unavailable("托管未开放"));
-    pc(FindPath(root, "房间/聊天/底框"), unavailable("聊天未开放"));
-    pc(FindPath(root, "房间/聊天/文字_聊天"), unavailable("聊天未开放"));
-    pc(FindPath(root, "房间/聊天/图标"), unavailable("聊天未开放"));
+    pc(FindPath(root, "房间/聊天/底框"), self.ToggleChat);
+    pc(FindPath(root, "房间/聊天/文字_聊天"), self.ToggleChat);
+    pc(FindPath(root, "房间/聊天/图标"), self.ToggleChat);
 
     -- 牌桌显示层：底牌 / 出牌区 / 剩余牌数（PSD 里没有这几样动态内容）
     if (self._font ~= nil) then
         self._tableUi = TableUi.Create(obj, self._cardTemplate, self._font);
+        -- 地主身份改用 PSD 的 地主标识 徽章，隐藏运行时文字标签
+        if (self._tableUi.landlordLabel ~= nil) then
+            self._tableUi.landlordLabel:SetActive(false);
+        end
         print("[LL] 牌桌显示层已创建");
     else
         print("[LL] 找不到字体，牌桌显示层未创建");
     end
+
+    -- 聊天：PSD 里展开的聊天面板默认收起，点「聊天」展开/收起
+    self._chatParts = {};
+    for _, n in ipairs({ "聊天区域-滚动", "内容按钮", "表情按钮", "表情按钮图标-unity直接复用",
+                         "发音文字图标-unity直接复用", "内容按钮未选中", "表情按钮未选中" }) do
+        local g = FindPath(root, "房间/聊天/" .. n);
+        if (g ~= nil) then
+            self._chatParts[n] = g;
+            g.gameObject:SetActive(false);
+        end
+    end
+    self._chatOpen = false;
 
     self:EnableButtons(false);
     self:ShowReady(true);
@@ -228,6 +243,18 @@ function _module:Awake()
         .. " 出牌=" .. tostring(self._btnPlayBg ~= nil)
         .. " 倒计时=" .. tostring(self._countdownText ~= nil)
         .. " 结算=" .. tostring(self._grpOver ~= nil));
+end
+
+--- 聊天面板展开/收起（PSD 里的聊天区域 + 页签按钮）
+function _module:ToggleChat()
+    local open = not self._chatOpen;
+    self._chatOpen = open;
+    for n, g in pairs(self._chatParts or {}) do
+        local show = open;
+        if (n == "内容按钮未选中" or n == "表情按钮未选中") then show = false; end
+        g.gameObject:SetActive(show);
+    end
+    print("[LL] 聊天 " .. (open and "展开" or "收起"));
 end
 
 --- 准备按钮显隐（整个「开始游戏」组）
@@ -270,7 +297,7 @@ function _module:SetInfo(text)
     print("[LL][info] " .. tostring(text));
     if (self._uiMode ~= nil) then
         self._infoUntil = CS.UnityEngine.Time.unscaledTime + 2.5;
-        CS.NiuMa.LuaUGUI.SetText(self._uiMode, tostring(text));
+        CS.NiuMa.LuaUGUI.SetText(self._uiMode.gameObject, tostring(text));
     end
 end
 
@@ -282,7 +309,7 @@ function _module:SetModeText(diZhu)
     self._modeText = "经典" .. name .. " 底分" .. tostring(n);
     if (self._uiMode ~= nil) then
         if (self._infoUntil == nil or CS.UnityEngine.Time.unscaledTime > self._infoUntil) then
-            CS.NiuMa.LuaUGUI.SetText(self._uiMode, self._modeText);
+            CS.NiuMa.LuaUGUI.SetText(self._uiMode.gameObject, self._modeText);
         end
     end
 end
@@ -303,13 +330,13 @@ function _module:SetCountdown(sec)
     self._countdownAcc = 0;
     if (self._grpCountdown ~= nil) then self._grpCountdown.gameObject:SetActive(sec > 0); end
     if (self._countdownText ~= nil) then
-        CS.NiuMa.LuaUGUI.SetText(self._countdownText, tostring(math.floor(sec)));
+        CS.NiuMa.LuaUGUI.SetText(self._countdownText.gameObject, tostring(math.floor(sec)));
     end
 end
 
 function _module:RefreshCountdown()
     if (self._countdownText ~= nil) then
-        CS.NiuMa.LuaUGUI.SetText(self._countdownText, tostring(math.floor(self._countdownLeft or 0)));
+        CS.NiuMa.LuaUGUI.SetText(self._countdownText.gameObject, tostring(math.floor(self._countdownLeft or 0)));
     end
 end
 
@@ -476,6 +503,10 @@ function _module:OnMessage(msgType, json)
         if (self._tableUi ~= nil) then
             self._tableUi:Reset();
             self._tableUi:ShowBottom(msg.bottomCards, msg.landlord);
+            -- 三家手牌 17 张，地主 +3 底牌
+            self._tableUi:SetSeatCounts({ 17, 17, 17 });
+            local ls = tonumber(msg.landlord);
+            if (ls ~= nil and ls >= 0) then self._tableUi:SetSeatCount(ls, 20); end
         end
     elseif (msgType == "MsgLandlordHandCard") then
         self:RenderHand(msg.cards);
@@ -524,7 +555,10 @@ function _module:OnMessage(msgType, json)
             self:SetInfo((msg.passed and "不出" or "出牌") .. "，剩余 " .. tostring(msg.leftNums));
             if (self._tableUi ~= nil) then
                 self._tableUi:ShowPlayed(msg.seat, msg.cards, msg.passed);
-                self._tableUi:SetSeatCount(msg.seat, msg.leftNums);
+                -- 不出时服务端 leftNums 为 0，不能覆盖剩余牌数
+                if (not msg.passed and msg.leftNums ~= nil) then
+                    self._tableUi:SetSeatCount(msg.seat, msg.leftNums);
+                end
             end
             if (not msg.passed and msg.cards ~= nil and self._hand ~= nil) then
                 local outIds = {};
@@ -627,7 +661,7 @@ function _module:Update()
     if (self._infoUntil ~= nil and CS.UnityEngine.Time.unscaledTime > self._infoUntil) then
         self._infoUntil = nil;
         if (self._uiMode ~= nil and self._modeText ~= nil) then
-            CS.NiuMa.LuaUGUI.SetText(self._uiMode, self._modeText);
+            CS.NiuMa.LuaUGUI.SetText(self._uiMode.gameObject, self._modeText);
         end
     end
     return true;   -- 让 C# 的 handler 拿到明确的 bool（返回 nil 会抛 NullReferenceException）

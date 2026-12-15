@@ -291,7 +291,7 @@ function _module.OnEnterVenue()
     local gm = CS.NiuMa.GameManager.Instance;
     if (gm:GetGameRoom() ~= nil) then return; end
     local prefab = CS.NiuMa.ResourceManager.Instance:LoadResource(
-        "Prefabs/Game/Landlord/Room", "prefabs/landlord.ab", "Assets/NiuMa/Resources/", ".prefab");
+        "Game/Landlord/RoomPrefab/Room", "prefabs/landlord.ab", "Assets/NiuMa/", ".prefab");
     if (prefab == nil) then
         print("[LL] 房间预制体加载失败");
         return;

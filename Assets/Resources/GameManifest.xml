@@ -91,8 +91,11 @@
   </Game>
   <Game Name="Landlord">
     <AssetBundle>prefabs/landlord.ab</AssetBundle>
+  <AssetBundle>guandan/common.ab</AssetBundle>
     <AssetBundle>prefabs/common.ab</AssetBundle>
-    <AssetBundle>images/pokers.ab</AssetBundle>
+    <AssetBundle>images/chip.ab</AssetBundle>
+  <AssetBundle>images/main.ab</AssetBundle>
+  <AssetBundle>images/pokers.ab</AssetBundle>
   </Game>
   <Game Name="NiuNiu">
     <AssetBundle>prefabs/niuniu.ab</AssetBundle>
