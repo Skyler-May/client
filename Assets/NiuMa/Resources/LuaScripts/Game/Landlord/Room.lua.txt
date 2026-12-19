@@ -62,9 +62,12 @@ end
 --- 无去抖点击绑定（选牌这类连续点击用）
 local function BindClickRaw(go, cb)
     if (go == nil or cb == nil) then return; end
-    CS.NiuMa.LuaUGUI.AddBtnClick(go, cb);
+    -- 只走一条路：有路由就只用路由（按下触发一次），否则才用 Button，
+    -- 避免一次点击被“按下 + 抬起”触发两次导致选牌上下闪。
     if (_module._router ~= nil) then
         _module._router:Add(go, cb);
+    else
+        CS.NiuMa.LuaUGUI.AddBtnClick(go, cb);
     end
 end
 

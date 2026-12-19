@@ -72,10 +72,21 @@ namespace NiuMa
         private void Update()
         {
             if (_entries.Count == 0) return;
-            if (!Input.GetMouseButtonDown(0) && Input.touchCount == 0) return;
 
-            Vector2 pos = Input.touchCount > 0 ? Input.GetTouch(0).position : (Vector2)Input.mousePosition;
-            Debug.Log("[Touch] click " + pos.x + "," + pos.y + " candidates=" + _entries.Count);
+            // 只在“按下开始”那一帧触发一次：
+            // 原来只要有触摸按住就会每帧触发，选牌会以帧率反复上下切换（长按疯狂跳动）。
+            Vector2 pos;
+            if (Input.touchCount > 0)
+            {
+                Touch touch = Input.GetTouch(0);
+                if (touch.phase != TouchPhase.Began) return;
+                pos = touch.position;
+            }
+            else
+            {
+                if (!Input.GetMouseButtonDown(0)) return;
+                pos = (Vector2)Input.mousePosition;
+            }
             try { if (_onPress != null) _onPress(pos.x, pos.y); }
             catch (Exception ex) { Debug.LogError("[Touch] press listener error: " + ex.Message); }
 
@@ -88,7 +99,6 @@ namespace NiuMa
                 var cam = CameraFor(e.rt, canvas);
                 if (RectTransformUtility.RectangleContainsScreenPoint(e.rt, pos, cam))
                 {
-                    Debug.Log("[Touch] hit " + e.rt.name);
                     try { e.callback(); }
                     catch (Exception ex) { Debug.LogError("[Touch] callback error: " + ex.Message); }
                     return;
