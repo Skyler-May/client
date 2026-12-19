@@ -33,6 +33,7 @@
     <AssetBundle>prefabs/niuniu100.ab</AssetBundle>
     <AssetBundle>prefabs/niuniu100_genres.ab</AssetBundle>
     <AssetBundle>prefabs/pokers.ab</AssetBundle>
+        <AssetBundle>cardshared.ab</AssetBundle>
     <AssetBundle>sounds/niuniu100.ab</AssetBundle>
   </Game>
   <Game Name="BiJi">
@@ -48,6 +49,7 @@
     <AssetBundle>images/game.ab</AssetBundle>
     <AssetBundle>prefabs/biji.ab</AssetBundle>
     <AssetBundle>prefabs/pokers.ab</AssetBundle>
+        <AssetBundle>cardshared.ab</AssetBundle>
     <AssetBundle>prefabs/emojis.ab</AssetBundle>
     <AssetBundle>sounds/biji.ab</AssetBundle>
   </Game>
