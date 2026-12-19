@@ -481,8 +481,29 @@ function _module:ClearHand()
     end
 end
 
+--- 手牌排序：从大到小（大王、小王、2、A、K…3），同点数按黑桃>红桃>梅花>方块
+local function cardSortKey(card)
+    local point, suit = 0, 0;
+    if (type(card) == "table") then
+        point = tonumber(card.point) or 0;
+        suit = tonumber(card.suit) or 0;
+    else
+        local id = tonumber(card) or 0;
+        point = math.floor(id / 256) % 256;
+        suit = id % 256;
+    end
+    local rank = point;
+    if (point == 1) then rank = 14;              -- A
+    elseif (point == 2) then rank = 15;          -- 2
+    elseif (point == 14) then rank = 15 + ((suit == 6) and 2 or 1); end  -- 小王/大王
+    return rank * 10 + suit;
+end
+
 function _module:RenderHand(cards)
-    self._hand = cards or {};
+    local sorted = {};
+    for _, c in ipairs(cards or {}) do sorted[#sorted + 1] = c; end
+    table.sort(sorted, function(a, b) return cardSortKey(a) > cardSortKey(b); end);
+    self._hand = sorted;
     self._selected = {};
     if (self._handParent == nil or self._cardTemplate == nil) then
         return;
@@ -508,7 +529,7 @@ function _module:RenderHand(cards)
             rt.anchorMax = CS.UnityEngine.Vector2(0.5, 0);
             rt.pivot = CS.UnityEngine.Vector2(0.5, 0);
             local total = #self._hand;
-            local step = 70;
+            local step = 86;
             local x = (i - (total + 1) / 2) * step;
             self._cardBase = self._cardBase or {};
             self._cardBase[i] = { x = x, y = 6 };
@@ -537,7 +558,7 @@ function _module:ToggleSelect(index, go)
     end
     local rt = go:GetComponent(typeof(CS.UnityEngine.RectTransform));
     if (rt ~= nil) then
-        rt.anchoredPosition = CS.UnityEngine.Vector2(base.x, base.y + (picked and 22 or 0));
+        rt.anchoredPosition = CS.UnityEngine.Vector2(base.x, base.y + (picked and 28 or 0));
     end
 end
 

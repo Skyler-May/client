@@ -20,10 +20,10 @@ end
 --- 建手牌容器 + 牌模板（PSD 里没有动态手牌，只能运行时建）
 function M.BuildHand(rootGo, font)
     local hand = NewNode(rootGo, "Hand");
-    SetRect(hand, 0, -236, 1180, 160);
+    SetRect(hand, 0, -236, 1500, 260);
 
     local tpl = NewNode(hand, "CardTemplate");
-    SetRect(tpl, 0, 0, 96, 132);
+    SetRect(tpl, 0, 0, 172, 250);
     local bg = tpl:AddComponent(typeof(CS.UnityEngine.UI.Image));
     bg.color = CS.UnityEngine.Color(1, 1, 1, 1);
     bg.raycastTarget = false;

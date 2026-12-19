@@ -50,22 +50,22 @@ function M.Create(rootGo, cardTemplate, font)
 
     -- 底牌区（牌桌上方）
     self.bottomRow = NewNode(self.root, "BottomCards");
-    SetRect(self.bottomRow, 0, 366, 320, 96);
+    SetRect(self.bottomRow, 0, 366, 340, 140);
     self.bottomCards = {};
     for i = 1, 3 do
         local slot = NewNode(self.bottomRow, "Bottom" .. i);
-        SetRect(slot, (i - 2) * 86, 0, 60, 82);
+        SetRect(slot, (i - 2) * 104, 0, 92, 130);
         self.bottomCards[i] = slot;
     end
     self.bottomLabel = AddText(self.root, "BottomLabel", "底牌", 24, COLOR_DIM, font);
-    SetRect(self.bottomLabel, -210, 366, 100, 32);
+    SetRect(self.bottomLabel, -250, 372, 100, 32);
 
     -- 桌面出牌区
     self.playedRow = NewNode(self.root, "PlayedCards");
-    SetRect(self.playedRow, 0, 46, 620, 96);
+    SetRect(self.playedRow, 0, 70, 760, 150);
     self.playedCards = {};
     self.playedLabel = AddText(self.root, "PlayedLabel", "", 24, COLOR_WHITE, font);
-    SetRect(self.playedLabel, 0, 96, 480, 32);
+    SetRect(self.playedLabel, 0, 162, 500, 32);
 
     -- 各家剩余牌数
     self.countsLabel = AddText(self.root, "SeatCounts", "", 22, COLOR_DIM, font);
@@ -118,9 +118,9 @@ function M:ShowBottom(cards)
     self.bottomLabel:SetActive(true);
     self:ClearChildren(self.bottomRow);
     for i = 1, 3 do
-        local go = self:MakeCard(self.bottomRow.transform, (cards ~= nil and cards[i]) or 0, 60, 82);
+        local go = self:MakeCard(self.bottomRow.transform, (cards ~= nil and cards[i]) or 0, 92, 130);
         local rt = go:GetComponent(typeof(CS.UnityEngine.RectTransform));
-        rt.anchoredPosition = CS.UnityEngine.Vector2((i - 2) * 86, 0);
+        rt.anchoredPosition = CS.UnityEngine.Vector2((i - 2) * 104, 0);
     end
 end
 
@@ -137,9 +137,9 @@ function M:ShowPlayed(seat, cards, passed)
         return;
     end
     CS.NiuMa.LuaUGUI.SetText(self.playedLabel, "座位 " .. tostring(seat) .. " 出牌");
-    local step = 46;
+    local step = 104;
     for i, cardId in ipairs(cards) do
-        local go = self:MakeCard(self.playedRow.transform, cardId, 54, 74);
+        local go = self:MakeCard(self.playedRow.transform, cardId, 92, 130);
         local rt = go:GetComponent(typeof(CS.UnityEngine.RectTransform));
         rt.anchoredPosition = CS.UnityEngine.Vector2((i - (n + 1) / 2) * step, 0);
     end
