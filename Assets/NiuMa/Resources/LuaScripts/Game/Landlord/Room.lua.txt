@@ -93,9 +93,8 @@ function _module:MoveCountdown(seat)
 end
 
 --- 房间自适应：PSD 是固定 1672x941（16:9），手机 20:9 时会被裁切且背景铺不满。
---- 这里把根节点铺满父画布，内容按屏高缩放、横向铺开，贴边元素改锚点贴边。
-local DESIGN_W, DESIGN_H = 1672, 941;
-
+--- 根节点铺满父画布，内容按屏高缩放、横向铺开，贴边元素改锚点贴边。
+--- 新导出把 玩家/打牌进行中/聊天弹窗/游戏结束弹窗 放在根节点下，运行时统一挂回「房间」。
 function _module:ApplyResponsive(obj, root)
     local myRt = obj:GetComponent(typeof(CS.UnityEngine.RectTransform));
     local parentTf = obj.transform.parent;
@@ -109,13 +108,21 @@ function _module:ApplyResponsive(obj, root)
     if (pw <= 0 or ph <= 0) then return; end
     local roomTf = root:Find("房间");
     if (roomTf == nil) then return; end
+    -- 根节点下的兄弟层统一挂到「房间」下，跟着一起缩放/贴边
+    for _, name in ipairs({ "玩家", "打牌进行中", "聊天弹窗", "游戏结束弹窗" }) do
+        local tr = root:Find(name);
+        if (tr ~= nil) then tr:SetParent(roomTf, false); end
+    end
     local roomRt = roomTf:GetComponent(typeof(CS.UnityEngine.RectTransform));
-    local s = ph / DESIGN_H;
-    if (pw / DESIGN_W < s) then s = pw / DESIGN_W; end
+    local designW, designH = roomRt.rect.width, roomRt.rect.height;   -- 新导出约 1688 x 946
+    if (designW <= 0 or designH <= 0) then designW, designH = 1672, 941; end
+    local half = designW / 2;
+    local s = ph / designH;
+    if (pw / designW < s) then s = pw / designW; end
     roomRt.anchorMin = CS.UnityEngine.Vector2(0.5, 0.5);
     roomRt.anchorMax = CS.UnityEngine.Vector2(0.5, 0.5);
     roomRt.pivot = CS.UnityEngine.Vector2(0.5, 0.5);
-    roomRt.sizeDelta = CS.UnityEngine.Vector2(pw / s, DESIGN_H);
+    roomRt.sizeDelta = CS.UnityEngine.Vector2(pw / s, designH);
     roomRt.anchoredPosition = CS.UnityEngine.Vector2(0, 0);
     roomRt.localScale = CS.UnityEngine.Vector3(s, s, 1);
 
@@ -140,14 +147,14 @@ function _module:ApplyResponsive(obj, root)
         rt.sizeDelta = CS.UnityEngine.Vector2(0, h);
         rt.anchoredPosition = CS.UnityEngine.Vector2(0, y);
     end
-    local function pinLeft(path, half, x, y)
+    local function pinLeft(path, x, y)
         local rt = rtOf(path);
         if (rt == nil) then return; end
         rt.anchorMin = CS.UnityEngine.Vector2(0, 0.5);
         rt.anchorMax = CS.UnityEngine.Vector2(0, 0.5);
         rt.anchoredPosition = CS.UnityEngine.Vector2(x + half, y);
     end
-    local function pinRight(path, half, x, y)
+    local function pinRight(path, x, y)
         local rt = rtOf(path);
         if (rt == nil) then return; end
         rt.anchorMin = CS.UnityEngine.Vector2(1, 0.5);
@@ -160,28 +167,28 @@ function _module:ApplyResponsive(obj, root)
     stretchX("房间/底部功能栏", -421.5, 103);
     stretchFull("房间/游戏结束弹窗");
     stretchFull("房间/游戏结束弹窗/遮罩层");
-    -- 顶部栏铺满 + 按钮贴边
-    stretchX("房间/顶部", 2, 942);
-    pinLeft("房间/顶部/返回底框按钮", 837, -772, 423);
-    pinLeft("房间/顶部/返回图标", 837, -772, 421);
-    pinRight("房间/顶部/换桌器", 837, 592, 412.5);
-    pinRight("房间/顶部/托管器", 837, 684, 412.5);
-    pinRight("房间/顶部/设置底框按钮", 837, 774, 421);
-    pinRight("房间/顶部/设置图标", 837, 773, 422);
-    -- 玩家层铺满 + 三个玩家贴边
-    stretchX("房间/玩家", -125, 668);
-    -- 玩家层级里的坐标是相对 玩家 组（组中心 x=-9）的，换算成相对屏幕边缘的边距
-    pinLeft("房间/玩家/玩家_左", 836, -691, 290.5);
-    pinLeft("房间/玩家/玩家_自己", 836, -710, -294);
-    pinRight("房间/玩家/玩家_右_地主", 836, 682, 293.5);
-    -- PSD 里左右玩家默认是隐藏的（设计稿被结算弹窗盖住），运行时打开
-    for _, path in ipairs({ "房间/玩家/玩家_左", "房间/玩家/玩家_右_地主" }) do
+    -- 顶部按钮贴边（新导出已拆成独立节点，不再有“顶部”组）
+    pinLeft("房间/返回按钮", -742, 415);
+    pinRight("房间/设置按钮", 746, 419);
+    pinRight("房间/换桌器", 554, 414.5);
+    pinRight("房间/托管器", 637, 416.5);
+    -- 玩家层铺满 + 三个玩家贴边（坐标已换算为相对屏幕边缘的边距）
+    stretchX("房间/玩家", -92.5, 726);
+    pinLeft("房间/玩家/玩家_左", -726, 201);
+    pinLeft("房间/玩家/玩家_自己", -498.5, -302);
+    pinRight("房间/玩家/玩家_右_地主", 711, 201);
+    -- 聊天 / 倍率贴右
+    pinRight("房间/聊天弹窗", 631, -160.5);
+    pinRight("房间/倍率", 544, -423);
+
+    -- PSD 里默认隐藏、运行时需要显示的节点
+    for _, path in ipairs({ "房间/开始按钮/文字_开始游戏", "房间/托管器/文字_托管",
+                             "房间/牌卓/模式_unity需要处理各个房间的变量",
+                             "房间/打牌进行中/按钮与文本", "房间/打牌进行中/地主标识",
+                             "房间/玩家/玩家_左", "房间/玩家/玩家_右_地主" }) do
         local tr = root:Find(path);
         if (tr ~= nil) then tr.gameObject:SetActive(true); end
     end
-    -- 聊天 / 倍率贴右
-    pinRight("房间/聊天", 836, 631, -159);
-    pinRight("房间/倍率", 836, 566, -422);
     print("[LL] 自适应: parent=" .. tostring(math.floor(pw)) .. "x" .. tostring(math.floor(ph))
         .. " scale=" .. string.format("%.3f", s) .. " contentW=" .. tostring(math.floor(pw / s)));
 end
@@ -226,11 +233,11 @@ function _module:Awake()
         self._handParent, self._cardTemplate = RoomArt.BuildHand(content, self._font);
     end
     -- ===== 新版 PSD 导出的中文层级（Room/房间/...）=====
-    self._uiMode = FindPath(root, "房间/模式_unity需要处理各个房间的变量");
+    self._uiMode = FindPath(root, "房间/牌卓/模式_unity需要处理各个房间的变量");
 
-    self._grpReady = FindPath(root, "房间/开始游戏");
-    self._btnReadyBg = FindPath(root, "房间/开始游戏/房间开始游戏按钮底框");
-    self._btnReadyText = FindPath(root, "房间/开始游戏/文字_开始游戏");
+    self._grpReady = FindPath(root, "房间/开始按钮");
+    self._btnReadyBg = FindPath(root, "房间/开始按钮/房间开始游戏按钮底框");
+    self._btnReadyText = FindPath(root, "房间/开始按钮/文字_开始游戏");
 
     local BTN = "房间/打牌进行中/按钮与文本/";
     self._btnPlayBg = FindPath(root, BTN .. "出牌_按钮");
@@ -254,9 +261,7 @@ function _module:Awake()
     self._badgeSelf = FindPath(root, "房间/打牌进行中/地主标识/玩家当地主徽章");
     self._badgeOther = FindPath(root, "房间/打牌进行中/地主标识/地主牌徽章");
 
-    -- 示例层 / 反馈层隐藏
-    self._grpPlayedExample = FindPath(root, "房间/打牌进行中/出牌区域");
-    if (self._grpPlayedExample ~= nil) then self._grpPlayedExample.gameObject:SetActive(false); end
+    -- 示例层（出牌区域）已从 prefab 删除；反馈层先隐藏
     self._grpFeedback = FindPath(root, "房间/打牌进行中/ui反馈效果");
     if (self._grpFeedback ~= nil) then self._grpFeedback.gameObject:SetActive(false); end
 
@@ -268,13 +273,12 @@ function _module:Awake()
     self._btnContinueText = FindPath(root, "房间/游戏结束弹窗/继续游戏");
     if (self._grpOver ~= nil) then self._grpOver.gameObject:SetActive(false); end
 
-    -- 顶部按钮 / 记牌器购买弹窗（功能未做，先隐藏整组）
-    local TOP = "房间/顶部/";
-    self._btnBackBg = FindPath(root, TOP .. "返回底框按钮");
-    self._btnBackIcon = FindPath(root, TOP .. "返回图标");
-    self._btnSettingBg = FindPath(root, TOP .. "设置底框按钮");
-    self._btnSettingIcon = FindPath(root, TOP .. "设置图标");
-    self._grpCardRecorder = FindPath(root, TOP .. "记牌器");
+    -- 顶部按钮（新导出拆成独立节点）/ 记牌器整组（功能未做，先隐藏）
+    self._btnBackBg = FindPath(root, "房间/返回按钮/返回底框按钮");
+    self._btnBackIcon = FindPath(root, "房间/返回按钮/返回图标");
+    self._btnSettingBg = FindPath(root, "房间/设置按钮/设置底框按钮");
+    self._btnSettingIcon = FindPath(root, "房间/设置按钮/设置图标");
+    self._grpCardRecorder = FindPath(root, "房间/记牌器");
     if (self._grpCardRecorder ~= nil) then self._grpCardRecorder.gameObject:SetActive(false); end
 
     -- 初始状态：隐藏倒计时、地主标识
@@ -307,13 +311,13 @@ function _module:Awake()
     pc(self._btnContinueBg, self.OnContinueClick);
     pc(self._btnContinueText, self.OnContinueClick);
 
-    pc(FindPath(root, TOP .. "换桌器/图标"), unavailable("换桌未开放"));
-    pc(FindPath(root, TOP .. "换桌器/换桌"), unavailable("换桌未开放"));
-    pc(FindPath(root, TOP .. "托管器/托管图标"), unavailable("托管未开放"));
-    pc(FindPath(root, TOP .. "托管器/文字_托管"), unavailable("托管未开放"));
-    pc(FindPath(root, "房间/聊天/底框"), self.ToggleChat);
-    pc(FindPath(root, "房间/聊天/文字_聊天"), self.ToggleChat);
-    pc(FindPath(root, "房间/聊天/图标"), self.ToggleChat);
+    pc(FindPath(root, "房间/换桌器/图标"), unavailable("换桌未开放"));
+    pc(FindPath(root, "房间/换桌器/换桌"), unavailable("换桌未开放"));
+    pc(FindPath(root, "房间/托管器/托管图标"), unavailable("托管未开放"));
+    pc(FindPath(root, "房间/托管器/文字_托管"), unavailable("托管未开放"));
+    pc(FindPath(root, "房间/聊天弹窗/聊天按钮/按钮"), self.ToggleChat);
+    pc(FindPath(root, "房间/聊天弹窗/聊天按钮/文字_聊天"), self.ToggleChat);
+    pc(FindPath(root, "房间/聊天弹窗/聊天按钮/图标"), self.ToggleChat);
 
     -- 牌桌显示层：底牌 / 出牌区 / 剩余牌数（PSD 里没有这几样动态内容）
     if (self._font ~= nil) then
@@ -323,19 +327,19 @@ function _module:Awake()
         print("[LL] 找不到字体，牌桌显示层未创建");
     end
 
-    -- 聊天：PSD 里展开的聊天面板默认收起，点「聊天」展开/收起
-    self._chatParts = {};
-    for _, n in ipairs({ "聊天区域-滚动", "内容按钮", "表情按钮", "表情按钮图标-unity直接复用",
-                         "发音文字图标-unity直接复用", "内容按钮未选中", "表情按钮未选中" }) do
-        local g = FindPath(root, "房间/聊天/" .. n);
-        if (g ~= nil) then
-            self._chatParts[n] = g;
-            g.gameObject:SetActive(false);
-        end
-    end
+    -- 聊天：消息框默认收起，点「聊天」按钮展开/收起；内容/表情两个页签可切换
+    self._chatBox = FindPath(root, "房间/聊天弹窗/消息框");
+    if (self._chatBox ~= nil) then self._chatBox.gameObject:SetActive(false); end
+    self._chatTabContent = FindPath(root, "房间/聊天弹窗/消息框/内容按钮选中状态");
+    self._chatTabContentOff = FindPath(root, "房间/聊天弹窗/消息框/内容按钮未选中");
+    self._chatTabEmoji = FindPath(root, "房间/聊天弹窗/消息框/表情按钮选中状态");
+    self._chatTabEmojiOff = FindPath(root, "房间/聊天弹窗/消息框/表情按钮未选中");
     self._chatOpen = false;
-    pc(self._chatParts["内容按钮"], unavailable("聊天功能待实现"));
-    pc(self._chatParts["表情按钮"], unavailable("聊天功能待实现"));
+    pc(self._chatTabContent, self.SelectChatContent);
+    pc(self._chatTabContentOff, self.SelectChatContent);
+    pc(self._chatTabEmoji, self.SelectChatEmoji);
+    pc(self._chatTabEmojiOff, self.SelectChatEmoji);
+    self:SelectChatContent();
 
     self:EnableButtons(false);
     self:ShowReady(true);
@@ -346,16 +350,30 @@ function _module:Awake()
         .. " 结算=" .. tostring(self._grpOver ~= nil));
 end
 
---- 聊天面板展开/收起（PSD 里的聊天区域 + 页签按钮）
+--- 聊天面板展开/收起（消息框一个节点）
 function _module:ToggleChat()
     local open = not self._chatOpen;
     self._chatOpen = open;
-    for n, g in pairs(self._chatParts or {}) do
-        local show = open;
-        if (n == "内容按钮未选中" or n == "表情按钮未选中") then show = false; end
-        g.gameObject:SetActive(show);
-    end
+    if (self._chatBox ~= nil) then self._chatBox.gameObject:SetActive(open); end
     print("[LL] 聊天 " .. (open and "展开" or "收起"));
+end
+
+--- 聊天页签：内容 / 表情
+local function setChatTab(contentOn)
+    local m = _module;
+    if (m._chatTabContent ~= nil) then m._chatTabContent.gameObject:SetActive(contentOn); end
+    if (m._chatTabContentOff ~= nil) then m._chatTabContentOff.gameObject:SetActive(not contentOn); end
+    if (m._chatTabEmoji ~= nil) then m._chatTabEmoji.gameObject:SetActive(not contentOn); end
+    if (m._chatTabEmojiOff ~= nil) then m._chatTabEmojiOff.gameObject:SetActive(contentOn); end
+end
+
+function _module:SelectChatContent()
+    setChatTab(true);
+end
+
+function _module:SelectChatEmoji()
+    setChatTab(false);
+    _module:SetInfo("聊天功能待实现");
 end
 
 --- 准备按钮显隐（整个「开始游戏」组）
