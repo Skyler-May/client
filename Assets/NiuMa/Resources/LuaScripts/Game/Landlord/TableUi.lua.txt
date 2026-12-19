@@ -47,6 +47,8 @@ function M.Create(rootGo, cardTemplate, font)
     self.root = rootGo.transform;
     self.cardTpl = cardTemplate;
     self.font = font;
+    -- 新版模板牌面是 1000x1450 的预制体，用时按 w/1000 缩放；旧模板用 sizeDelta
+    self.isTemplateCard = (cardTemplate ~= nil and cardTemplate.transform:Find("点数") ~= nil);
 
     -- 底牌区（牌桌上方）
     self.bottomRow = NewNode(self.root, "BottomCards");
@@ -88,7 +90,13 @@ function M:MakeCard(parent, cardId, w, h)
             rt.anchorMin = CS.UnityEngine.Vector2(0.5, 0.5);
             rt.anchorMax = CS.UnityEngine.Vector2(0.5, 0.5);
             rt.pivot = CS.UnityEngine.Vector2(0.5, 0.5);
-            rt.sizeDelta = CS.UnityEngine.Vector2(w, h);
+            if (self.isTemplateCard) then
+                local s = w / 1000;
+                rt.sizeDelta = CS.UnityEngine.Vector2(1000, 1450);
+                rt.localScale = CS.UnityEngine.Vector3(s, s, 1);
+            else
+                rt.sizeDelta = CS.UnityEngine.Vector2(w, h);
+            end
         end
         return go;
     end
