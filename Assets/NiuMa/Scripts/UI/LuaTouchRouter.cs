@@ -8,6 +8,10 @@
 //   · 命中就回调 Lua 注册的委托
 // 这样与 EventSystem、GraphicRaycaster、Canvas 事件相机都无关。
 //
+// 选牌支持：
+//   · 按下开始触发一次（点击）
+//   · 按住滑动经过新的可点区域时触发一次（滑动选多张牌，不会同帧重复触发）
+//
 // Lua 用法：
 //   local router = CS.NiuMa.LuaTouchRouter.Install(rootGameObject)
 //   router:Add(btnGameObject, function() ... end)
@@ -31,6 +35,7 @@ namespace NiuMa
 
         private readonly List<Entry> _entries = new List<Entry>();
         private Action<float, float> _onPress;
+        private Entry _lastHit;
 
         /// <summary>给 root 挂一个路由组件（重复调用返回同一个）</summary>
         public static LuaTouchRouter Install(GameObject root)
@@ -54,6 +59,7 @@ namespace NiuMa
         public void Clear()
         {
             _entries.Clear();
+            _lastHit = null;
         }
 
         /// <summary>注册“任意按下”回调（屏上诊断用：能把点击坐标显示出来）</summary>
@@ -69,28 +75,9 @@ namespace NiuMa
             return canvas.worldCamera;
         }
 
-        private void Update()
+        /// <summary>后注册的优先级高（后创建的界面在上面）</summary>
+        private Entry FindHit(Vector2 pos)
         {
-            if (_entries.Count == 0) return;
-
-            // 只在“按下开始”那一帧触发一次：
-            // 原来只要有触摸按住就会每帧触发，选牌会以帧率反复上下切换（长按疯狂跳动）。
-            Vector2 pos;
-            if (Input.touchCount > 0)
-            {
-                Touch touch = Input.GetTouch(0);
-                if (touch.phase != TouchPhase.Began) return;
-                pos = touch.position;
-            }
-            else
-            {
-                if (!Input.GetMouseButtonDown(0)) return;
-                pos = (Vector2)Input.mousePosition;
-            }
-            try { if (_onPress != null) _onPress(pos.x, pos.y); }
-            catch (Exception ex) { Debug.LogError("[Touch] press listener error: " + ex.Message); }
-
-            // 后注册的优先级高（后创建的界面在上面）
             for (int i = _entries.Count - 1; i >= 0; i--)
             {
                 var e = _entries[i];
@@ -98,11 +85,66 @@ namespace NiuMa
                 var canvas = e.rt.GetComponentInParent<Canvas>();
                 var cam = CameraFor(e.rt, canvas);
                 if (RectTransformUtility.RectangleContainsScreenPoint(e.rt, pos, cam))
+                    return e;
+            }
+            return null;
+        }
+
+        private void Invoke(Entry e)
+        {
+            try { e.callback(); }
+            catch (Exception ex) { Debug.LogError("[Touch] callback error: " + ex.Message); }
+        }
+
+        private void Update()
+        {
+            if (_entries.Count == 0) return;
+
+            Vector2 pos;
+            bool justPressed;
+            bool pressed;
+            if (Input.touchCount > 0)
+            {
+                Touch touch = Input.GetTouch(0);
+                if (touch.phase == TouchPhase.Ended || touch.phase == TouchPhase.Canceled)
                 {
-                    try { e.callback(); }
-                    catch (Exception ex) { Debug.LogError("[Touch] callback error: " + ex.Message); }
+                    _lastHit = null;
                     return;
                 }
+                pos = touch.position;
+                justPressed = touch.phase == TouchPhase.Began;
+                pressed = true;
+            }
+            else
+            {
+                pos = (Vector2)Input.mousePosition;
+                justPressed = Input.GetMouseButtonDown(0);
+                pressed = Input.GetMouseButton(0);
+                if (!pressed)
+                {
+                    _lastHit = null;
+                    return;
+                }
+            }
+
+            Entry hit = FindHit(pos);
+
+            if (justPressed)
+            {
+                // 只在“按下开始”那一帧触发一次
+                _lastHit = hit;
+                try { if (_onPress != null) _onPress(pos.x, pos.y); }
+                catch (Exception ex) { Debug.LogError("[Touch] press listener error: " + ex.Message); }
+                if (hit != null) Invoke(hit);
+                return;
+            }
+
+            // 按住并滑动：只有进入一个新的可点区域才触发一次。
+            // 同一张牌在被按住期间不会重复触发（不再以帧率上下抖动），但滑过其他牌会依次选中。
+            if (hit != _lastHit)
+            {
+                if (hit != null) Invoke(hit);
+                _lastHit = hit;
             }
         }
     }
