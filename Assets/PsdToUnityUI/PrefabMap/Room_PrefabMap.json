@@ -1,0 +1,1412 @@
+﻿{
+    "prefabPath": "Assets/ArtSource/LandlordRoom/Export/Room.prefab",
+    "entries": [
+        {
+            "fileId": 7421974710806111448,
+            "layerId": 8,
+            "layerName": "房间",
+            "path": "Room/房间::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":0.0,\"anchoredPositionY\":-1.5,\"sizeDeltaX\":1688.0,\"sizeDeltaY\":946.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":true}}"
+        },
+        {
+            "fileId": 5842002473258291772,
+            "layerId": 136,
+            "layerName": "倍率",
+            "path": "Room/房间::0/倍率::7",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":566.0,\"anchoredPositionY\":-422.0,\"sizeDeltaX\":204.0,\"sizeDeltaY\":64.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":true}}"
+        },
+        {
+            "fileId": 1863110531626863274,
+            "layerId": 146,
+            "layerName": "0",
+            "path": "Room/房间::0/倍率::7/0::3",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":27.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":22.0,\"sizeDeltaY\":30.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"0\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":40,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 3821803220297347846,
+            "layerId": 145,
+            "layerName": "倍",
+            "path": "Room/房间::0/倍率::7/倍::2",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-68.5,\"anchoredPositionY\":1.0,\"sizeDeltaX\":37.0,\"sizeDeltaY\":38.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"倍\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":40,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 6105160606102764197,
+            "layerId": 141,
+            "layerName": "圆",
+            "path": "Room/房间::0/倍率::7/圆::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-69.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":64.0,\"sizeDeltaY\":64.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"fa628acbb60f92d4dac0d4481010f4f2\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 4676836123131645438,
+            "layerId": 139,
+            "layerName": "底框_半透明",
+            "path": "Room/房间::0/倍率::7/底框_半透明::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":0.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":204.0,\"sizeDeltaY\":64.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"e47f46bb5e539c040b477d057db78c47\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 4747565042033222910,
+            "layerId": 133,
+            "layerName": "底部功能栏",
+            "path": "Room/房间::0/底部功能栏::3",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":0.0,\"anchoredPositionY\":-421.5,\"sizeDeltaX\":1688.0,\"sizeDeltaY\":103.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"b9d878e43175cc649bf1899487f8973b\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 8141779530354992625,
+            "layerId": 70,
+            "layerName": "开始游戏",
+            "path": "Room/房间::0/开始游戏::11",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-0.5,\"anchoredPositionY\":-56.0,\"sizeDeltaX\":123.0,\"sizeDeltaY\":48.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":true}}"
+        },
+        {
+            "fileId": 6721800191314195292,
+            "layerId": 68,
+            "layerName": "房间开始游戏按钮底框",
+            "path": "Room/房间::0/开始游戏::11/房间开始游戏按钮底框::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":0.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":123.0,\"sizeDeltaY\":48.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"503a4975e133bf1459e2502d6d22bcb1\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 8854770425565252824,
+            "layerId": 69,
+            "layerName": "文字_开始游戏",
+            "path": "Room/房间::0/开始游戏::11/文字_开始游戏::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":0.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":91.0,\"sizeDeltaY\":22.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"开始游戏\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":23,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true},\"Shadow\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 7835773543086909538,
+            "layerId": 170,
+            "layerName": "打牌进行中",
+            "path": "Room/房间::0/打牌进行中::6",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-29.0,\"anchoredPositionY\":-125.5,\"sizeDeltaX\":1170.0,\"sizeDeltaY\":665.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":true}}"
+        },
+        {
+            "fileId": 8875476356507261526,
+            "layerId": 225,
+            "layerName": "ui反馈效果",
+            "path": "Room/房间::0/打牌进行中::6/ui反馈效果::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":18.0,\"anchoredPositionY\":294.5,\"sizeDeltaX\":1096.0,\"sizeDeltaY\":52.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":true}}"
+        },
+        {
+            "fileId": 3782000174649097519,
+            "layerId": 237,
+            "layerName": "不加倍",
+            "path": "Room/房间::0/打牌进行中::6/ui反馈效果::1/不加倍::6",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-470.0,\"anchoredPositionY\":2.0,\"sizeDeltaX\":156.0,\"sizeDeltaY\":48.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"不加倍\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":50,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true},\"TextGradient\":{\"enabled\":true},\"Outline\":{\"enabled\":true},\"Shadow\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 1521753980739285380,
+            "layerId": 230,
+            "layerName": "不叫",
+            "path": "Room/房间::0/打牌进行中::6/ui反馈效果::1/不叫::4",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-491.5,\"anchoredPositionY\":-1.5,\"sizeDeltaX\":107.0,\"sizeDeltaY\":47.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"不叫\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":50,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true},\"TextGradient\":{\"enabled\":true},\"Outline\":{\"enabled\":true},\"Shadow\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 7183126499835051190,
+            "layerId": 236,
+            "layerName": "不抢",
+            "path": "Room/房间::0/打牌进行中::6/ui反馈效果::1/不抢::5",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-496.0,\"anchoredPositionY\":-0.5,\"sizeDeltaX\":104.0,\"sizeDeltaY\":47.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"不抢\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":50,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true},\"TextGradient\":{\"enabled\":true},\"Outline\":{\"enabled\":true},\"Shadow\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 8666630978287035538,
+            "layerId": 234,
+            "layerName": "加倍",
+            "path": "Room/房间::0/打牌进行中::6/ui反馈效果::1/加倍::2",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":395.0,\"anchoredPositionY\":-1.0,\"sizeDeltaX\":112.0,\"sizeDeltaY\":48.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"加倍\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":50,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true},\"TextGradient\":{\"enabled\":true},\"Outline\":{\"enabled\":true},\"Shadow\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 4168762740473965095,
+            "layerId": 227,
+            "layerName": "叫地主",
+            "path": "Room/房间::0/打牌进行中::6/ui反馈效果::1/叫地主::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":422.0,\"anchoredPositionY\":-3.0,\"sizeDeltaX\":156.0,\"sizeDeltaY\":46.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"叫地主\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":50,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true},\"TextGradient\":{\"enabled\":true},\"Outline\":{\"enabled\":true},\"Shadow\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 5097722513283883503,
+            "layerId": 233,
+            "layerName": "抢地主",
+            "path": "Room/房间::0/打牌进行中::6/ui反馈效果::1/抢地主::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":420.0,\"anchoredPositionY\":0.5,\"sizeDeltaX\":160.0,\"sizeDeltaY\":47.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"抢地主\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":50,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true},\"TextGradient\":{\"enabled\":true},\"Outline\":{\"enabled\":true},\"Shadow\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 5521912903596383364,
+            "layerId": 235,
+            "layerName": "超级加倍",
+            "path": "Room/房间::0/打牌进行中::6/ui反馈效果::1/超级加倍::3",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":441.5,\"anchoredPositionY\":-1.0,\"sizeDeltaX\":213.0,\"sizeDeltaY\":48.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"超级加倍\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":50,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true},\"TextGradient\":{\"enabled\":true},\"Outline\":{\"enabled\":true},\"Shadow\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 7285044360412634265,
+            "layerId": 213,
+            "layerName": "倒计时",
+            "path": "Room/房间::0/打牌进行中::6/倒计时::2",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":16.0,\"anchoredPositionY\":19.5,\"sizeDeltaX\":100.0,\"sizeDeltaY\":104.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":true}}"
+        },
+        {
+            "fileId": 1501329987677327120,
+            "layerId": 175,
+            "layerName": "倒计时_8秒",
+            "path": "Room/房间::0/打牌进行中::6/倒计时::2/倒计时_8秒::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":0.0,\"anchoredPositionY\":-7.5,\"sizeDeltaX\":26.0,\"sizeDeltaY\":37.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"8\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":49,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 7893552568722488897,
+            "layerId": 174,
+            "layerName": "倒计时钟_图标",
+            "path": "Room/房间::0/打牌进行中::6/倒计时::2/倒计时钟_图标::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":0.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":100.0,\"sizeDeltaY\":104.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"c7735c843066e7745b4a57a60ef0f8cc\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 5953533637073439257,
+            "layerId": 215,
+            "layerName": "出牌区域",
+            "path": "Room/房间::0/打牌进行中::6/出牌区域::3",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":23.0,\"anchoredPositionY\":44.0,\"sizeDeltaX\":1124.0,\"sizeDeltaY\":577.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":true}}"
+        },
+        {
+            "fileId": 2394680203169756879,
+            "layerId": 266,
+            "layerName": "右上玩家出来",
+            "path": "Room/房间::0/打牌进行中::6/出牌区域::3/右上玩家出来::2",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":512.0,\"anchoredPositionY\":223.5,\"sizeDeltaX\":100.0,\"sizeDeltaY\":130.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"9c2da0705cf37a74fb306903fb4ea749\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":false},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 19108133005692274,
+            "layerId": 267,
+            "layerName": "左上玩家出牌",
+            "path": "Room/房间::0/打牌进行中::6/出牌区域::3/左上玩家出牌::3",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-512.0,\"anchoredPositionY\":220.0,\"sizeDeltaX\":100.0,\"sizeDeltaY\":131.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"9c2da0705cf37a74fb306903fb4ea749\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":false},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 3475756244140886304,
+            "layerId": 1041,
+            "layerName": "自己出牌",
+            "path": "Room/房间::0/打牌进行中::6/出牌区域::3/自己出牌::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":6.0,\"anchoredPositionY\":-7.0,\"sizeDeltaX\":100.0,\"sizeDeltaY\":131.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"9c2da0705cf37a74fb306903fb4ea749\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":false},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 8017341167893333091,
+            "layerId": 172,
+            "layerName": "自己-地主-发牌的位置",
+            "path": "Room/房间::0/打牌进行中::6/出牌区域::3/自己-地主-发牌的位置::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":3.0,\"anchoredPositionY\":-202.0,\"sizeDeltaX\":1000.0,\"sizeDeltaY\":173.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"1b6a85ed98635174e8511c8bb8d3f723\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":false},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 6319987430407595017,
+            "layerId": 126,
+            "layerName": "地主标识",
+            "path": "Room/房间::0/打牌进行中::6/地主标识::4",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-29.5,\"anchoredPositionY\":-202.0,\"sizeDeltaX\":1111.0,\"sizeDeltaY\":261.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":true}}"
+        },
+        {
+            "fileId": 5830964468821089271,
+            "layerId": 160,
+            "layerName": "地主牌徽章",
+            "path": "Room/房间::0/打牌进行中::6/地主标识::4/地主牌徽章::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":515.5,\"anchoredPositionY\":84.5,\"sizeDeltaX\":80.0,\"sizeDeltaY\":92.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"f687a69b526bc1d47b0b726d824dd9c4\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 93878784335575757,
+            "layerId": 131,
+            "layerName": "玩家当地主徽章",
+            "path": "Room/房间::0/打牌进行中::6/地主标识::4/玩家当地主徽章::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-535.5,\"anchoredPositionY\":-92.0,\"sizeDeltaX\":40.0,\"sizeDeltaY\":77.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"0d1da88fca2179f47b6376e912be7bb2\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 4783937574192467894,
+            "layerId": 211,
+            "layerName": "按钮与文本",
+            "path": "Room/房间::0/打牌进行中::6/按钮与文本::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":92.0,\"anchoredPositionY\":12.5,\"sizeDeltaX\":640.0,\"sizeDeltaY\":64.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":true}}"
+        },
+        {
+            "fileId": 8321664283130157652,
+            "layerId": 257,
+            "layerName": "不出",
+            "path": "Room/房间::0/打牌进行中::6/按钮与文本::0/不出::21",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-195.5,\"anchoredPositionY\":-1.5,\"sizeDeltaX\":67.0,\"sizeDeltaY\":33.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"不出\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":36,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 457879779693223745,
+            "layerId": 1131,
+            "layerName": "不出_按钮",
+            "path": "Room/房间::0/打牌进行中::6/按钮与文本::0/不出_按钮::20",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-197.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":124.0,\"sizeDeltaY\":64.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"893c976661f407b4f95f4769ab8ac764\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 8364506966029800154,
+            "layerId": 256,
+            "layerName": "不加倍",
+            "path": "Room/房间::0/打牌进行中::6/按钮与文本::0/不加倍::13",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":247.5,\"anchoredPositionY\":-1.5,\"sizeDeltaX\":105.0,\"sizeDeltaY\":35.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"不加倍\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":36,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 5838426663425574867,
+            "layerId": 1129,
+            "layerName": "不加倍_按钮",
+            "path": "Room/房间::0/打牌进行中::6/按钮与文本::0/不加倍_按钮::12",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":248.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":144.0,\"sizeDeltaY\":64.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"893c976661f407b4f95f4769ab8ac764\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 8911693622252036636,
+            "layerId": 183,
+            "layerName": "不叫",
+            "path": "Room/房间::0/打牌进行中::6/按钮与文本::0/不叫::3",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":46.5,\"anchoredPositionY\":-1.5,\"sizeDeltaX\":67.0,\"sizeDeltaY\":33.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"不叫\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":36,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 8671390164776321766,
+            "layerId": 240,
+            "layerName": "不叫_按钮",
+            "path": "Room/房间::0/打牌进行中::6/按钮与文本::0/不叫_按钮::2",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":46.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":124.0,\"sizeDeltaY\":64.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"893c976661f407b4f95f4769ab8ac764\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 4497838023867203734,
+            "layerId": 224,
+            "layerName": "不抢",
+            "path": "Room/房间::0/打牌进行中::6/按钮与文本::0/不抢::7",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":47.5,\"anchoredPositionY\":-0.5,\"sizeDeltaX\":69.0,\"sizeDeltaY\":33.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"不抢\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":36,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 1273617232549176510,
+            "layerId": 182,
+            "layerName": "不抢_按钮",
+            "path": "Room/房间::0/打牌进行中::6/按钮与文本::0/不抢_按钮::6",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":46.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":124.0,\"sizeDeltaY\":64.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"893c976661f407b4f95f4769ab8ac764\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 5975488142508419926,
+            "layerId": 241,
+            "layerName": "出牌",
+            "path": "Room/房间::0/打牌进行中::6/按钮与文本::0/出牌::19",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":178.0,\"anchoredPositionY\":-2.0,\"sizeDeltaX\":68.0,\"sizeDeltaY\":34.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"出牌\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":36,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 8105289009707917825,
+            "layerId": 1130,
+            "layerName": "出牌_按钮",
+            "path": "Room/房间::0/打牌进行中::6/按钮与文本::0/出牌_按钮::18",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":178.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":124.0,\"sizeDeltaY\":64.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"25cc37902065d0e40811097bdda88154\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 6557385108919454725,
+            "layerId": 258,
+            "layerName": "出牌提示",
+            "path": "Room/房间::0/打牌进行中::6/按钮与文本::0/出牌提示::17",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":47.0,\"anchoredPositionY\":-0.5,\"sizeDeltaX\":70.0,\"sizeDeltaY\":35.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"提示\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":36,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 3464292915358796132,
+            "layerId": 1133,
+            "layerName": "出牌提示_按钮",
+            "path": "Room/房间::0/打牌进行中::6/按钮与文本::0/出牌提示_按钮::16",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":46.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":124.0,\"sizeDeltaY\":64.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"893c976661f407b4f95f4769ab8ac764\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 1270646063816987025,
+            "layerId": 254,
+            "layerName": "加倍",
+            "path": "Room/房间::0/打牌进行中::6/按钮与文本::0/加倍::9",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-197.5,\"anchoredPositionY\":-0.5,\"sizeDeltaX\":69.0,\"sizeDeltaY\":35.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"加倍\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":36,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 4909478027376340847,
+            "layerId": 239,
+            "layerName": "加倍_按钮",
+            "path": "Room/房间::0/打牌进行中::6/按钮与文本::0/加倍_按钮::8",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-198.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":124.0,\"sizeDeltaY\":64.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"25cc37902065d0e40811097bdda88154\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 5940464356703266370,
+            "layerId": 179,
+            "layerName": "叫地主",
+            "path": "Room/房间::0/打牌进行中::6/按钮与文本::0/叫地主::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-229.5,\"anchoredPositionY\":-1.5,\"sizeDeltaX\":103.0,\"sizeDeltaY\":33.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"叫地主\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":36,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 1779924498282441785,
+            "layerId": 178,
+            "layerName": "叫地主_按钮",
+            "path": "Room/房间::0/打牌进行中::6/按钮与文本::0/叫地主_按钮::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-228.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":184.0,\"sizeDeltaY\":64.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"25cc37902065d0e40811097bdda88154\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 2204354425931877375,
+            "layerId": 223,
+            "layerName": "抢地主",
+            "path": "Room/房间::0/打牌进行中::6/按钮与文本::0/抢地主::5",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-228.5,\"anchoredPositionY\":-0.5,\"sizeDeltaX\":105.0,\"sizeDeltaY\":33.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"抢地主\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":36,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 4610051980357372094,
+            "layerId": 1127,
+            "layerName": "抢地主_按钮",
+            "path": "Room/房间::0/打牌进行中::6/按钮与文本::0/抢地主_按钮::4",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-227.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":184.0,\"sizeDeltaY\":64.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"25cc37902065d0e40811097bdda88154\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 8914248573175357364,
+            "layerId": 238,
+            "layerName": "明牌",
+            "path": "Room/房间::0/打牌进行中::6/按钮与文本::0/明牌::15",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-196.5,\"anchoredPositionY\":-2.0,\"sizeDeltaX\":69.0,\"sizeDeltaY\":34.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"明牌\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":36,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 716358790709468865,
+            "layerId": 1132,
+            "layerName": "明牌_按钮",
+            "path": "Room/房间::0/打牌进行中::6/按钮与文本::0/明牌_按钮::14",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-198.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":124.0,\"sizeDeltaY\":64.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"893c976661f407b4f95f4769ab8ac764\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 518816801902058046,
+            "layerId": 255,
+            "layerName": "超级加倍",
+            "path": "Room/房间::0/打牌进行中::6/按钮与文本::0/超级加倍::11",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":76.0,\"anchoredPositionY\":-0.5,\"sizeDeltaX\":142.0,\"sizeDeltaY\":35.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"超级加倍\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":36,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 6659733188744417642,
+            "layerId": 1128,
+            "layerName": "超级加倍_按钮",
+            "path": "Room/房间::0/打牌进行中::6/按钮与文本::0/超级加倍_按钮::10",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":76.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":184.0,\"sizeDeltaY\":64.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"25cc37902065d0e40811097bdda88154\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 2814749831638871471,
+            "layerId": 28,
+            "layerName": "模式_unity需要处理各个房间的变量",
+            "path": "Room/房间::0/模式_unity需要处理各个房间的变量::4",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":2.5,\"anchoredPositionY\":-12.5,\"sizeDeltaX\":225.0,\"sizeDeltaY\":29.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"经典初级场 底分1\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":30,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.0029299999587237837,\"colorG\":0.4725300073623657,\"colorB\":0.6951000094413757,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true},\"Shadow\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 5875629927038693575,
+            "layerId": 148,
+            "layerName": "欢乐 斗地主",
+            "path": "Room/房间::0/欢乐 斗地主::2",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-0.5,\"anchoredPositionY\":38.5,\"sizeDeltaX\":263.0,\"sizeDeltaY\":65.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"欢乐\\n斗地主\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":30,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.007840000092983246,\"colorG\":0.49118000268936159,\"colorB\":0.7107800245285034,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 1752550183398751742,
+            "layerId": 268,
+            "layerName": "游戏结束弹窗",
+            "path": "Room/房间::0/游戏结束弹窗::5",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":0.0,\"anchoredPositionY\":1.5,\"sizeDeltaX\":1674.0,\"sizeDeltaY\":943.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":true}}"
+        },
+        {
+            "fileId": 7926037892997677270,
+            "layerId": 795,
+            "layerName": "失败",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":0.0,\"anchoredPositionY\":39.0,\"sizeDeltaX\":1400.0,\"sizeDeltaY\":761.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":true}}"
+        },
+        {
+            "fileId": 3738181142569577723,
+            "layerId": 336,
+            "layerName": "失败",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败::4",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-15.0,\"anchoredPositionY\":258.0,\"sizeDeltaX\":328.0,\"sizeDeltaY\":135.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"失败\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":145,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true},\"TextGradient\":{\"enabled\":true},\"Shadow\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 2806109290780758185,
+            "layerId": 813,
+            "layerName": "失败战绩表格栏",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":8.5,\"anchoredPositionY\":-95.5,\"sizeDeltaX\":831.0,\"sizeDeltaY\":480.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":true}}"
+        },
+        {
+            "fileId": 101789198052525209,
+            "layerId": 824,
+            "layerName": "地主帽-失败",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/地主帽-失败::11",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-388.5,\"anchoredPositionY\":-44.5,\"sizeDeltaX\":50.0,\"sizeDeltaY\":39.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"d5614e6047bf4af4e8ae3d8c53608054\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 4997427073565097950,
+            "layerId": 829,
+            "layerName": "失败 - 分数量4140",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/失败 - 分数量4140::5",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":252.0,\"anchoredPositionY\":203.0,\"sizeDeltaX\":123.0,\"sizeDeltaY\":44.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"4140\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":60,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":0.27059999108314516,\"colorB\":0.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 4178919070120338671,
+            "layerId": 828,
+            "layerName": "失败 - 分符号",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/失败 - 分符号::4",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":141.0,\"anchoredPositionY\":204.0,\"sizeDeltaX\":43.0,\"sizeDeltaY\":10.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"-\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":80,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":0.27059999108314516,\"colorB\":0.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 8017750853797932274,
+            "layerId": 841,
+            "layerName": "头部",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/头部::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-15.5,\"anchoredPositionY\":36.0,\"sizeDeltaX\":612.0,\"sizeDeltaY\":38.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":true}}"
+        },
+        {
+            "fileId": 5793393833765165048,
+            "layerId": 839,
+            "layerName": "倍数",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/头部::0/倍数::2",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":79.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":78.0,\"sizeDeltaY\":38.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"倍数\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":40,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.09804999828338623,\"colorG\":0.09804999828338623,\"colorB\":0.4392099976539612,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 3769305442605792666,
+            "layerId": 838,
+            "layerName": "底分",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/头部::0/底分::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-87.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":78.0,\"sizeDeltaY\":38.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"底分\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":40,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.09804999828338623,\"colorG\":0.09804999828338623,\"colorB\":0.4392099976539612,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 6096181143782475886,
+            "layerId": 837,
+            "layerName": "昵称",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/头部::0/昵称::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-267.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":78.0,\"sizeDeltaY\":38.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"昵称\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":40,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.09804999828338623,\"colorG\":0.09804999828338623,\"colorB\":0.4392099976539612,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 4492795630097289655,
+            "layerId": 840,
+            "layerName": "金币",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/头部::0/金币::3",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":268.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":76.0,\"sizeDeltaY\":38.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"金币\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":40,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.09804999828338623,\"colorG\":0.09804999828338623,\"colorB\":0.4392099976539612,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 7563708804681827614,
+            "layerId": 853,
+            "layerName": "玩家右-农民 2",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/玩家右-农民 2::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-14.0,\"anchoredPositionY\":-223.5,\"sizeDeltaX\":603.0,\"sizeDeltaY\":31.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":true}}"
+        },
+        {
+            "fileId": 3869120092423412351,
+            "layerId": 850,
+            "layerName": "12",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/玩家右-农民 2::1/12::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-95.0,\"anchoredPositionY\":-1.5,\"sizeDeltaX\":31.0,\"sizeDeltaY\":26.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"12\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":35,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.5019500255584717,\"colorG\":0.5019500255584717,\"colorB\":0.5019500255584717,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 9192152493756501182,
+            "layerId": 852,
+            "layerName": "-1380",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/玩家右-农民 2::1/-1380::3",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":255.0,\"anchoredPositionY\":-2.0,\"sizeDeltaX\":93.0,\"sizeDeltaY\":27.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"-1380\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":35,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.5019500255584717,\"colorG\":0.5019500255584717,\"colorB\":0.5019500255584717,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 4743475748852902948,
+            "layerId": 851,
+            "layerName": "1920",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/玩家右-农民 2::1/1920::2",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":76.5,\"anchoredPositionY\":-2.5,\"sizeDeltaX\":72.0,\"sizeDeltaY\":26.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"1920\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":35,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.5019500255584717,\"colorG\":0.5019500255584717,\"colorB\":0.5019500255584717,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 2420986083986130396,
+            "layerId": 849,
+            "layerName": "田园",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/玩家右-农民 2::1/田园::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-268.5,\"anchoredPositionY\":0.0,\"sizeDeltaX\":66.0,\"sizeDeltaY\":31.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"田园\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":35,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.5019599795341492,\"colorG\":0.5019599795341492,\"colorB\":0.5019599795341492,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 5496834839717515279,
+            "layerId": 847,
+            "layerName": "玩家左-农民1",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/玩家左-农民1::2",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-32.0,\"anchoredPositionY\":-134.5,\"sizeDeltaX\":653.0,\"sizeDeltaY\":35.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":true}}"
+        },
+        {
+            "fileId": 2377539098519356859,
+            "layerId": 844,
+            "layerName": "12",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/玩家左-农民1::2/12::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-76.0,\"anchoredPositionY\":-3.5,\"sizeDeltaX\":31.0,\"sizeDeltaY\":26.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"12\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":35,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.5019500255584717,\"colorG\":0.5019500255584717,\"colorB\":0.5019500255584717,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 2757690165568495187,
+            "layerId": 846,
+            "layerName": "-2760",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/玩家左-农民1::2/-2760::3",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":277.0,\"anchoredPositionY\":-4.0,\"sizeDeltaX\":99.0,\"sizeDeltaY\":27.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"-2760\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":35,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.5019500255584717,\"colorG\":0.5019500255584717,\"colorB\":0.5019500255584717,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 8886185417275360097,
+            "layerId": 845,
+            "layerName": "3840",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/玩家左-农民1::2/3840::2",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":101.0,\"anchoredPositionY\":-3.5,\"sizeDeltaX\":79.0,\"sizeDeltaY\":26.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"3840\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":35,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.5019500255584717,\"colorG\":0.5019500255584717,\"colorB\":0.5019500255584717,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 8745144236390269845,
+            "layerId": 843,
+            "layerName": "春风得意",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/玩家左-农民1::2/春风得意::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-257.5,\"anchoredPositionY\":0.5,\"sizeDeltaX\":138.0,\"sizeDeltaY\":34.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"春风得意\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":35,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.5019599795341492,\"colorG\":0.5019599795341492,\"colorB\":0.5019599795341492,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 1344794058536230617,
+            "layerId": 825,
+            "layerName": "玩家昵称",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/玩家昵称::7",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-151.5,\"anchoredPositionY\":221.0,\"sizeDeltaX\":158.0,\"sizeDeltaY\":38.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"玩家昵称\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":40,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.5451099872589111,\"colorG\":0.22744999825954438,\"colorB\":0.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 6593946073381452878,
+            "layerId": 835,
+            "layerName": "玩家自己-地主",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/玩家自己-地主::3",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-24.5,\"anchoredPositionY\":-46.5,\"sizeDeltaX\":628.0,\"sizeDeltaY\":33.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":true}}"
+        },
+        {
+            "fileId": 5242776992254113957,
+            "layerId": 832,
+            "layerName": "12",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/玩家自己-地主::3/12::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-84.5,\"anchoredPositionY\":-2.5,\"sizeDeltaX\":31.0,\"sizeDeltaY\":26.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"12\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":35,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.0,\"colorG\":0.0,\"colorB\":0.5451099872589111,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 2282194829015478879,
+            "layerId": 834,
+            "layerName": "4140",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/玩家自己-地主::3/4140::3",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":278.0,\"anchoredPositionY\":-3.0,\"sizeDeltaX\":72.0,\"sizeDeltaY\":27.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"4140\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":35,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.0,\"colorG\":0.0,\"colorB\":0.5451099872589111,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 333175448334092788,
+            "layerId": 833,
+            "layerName": "5760",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/玩家自己-地主::3/5760::2",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":89.5,\"anchoredPositionY\":-2.5,\"sizeDeltaX\":77.0,\"sizeDeltaY\":26.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"5760\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":35,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.0,\"colorG\":0.0,\"colorB\":0.5451099872589111,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 4249566358977031371,
+            "layerId": 831,
+            "layerName": "小财主",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/玩家自己-地主::3/小财主::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-262.5,\"anchoredPositionY\":0.0,\"sizeDeltaX\":103.0,\"sizeDeltaY\":33.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"小财主\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":35,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.0,\"colorG\":0.0,\"colorB\":0.5451099872589111,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 7097709990410324163,
+            "layerId": 822,
+            "layerName": "破产",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/破产::10",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":365.0,\"anchoredPositionY\":-47.5,\"sizeDeltaX\":67.0,\"sizeDeltaY\":33.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"破产\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":35,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 4934492314445367978,
+            "layerId": 805,
+            "layerName": "破产徽章",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/破产徽章::9",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":364.0,\"anchoredPositionY\":-46.5,\"sizeDeltaX\":103.0,\"sizeDeltaY\":53.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"827aabc831b971d46a3c9222b125f570\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 5010237213910512683,
+            "layerId": 941,
+            "layerName": "继续游戏ok-玩家1",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/继续游戏ok-玩家1::12",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-390.5,\"anchoredPositionY\":-125.5,\"sizeDeltaX\":50.0,\"sizeDeltaY\":63.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"79b0d85a507eb8f4c9668bea10247991\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 189027119308320661,
+            "layerId": 942,
+            "layerName": "继续游戏ok-玩家2",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/继续游戏ok-玩家2::13",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-388.5,\"anchoredPositionY\":-208.5,\"sizeDeltaX\":50.0,\"sizeDeltaY\":63.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"79b0d85a507eb8f4c9668bea10247991\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 7278037712698666321,
+            "layerId": 827,
+            "layerName": "金币图标",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/金币图标::6",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-218.5,\"anchoredPositionY\":172.0,\"sizeDeltaX\":40.0,\"sizeDeltaY\":40.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"7ebaf7f67ceba8442901e16aa42950cf\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 1457258345149376111,
+            "layerId": 826,
+            "layerName": "金币数量 12.5 万",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败战绩表格栏::5/金币数量 12.5 万::8",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-134.5,\"anchoredPositionY\":171.5,\"sizeDeltaX\":120.0,\"sizeDeltaY\":35.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"12.5 万\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":40,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.5451099872589111,\"colorG\":0.22744999825954438,\"colorB\":0.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 4414498901812228554,
+            "layerId": 530,
+            "layerName": "失败背景",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败背景::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":0.0,\"anchoredPositionY\":-80.5,\"sizeDeltaX\":1400.0,\"sizeDeltaY\":600.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"be40c4380d2dc834cb8f949c26962855\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 8486079716433317332,
+            "layerId": 753,
+            "layerName": "失败顶部饰件",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/失败顶部饰件::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":2.5,\"anchoredPositionY\":262.0,\"sizeDeltaX\":301.0,\"sizeDeltaY\":237.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"bada4a0b3c1645f439a5ca49a4b327f2\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 8830878670128061923,
+            "layerId": 823,
+            "layerName": "用户头像框",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/用户头像框::2",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-313.0,\"anchoredPositionY\":106.0,\"sizeDeltaX\":122.0,\"sizeDeltaY\":123.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"718337aa5c571d649b53e138eb14c004\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 5001488371572980012,
+            "layerId": 818,
+            "layerName": "高亮区分输家",
+            "path": "Room/房间::0/游戏结束弹窗::5/失败::3/高亮区分输家::3",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":0.0,\"anchoredPositionY\":-142.5,\"sizeDeltaX\":1400.0,\"sizeDeltaY\":80.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"7cf1bc871a6898049b54fe1c36fb8336\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 2873570758181879287,
+            "layerId": 812,
+            "layerName": "继续游戏",
+            "path": "Room/房间::0/游戏结束弹窗::5/继续游戏::2",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":2.5,\"anchoredPositionY\":-386.5,\"sizeDeltaX\":137.0,\"sizeDeltaY\":34.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"继续游戏\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":35,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.5019500255584717,\"colorG\":0.0,\"colorB\":0.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 810072697363367423,
+            "layerId": 810,
+            "layerName": "继续游戏-按钮",
+            "path": "Room/房间::0/游戏结束弹窗::5/继续游戏-按钮::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":0.0,\"anchoredPositionY\":-387.0,\"sizeDeltaX\":184.0,\"sizeDeltaY\":63.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"de77dd8330063144789460058b9eff4b\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 2995987671427455570,
+            "layerId": 793,
+            "layerName": "胜利",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":0.0,\"anchoredPositionY\":39.0,\"sizeDeltaX\":1400.0,\"sizeDeltaY\":761.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":true}}"
+        },
+        {
+            "fileId": 2069629778488614928,
+            "layerId": 512,
+            "layerName": "胜利",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利::3",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-14.0,\"anchoredPositionY\":259.5,\"sizeDeltaX\":330.0,\"sizeDeltaY\":136.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"胜利\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":146,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true},\"TextGradient\":{\"enabled\":true},\"Shadow\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 8511178513385081057,
+            "layerId": 766,
+            "layerName": "胜利战绩表格栏",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":8.5,\"anchoredPositionY\":-87.5,\"sizeDeltaX\":833.0,\"sizeDeltaY\":512.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":true}}"
+        },
+        {
+            "fileId": 2641347603526481138,
+            "layerId": 806,
+            "layerName": "地主帽-胜利",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/地主帽-胜利::12",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-391.5,\"anchoredPositionY\":-46.5,\"sizeDeltaX\":50.0,\"sizeDeltaY\":39.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"d5614e6047bf4af4e8ae3d8c53608054\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 6384704972676750058,
+            "layerId": 773,
+            "layerName": "头部",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/头部::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-15.0,\"anchoredPositionY\":28.0,\"sizeDeltaX\":613.0,\"sizeDeltaY\":38.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":true}}"
+        },
+        {
+            "fileId": 5971728409472808403,
+            "layerId": 771,
+            "layerName": "倍数",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/头部::0/倍数::2",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":79.5,\"anchoredPositionY\":0.0,\"sizeDeltaX\":78.0,\"sizeDeltaY\":38.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"倍数\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":40,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.09804999828338623,\"colorG\":0.09804999828338623,\"colorB\":0.4392099976539612,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 8664499285094124262,
+            "layerId": 770,
+            "layerName": "底分",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/头部::0/底分::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-86.5,\"anchoredPositionY\":0.0,\"sizeDeltaX\":78.0,\"sizeDeltaY\":38.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"底分\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":40,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.09804999828338623,\"colorG\":0.09804999828338623,\"colorB\":0.4392099976539612,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 5215707385120239575,
+            "layerId": 769,
+            "layerName": "昵称",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/头部::0/昵称::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-267.5,\"anchoredPositionY\":0.0,\"sizeDeltaX\":78.0,\"sizeDeltaY\":38.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"昵称\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":40,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.09804999828338623,\"colorG\":0.09804999828338623,\"colorB\":0.4392099976539612,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 582682136859836494,
+            "layerId": 772,
+            "layerName": "金币",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/头部::0/金币::3",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":268.5,\"anchoredPositionY\":0.0,\"sizeDeltaX\":76.0,\"sizeDeltaY\":38.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"金币\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":40,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.09804999828338623,\"colorG\":0.09804999828338623,\"colorB\":0.4392099976539612,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 2792170487889069454,
+            "layerId": 803,
+            "layerName": "封顶",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/封顶::11",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":366.5,\"anchoredPositionY\":-53.5,\"sizeDeltaX\":68.0,\"sizeDeltaY\":33.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"封顶\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":35,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 2708873011700706563,
+            "layerId": 798,
+            "layerName": "封顶徽章",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/封顶徽章::10",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":365.0,\"anchoredPositionY\":-54.5,\"sizeDeltaX\":103.0,\"sizeDeltaY\":53.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"f12d6f92bf01ee64f98f4f2c06b20792\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 862525309233779326,
+            "layerId": 783,
+            "layerName": "玩家右-农民 2",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/玩家右-农民 2::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-13.5,\"anchoredPositionY\":-230.5,\"sizeDeltaX\":604.0,\"sizeDeltaY\":31.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":true}}"
+        },
+        {
+            "fileId": 4877804446172584882,
+            "layerId": 790,
+            "layerName": "12",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/玩家右-农民 2::1/12::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-94.5,\"anchoredPositionY\":-1.5,\"sizeDeltaX\":31.0,\"sizeDeltaY\":26.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"12\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":35,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.5019500255584717,\"colorG\":0.5019500255584717,\"colorB\":0.5019500255584717,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 7361634315710560474,
+            "layerId": 792,
+            "layerName": "-1380",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/玩家右-农民 2::1/-1380::3",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":255.5,\"anchoredPositionY\":-2.0,\"sizeDeltaX\":93.0,\"sizeDeltaY\":27.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"-1380\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":35,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.5019500255584717,\"colorG\":0.5019500255584717,\"colorB\":0.5019500255584717,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 5819954596568391863,
+            "layerId": 791,
+            "layerName": "1920",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/玩家右-农民 2::1/1920::2",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":77.0,\"anchoredPositionY\":-2.5,\"sizeDeltaX\":72.0,\"sizeDeltaY\":26.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"1920\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":35,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.5019500255584717,\"colorG\":0.5019500255584717,\"colorB\":0.5019500255584717,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 6718699312624410262,
+            "layerId": 789,
+            "layerName": "田园",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/玩家右-农民 2::1/田园::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-269.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":66.0,\"sizeDeltaY\":31.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"田园\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":35,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.5019599795341492,\"colorG\":0.5019599795341492,\"colorB\":0.5019599795341492,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 4834924288453126808,
+            "layerId": 781,
+            "layerName": "玩家左-农民1",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/玩家左-农民1::2",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-31.0,\"anchoredPositionY\":-142.5,\"sizeDeltaX\":653.0,\"sizeDeltaY\":35.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":true}}"
+        },
+        {
+            "fileId": 9154041980224589762,
+            "layerId": 786,
+            "layerName": "12",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/玩家左-农民1::2/12::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-78.0,\"anchoredPositionY\":-3.5,\"sizeDeltaX\":31.0,\"sizeDeltaY\":26.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"12\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":35,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.5019500255584717,\"colorG\":0.5019500255584717,\"colorB\":0.5019500255584717,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 1721721906716069208,
+            "layerId": 788,
+            "layerName": "-2760",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/玩家左-农民1::2/-2760::3",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":277.0,\"anchoredPositionY\":-4.0,\"sizeDeltaX\":99.0,\"sizeDeltaY\":27.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"-2760\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":35,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.5019500255584717,\"colorG\":0.5019500255584717,\"colorB\":0.5019500255584717,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 4815940590457312995,
+            "layerId": 787,
+            "layerName": "3840",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/玩家左-农民1::2/3840::2",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":100.0,\"anchoredPositionY\":-3.5,\"sizeDeltaX\":79.0,\"sizeDeltaY\":26.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"3840\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":35,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.5019500255584717,\"colorG\":0.5019500255584717,\"colorB\":0.5019500255584717,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 6664181038058528933,
+            "layerId": 785,
+            "layerName": "春风得意",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/玩家左-农民1::2/春风得意::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-257.5,\"anchoredPositionY\":0.5,\"sizeDeltaX\":138.0,\"sizeDeltaY\":34.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"春风得意\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":35,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.5019599795341492,\"colorG\":0.5019599795341492,\"colorB\":0.5019599795341492,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 7282658651421598241,
+            "layerId": 756,
+            "layerName": "玩家昵称",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/玩家昵称::7",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-151.5,\"anchoredPositionY\":214.0,\"sizeDeltaX\":158.0,\"sizeDeltaY\":38.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"玩家昵称\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":40,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.5451099872589111,\"colorG\":0.22744999825954438,\"colorB\":0.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 5795958469657775979,
+            "layerId": 775,
+            "layerName": "玩家自己-地主",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/玩家自己-地主::3",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-24.5,\"anchoredPositionY\":-54.5,\"sizeDeltaX\":628.0,\"sizeDeltaY\":33.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":true}}"
+        },
+        {
+            "fileId": 7825272354775609683,
+            "layerId": 778,
+            "layerName": "12",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/玩家自己-地主::3/12::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-84.5,\"anchoredPositionY\":-2.5,\"sizeDeltaX\":31.0,\"sizeDeltaY\":26.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"12\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":35,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.8235200047492981,\"colorG\":0.4117699861526489,\"colorB\":0.11765000224113465,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 4011464612906443537,
+            "layerId": 780,
+            "layerName": "4140",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/玩家自己-地主::3/4140::3",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":278.0,\"anchoredPositionY\":-3.0,\"sizeDeltaX\":72.0,\"sizeDeltaY\":27.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"4140\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":35,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.8235200047492981,\"colorG\":0.4117699861526489,\"colorB\":0.11765000224113465,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 7656306736167592225,
+            "layerId": 779,
+            "layerName": "5760",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/玩家自己-地主::3/5760::2",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":89.5,\"anchoredPositionY\":-2.5,\"sizeDeltaX\":77.0,\"sizeDeltaY\":26.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"5760\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":35,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.8235200047492981,\"colorG\":0.4117699861526489,\"colorB\":0.11765000224113465,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 3681528036350807584,
+            "layerId": 777,
+            "layerName": "小财主",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/玩家自己-地主::3/小财主::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-262.5,\"anchoredPositionY\":0.0,\"sizeDeltaX\":103.0,\"sizeDeltaY\":33.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"小财主\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":35,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.8235200047492981,\"colorG\":0.4117699861526489,\"colorB\":0.11765000224113465,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 5671534232755264724,
+            "layerId": 755,
+            "layerName": "用户头像框",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/用户头像框::9",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-320.5,\"anchoredPositionY\":194.5,\"sizeDeltaX\":124.0,\"sizeDeltaY\":123.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"718337aa5c571d649b53e138eb14c004\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 7582455673268968156,
+            "layerId": 943,
+            "layerName": "继续游戏ok-玩家1",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/继续游戏ok-玩家1::13",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-391.5,\"anchoredPositionY\":-224.5,\"sizeDeltaX\":50.0,\"sizeDeltaY\":63.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"79b0d85a507eb8f4c9668bea10247991\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 6624349428577828438,
+            "layerId": 760,
+            "layerName": "胜利 + 分数量4140",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/胜利 + 分数量4140::5",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":253.0,\"anchoredPositionY\":194.0,\"sizeDeltaX\":123.0,\"sizeDeltaY\":44.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"4140\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":60,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":0.27059999108314516,\"colorB\":0.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 3326238315813257790,
+            "layerId": 759,
+            "layerName": "胜利 + 分符号",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/胜利 + 分符号::4",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":141.0,\"anchoredPositionY\":197.5,\"sizeDeltaX\":43.0,\"sizeDeltaY\":43.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"+\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":80,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":0.27059999108314516,\"colorB\":0.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 1585391401114455442,
+            "layerId": 757,
+            "layerName": "金币图标",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/金币图标::6",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-218.5,\"anchoredPositionY\":164.0,\"sizeDeltaX\":40.0,\"sizeDeltaY\":40.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"7ebaf7f67ceba8442901e16aa42950cf\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 4598731517418829175,
+            "layerId": 758,
+            "layerName": "金币数量 12.5 万",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利战绩表格栏::4/金币数量 12.5 万::8",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-133.5,\"anchoredPositionY\":163.5,\"sizeDeltaX\":120.0,\"sizeDeltaY\":35.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"12.5 万\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":40,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.5451099872589111,\"colorG\":0.22744999825954438,\"colorB\":0.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 841269892088469991,
+            "layerId": 523,
+            "layerName": "胜利背景",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利背景::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":0.0,\"anchoredPositionY\":-80.5,\"sizeDeltaX\":1400.0,\"sizeDeltaY\":600.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"2fe44c3bf2e6ef443a7bc6d06fac66bc\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 6190953703787208690,
+            "layerId": 751,
+            "layerName": "胜利顶部饰件",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/胜利顶部饰件::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":2.5,\"anchoredPositionY\":262.0,\"sizeDeltaX\":301.0,\"sizeDeltaY\":237.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"ef0465142fc240f42819cfd4f7f0fc58\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 268580827562880069,
+            "layerId": 817,
+            "layerName": "高亮区分赢家",
+            "path": "Room/房间::0/游戏结束弹窗::5/胜利::4/高亮区分赢家::2",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":0.0,\"anchoredPositionY\":-141.5,\"sizeDeltaX\":1400.0,\"sizeDeltaY\":80.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"1d02c4ce346426c4b80e5a3f66308c74\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 8696234510699893008,
+            "layerId": 284,
+            "layerName": "遮罩层",
+            "path": "Room/房间::0/游戏结束弹窗::5/遮罩层::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":0.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":1674.0,\"sizeDeltaY\":943.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"c3543acc88ec862469610172f25ef31c\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 6504247760142806323,
+            "layerId": 97,
+            "layerName": "牌桌",
+            "path": "Room/房间::0/牌桌::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":0.0,\"anchoredPositionY\":-124.5,\"sizeDeltaX\":1666.0,\"sizeDeltaY\":493.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"6f0879541590e594eaa0f6dddabdb847\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 2987602167411186065,
+            "layerId": 106,
+            "layerName": "玩家",
+            "path": "Room/房间::0/玩家::9",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-9.0,\"anchoredPositionY\":-125.0,\"sizeDeltaX\":1586.0,\"sizeDeltaY\":668.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":true}}"
+        },
+        {
+            "fileId": 431191526361824198,
+            "layerId": 25,
+            "layerName": "玩家_右_地主",
+            "path": "Room/房间::0/玩家::9/玩家_右_地主::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":691.0,\"anchoredPositionY\":293.5,\"sizeDeltaX\":204.0,\"sizeDeltaY\":81.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":false}}"
+        },
+        {
+            "fileId": 1120272974400418345,
+            "layerId": 135,
+            "layerName": "信息框_半透明",
+            "path": "Room/房间::0/玩家::9/玩家_右_地主::1/信息框_半透明::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":0.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":204.0,\"sizeDeltaY\":81.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"e1347daaa9c4e534488571c875becac3\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 7535663664446017659,
+            "layerId": 20,
+            "layerName": "头像框",
+            "path": "Room/房间::0/玩家::9/玩家_右_地主::1/头像框::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-62.0,\"anchoredPositionY\":-0.5,\"sizeDeltaX\":60.0,\"sizeDeltaY\":58.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"29662933cd150774b9d9d37101195fd1\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 5959967153851909912,
+            "layerId": 21,
+            "layerName": "昵称",
+            "path": "Room/房间::0/玩家::9/玩家_右_地主::1/昵称::2",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":27.5,\"anchoredPositionY\":10.0,\"sizeDeltaX\":95.0,\"sizeDeltaY\":23.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"玩家昵称\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":24,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.9490200281143189,\"colorG\":0.9725499749183655,\"colorB\":0.98430997133255,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true},\"Shadow\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 1911250979200927590,
+            "layerId": 22,
+            "layerName": "金币图标",
+            "path": "Room/房间::0/玩家::9/玩家_右_地主::1/金币图标::3",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-12.0,\"anchoredPositionY\":-21.5,\"sizeDeltaX\":24.0,\"sizeDeltaY\":24.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"9de5d9f64e5c7004585e681a3bac156a\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 5960637023754182506,
+            "layerId": 23,
+            "layerName": "金币数量",
+            "path": "Room/房间::0/玩家::9/玩家_右_地主::1/金币数量::4",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":40.0,\"anchoredPositionY\":-21.5,\"sizeDeltaX\":66.0,\"sizeDeltaY\":22.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"12.5万\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":24,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.9568600058555603,\"colorG\":0.8823500275611877,\"colorB\":0.486270010471344,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true},\"Shadow\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 3237234624888113232,
+            "layerId": 17,
+            "layerName": "玩家_左",
+            "path": "Room/房间::0/玩家::9/玩家_左::2",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-682.0,\"anchoredPositionY\":290.5,\"sizeDeltaX\":204.0,\"sizeDeltaY\":81.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":false}}"
+        },
+        {
+            "fileId": 2094061086695705871,
+            "layerId": 120,
+            "layerName": "信息框_半透明",
+            "path": "Room/房间::0/玩家::9/玩家_左::2/信息框_半透明::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":0.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":204.0,\"sizeDeltaY\":81.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"e1347daaa9c4e534488571c875becac3\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 1688593230163973091,
+            "layerId": 11,
+            "layerName": "头像框",
+            "path": "Room/房间::0/玩家::9/玩家_左::2/头像框::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-61.0,\"anchoredPositionY\":1.5,\"sizeDeltaX\":60.0,\"sizeDeltaY\":60.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"e3480ad51420b4442a2840c5afd8e04f\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 6210587743750110403,
+            "layerId": 12,
+            "layerName": "昵称",
+            "path": "Room/房间::0/玩家::9/玩家_左::2/昵称::2",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":20.5,\"anchoredPositionY\":13.0,\"sizeDeltaX\":95.0,\"sizeDeltaY\":23.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"玩家昵称\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":24,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.9607800245285034,\"colorG\":0.9764699935913086,\"colorB\":0.98430997133255,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true},\"Shadow\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 7764058579591630472,
+            "layerId": 13,
+            "layerName": "金币图标",
+            "path": "Room/房间::0/玩家::9/玩家_左::2/金币图标::3",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-17.0,\"anchoredPositionY\":-13.5,\"sizeDeltaX\":34.0,\"sizeDeltaY\":34.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"b3ec002506a579e449ce78b0e0c64019\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 4880180920682725085,
+            "layerId": 14,
+            "layerName": "金币数量",
+            "path": "Room/房间::0/玩家::9/玩家_左::2/金币数量::4",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":34.0,\"anchoredPositionY\":-13.5,\"sizeDeltaX\":66.0,\"sizeDeltaY\":22.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"12.5万\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":24,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.9686300158500671,\"colorG\":0.8941199779510498,\"colorB\":0.5333300232887268,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true},\"Shadow\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 6015323595743118495,
+            "layerId": 51,
+            "layerName": "玩家_自己",
+            "path": "Room/房间::0/玩家::9/玩家_自己::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-701.0,\"anchoredPositionY\":-294.0,\"sizeDeltaX\":184.0,\"sizeDeltaY\":80.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":true}}"
+        },
+        {
+            "fileId": 315677121114620164,
+            "layerId": 47,
+            "layerName": "头像框",
+            "path": "Room/房间::0/玩家::9/玩家_自己::0/头像框::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-52.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":80.0,\"sizeDeltaY\":80.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"d3d348d581b3e304ba27f1d7c77cd251\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 4166967995583711189,
+            "layerId": 48,
+            "layerName": "昵称",
+            "path": "Room/房间::0/玩家::9/玩家_自己::0/昵称::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":44.5,\"anchoredPositionY\":18.5,\"sizeDeltaX\":95.0,\"sizeDeltaY\":23.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"玩家昵称\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":24,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.9803900122642517,\"colorG\":0.9803900122642517,\"colorB\":0.98430997133255,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true},\"Shadow\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 2933461385003688556,
+            "layerId": 49,
+            "layerName": "金币图标",
+            "path": "Room/房间::0/玩家::9/玩家_自己::0/金币图标::2",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":8.0,\"anchoredPositionY\":-20.0,\"sizeDeltaX\":30.0,\"sizeDeltaY\":30.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"bf5957ba930abd64bb6f7593b796c62c\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 6718748983028468567,
+            "layerId": 50,
+            "layerName": "金币数量",
+            "path": "Room/房间::0/玩家::9/玩家_自己::0/金币数量::3",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":59.0,\"anchoredPositionY\":-20.0,\"sizeDeltaX\":66.0,\"sizeDeltaY\":22.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"12.5万\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":24,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.98430997133255,\"colorG\":0.8862699866294861,\"colorB\":0.49803999066352847,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true},\"Shadow\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 7911480568155712723,
+            "layerId": 56,
+            "layerName": "聊天",
+            "path": "Room/房间::0/聊天::8",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":631.0,\"anchoredPositionY\":-159.0,\"sizeDeltaX\":406.0,\"sizeDeltaY\":592.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":true}}"
+        },
+        {
+            "fileId": 7058868554365557161,
+            "layerId": 376,
+            "layerName": "内容按钮",
+            "path": "Room/房间::0/聊天::8/内容按钮::4",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":170.0,\"anchoredPositionY\":167.5,\"sizeDeltaX\":64.0,\"sizeDeltaY\":253.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"b57799e2aae0c6946b55875bee7e84a7\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 4237987824992935768,
+            "layerId": 379,
+            "layerName": "内容按钮未选中",
+            "path": "Room/房间::0/聊天::8/内容按钮未选中::5",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":170.0,\"anchoredPositionY\":166.5,\"sizeDeltaX\":64.0,\"sizeDeltaY\":253.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"85f56e016d73ba74faf1d4cc94b8d43b\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 6090594167543801622,
+            "layerId": 384,
+            "layerName": "发音文字图标-unity直接复用",
+            "path": "Room/房间::0/聊天::8/发音文字图标-unity直接复用::9",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":170.0,\"anchoredPositionY\":161.0,\"sizeDeltaX\":40.0,\"sizeDeltaY\":40.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"4dec1a6b13679b64382fc2683ed4b18f\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 5947688723471069536,
+            "layerId": 54,
+            "layerName": "图标",
+            "path": "Room/房间::0/聊天::8/图标::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":89.0,\"anchoredPositionY\":-266.0,\"sizeDeltaX\":40.0,\"sizeDeltaY\":40.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"4dec1a6b13679b64382fc2683ed4b18f\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 5110143482399484246,
+            "layerId": 53,
+            "layerName": "底框",
+            "path": "Room/房间::0/聊天::8/底框::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":113.0,\"anchoredPositionY\":-266.0,\"sizeDeltaX\":120.0,\"sizeDeltaY\":60.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"416188f67cc8ed14f809d700a90af3c2\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 5607722744498148445,
+            "layerId": 55,
+            "layerName": "文字_聊天",
+            "path": "Room/房间::0/聊天::8/文字_聊天::2",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":138.5,\"anchoredPositionY\":-263.5,\"sizeDeltaX\":47.0,\"sizeDeltaY\":23.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"聊天\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":24,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.9568600058555603,\"colorG\":0.9725499749183655,\"colorB\":0.9882400035858154,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true},\"Shadow\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 6417074100603346541,
+            "layerId": 375,
+            "layerName": "聊天区域-滚动",
+            "path": "Room/房间::0/聊天::8/聊天区域-滚动::3",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-1.0,\"anchoredPositionY\":44.0,\"sizeDeltaX\":404.0,\"sizeDeltaY\":504.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"92ecf243261848f47a2acd8c2ea3d109\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 3560583931660246267,
+            "layerId": 377,
+            "layerName": "表情按钮",
+            "path": "Room/房间::0/聊天::8/表情按钮::6",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":171.0,\"anchoredPositionY\":-81.5,\"sizeDeltaX\":64.0,\"sizeDeltaY\":253.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"b57799e2aae0c6946b55875bee7e84a7\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 8584674894621613709,
+            "layerId": 382,
+            "layerName": "表情按钮图标-unity直接复用",
+            "path": "Room/房间::0/聊天::8/表情按钮图标-unity直接复用::8",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":170.0,\"anchoredPositionY\":-78.0,\"sizeDeltaX\":40.0,\"sizeDeltaY\":40.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"4e8fa6fca43273745ae920b34d10240b\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 2019552974414147233,
+            "layerId": 378,
+            "layerName": "表情按钮未选中",
+            "path": "Room/房间::0/聊天::8/表情按钮未选中::7",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":170.0,\"anchoredPositionY\":-81.0,\"sizeDeltaX\":64.0,\"sizeDeltaY\":254.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"85f56e016d73ba74faf1d4cc94b8d43b\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 8364359543745128398,
+            "layerId": 99,
+            "layerName": "背景",
+            "path": "Room/房间::0/背景::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":0.0,\"anchoredPositionY\":1.5,\"sizeDeltaX\":1672.0,\"sizeDeltaY\":941.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"d33d30fe8c0b22e419c78ed99de1b4a4\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 2745641041612940671,
+            "layerId": 103,
+            "layerName": "顶部",
+            "path": "Room/房间::0/顶部::10",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":0.0,\"anchoredPositionY\":2.0,\"sizeDeltaX\":1674.0,\"sizeDeltaY\":942.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":true}}"
+        },
+        {
+            "fileId": 3156369323776840001,
+            "layerId": 158,
+            "layerName": "托管器",
+            "path": "Room/房间::0/顶部::10/托管器::6",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":684.0,\"anchoredPositionY\":412.5,\"sizeDeltaX\":50.0,\"sizeDeltaY\":77.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":true}}"
+        },
+        {
+            "fileId": 1209425042367459391,
+            "layerId": 155,
+            "layerName": "托管图标",
+            "path": "Room/房间::0/顶部::10/托管器::6/托管图标::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":0.0,\"anchoredPositionY\":16.5,\"sizeDeltaX\":50.0,\"sizeDeltaY\":44.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"935baf251297b3349beba48360cb12a7\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 8774895105873216635,
+            "layerId": 65,
+            "layerName": "文字_托管",
+            "path": "Room/房间::0/顶部::10/托管器::6/文字_托管::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":0.5,\"anchoredPositionY\":-28.0,\"sizeDeltaX\":43.0,\"sizeDeltaY\":21.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"托管\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":22,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.9607800245285034,\"colorG\":0.9725499749183655,\"colorB\":0.9803900122642517,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true},\"Shadow\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 2606852247382190358,
+            "layerId": 164,
+            "layerName": "换桌器",
+            "path": "Room/房间::0/顶部::10/换桌器::4",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":592.0,\"anchoredPositionY\":412.5,\"sizeDeltaX\":56.0,\"sizeDeltaY\":77.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":true}}"
+        },
+        {
+            "fileId": 1051365295628459544,
+            "layerId": 373,
+            "layerName": "图标",
+            "path": "Room/房间::0/顶部::10/换桌器::4/图标::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":0.0,\"anchoredPositionY\":15.5,\"sizeDeltaX\":56.0,\"sizeDeltaY\":46.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"a3d75b162a51a8d439ca027dfe46c52e\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 1192883815688556252,
+            "layerId": 163,
+            "layerName": "换桌",
+            "path": "Room/房间::0/顶部::10/换桌器::4/换桌::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":1.5,\"anchoredPositionY\":-28.0,\"sizeDeltaX\":43.0,\"sizeDeltaY\":21.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"换桌\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":22,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 8852126980049861044,
+            "layerId": 156,
+            "layerName": "记牌器",
+            "path": "Room/房间::0/顶部::10/记牌器::5",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":0.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":1674.0,\"sizeDeltaY\":942.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"GameObject\":{\"activeSelf\":false}}"
+        },
+        {
+            "fileId": 6218654854608021481,
+            "layerId": 950,
+            "layerName": "关闭按钮",
+            "path": "Room/房间::0/顶部::10/记牌器::5/关闭按钮::5",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":466.0,\"anchoredPositionY\":210.0,\"sizeDeltaX\":50.0,\"sizeDeltaY\":50.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"eb913271da9d34842956d4a91e8e3539\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 5712796589951364551,
+            "layerId": 389,
+            "layerName": "分割线_直线 1",
+            "path": "Room/房间::0/顶部::10/记牌器::5/分割线_直线 1::12",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-2.0,\"anchoredPositionY\":169.5,\"sizeDeltaX\":958.0,\"sizeDeltaY\":5.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"50c90bc54b12779418a1562793754e4a\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 6913197670629434722,
+            "layerId": 391,
+            "layerName": "标题_购买道具",
+            "path": "Room/房间::0/顶部::10/记牌器::5/标题_购买道具::13",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-386.0,\"anchoredPositionY\":208.5,\"sizeDeltaX\":188.0,\"sizeDeltaY\":45.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"购买道具\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":48,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.9568600058555603,\"colorG\":0.9725499749183655,\"colorB\":0.9882400035858154,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 1965445405527595619,
+            "layerId": 387,
+            "layerName": "背景",
+            "path": "Room/房间::0/顶部::10/记牌器::5/背景::4",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":0.0,\"anchoredPositionY\":-1.0,\"sizeDeltaX\":1002.0,\"sizeDeltaY\":502.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"41a6a42051bd07e4496d77c22d978160\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 9002311140792325084,
+            "layerId": 474,
+            "layerName": "记牌器(1天)",
+            "path": "Room/房间::0/顶部::10/记牌器::5/记牌器(1天)::15",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-6.0,\"anchoredPositionY\":-107.5,\"sizeDeltaX\":134.0,\"sizeDeltaY\":27.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"记牌器(1天)\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":28,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.5451099872589111,\"colorG\":0.0,\"colorB\":0.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 1422680126473311416,
+            "layerId": 473,
+            "layerName": "记牌器(1次/1个)",
+            "path": "Room/房间::0/顶部::10/记牌器::5/记牌器(1次_1个)::14",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-294.0,\"anchoredPositionY\":-107.5,\"sizeDeltaX\":184.0,\"sizeDeltaY\":27.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"记牌器(1次/1个)\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":28,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.5451099872589111,\"colorG\":0.0,\"colorB\":0.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 1972856849027679915,
+            "layerId": 475,
+            "layerName": "记牌器(7天)",
+            "path": "Room/房间::0/顶部::10/记牌器::5/记牌器(7天)::16",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":289.5,\"anchoredPositionY\":-111.5,\"sizeDeltaX\":139.0,\"sizeDeltaY\":27.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"记牌器(7天)\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":28,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.5451099872589111,\"colorG\":0.0,\"colorB\":0.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 5552240447695065528,
+            "layerId": 154,
+            "layerName": "记牌器",
+            "path": "Room/房间::0/顶部::10/记牌器::5/记牌器::2",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-317.5,\"anchoredPositionY\":413.5,\"sizeDeltaX\":601.0,\"sizeDeltaY\":75.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"d400280228cb88c4483e674b83a9cf1e\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 6179851126685054606,
+            "layerId": 151,
+            "layerName": "记牌器_收起与展开按钮",
+            "path": "Room/房间::0/顶部::10/记牌器::5/记牌器_收起与展开按钮::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-638.5,\"anchoredPositionY\":413.5,\"sizeDeltaX\":19.0,\"sizeDeltaY\":29.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"4c779a7aef3c05e499974ae881c5c210\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 3058763035991895968,
+            "layerId": 394,
+            "layerName": "记牌器区域 1",
+            "path": "Room/房间::0/顶部::10/记牌器::5/记牌器区域 1::6",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-291.0,\"anchoredPositionY\":4.5,\"sizeDeltaX\":164.0,\"sizeDeltaY\":163.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"2b794585bc1db6d4e8463e3f54df9fee\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 821300241526486717,
+            "layerId": 468,
+            "layerName": "记牌器区域 2",
+            "path": "Room/房间::0/顶部::10/记牌器::5/记牌器区域 2::7",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-2.5,\"anchoredPositionY\":3.0,\"sizeDeltaX\":163.0,\"sizeDeltaY\":164.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"2b794585bc1db6d4e8463e3f54df9fee\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 4417120056718096297,
+            "layerId": 470,
+            "layerName": "记牌器区域 3",
+            "path": "Room/房间::0/顶部::10/记牌器::5/记牌器区域 3::8",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":289.5,\"anchoredPositionY\":3.0,\"sizeDeltaX\":163.0,\"sizeDeltaY\":164.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"2b794585bc1db6d4e8463e3f54df9fee\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 2673856374441040758,
+            "layerId": 388,
+            "layerName": "记牌器图标 1",
+            "path": "Room/房间::0/顶部::10/记牌器::5/记牌器图标 1::9",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-291.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":120.0,\"sizeDeltaY\":116.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"3a88ec0ec05a63d4cb87b106ec11a89f\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 72539562813542978,
+            "layerId": 469,
+            "layerName": "记牌器图标 2",
+            "path": "Room/房间::0/顶部::10/记牌器::5/记牌器图标 2::10",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":0.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":120.0,\"sizeDeltaY\":116.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"3a88ec0ec05a63d4cb87b106ec11a89f\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 1694616807263383539,
+            "layerId": 471,
+            "layerName": "记牌器图标 3",
+            "path": "Room/房间::0/顶部::10/记牌器::5/记牌器图标 3::11",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":286.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":120.0,\"sizeDeltaY\":116.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"3a88ec0ec05a63d4cb87b106ec11a89f\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 9132453265602852284,
+            "layerId": 150,
+            "layerName": "记牌器图标_的数量是变量",
+            "path": "Room/房间::0/顶部::10/记牌器::5/记牌器图标_的数量是变量::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-668.5,\"anchoredPositionY\":424.0,\"sizeDeltaX\":81.0,\"sizeDeltaY\":54.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"72bfe8d58223d274685c56a03c172f1e\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 5323499611596173082,
+            "layerId": 477,
+            "layerName": "购买按钮 1",
+            "path": "Room/房间::0/顶部::10/记牌器::5/购买按钮 1::17",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-293.5,\"anchoredPositionY\":-182.0,\"sizeDeltaX\":163.0,\"sizeDeltaY\":52.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"bb2794e666a482944bc54cc5b1d03331\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 5356343268063967180,
+            "layerId": 478,
+            "layerName": "购买按钮 2",
+            "path": "Room/房间::0/顶部::10/记牌器::5/购买按钮 2::19",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-2.5,\"anchoredPositionY\":-182.0,\"sizeDeltaX\":163.0,\"sizeDeltaY\":52.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"bb2794e666a482944bc54cc5b1d03331\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 3678675204024127486,
+            "layerId": 479,
+            "layerName": "购买按钮 3",
+            "path": "Room/房间::0/顶部::10/记牌器::5/购买按钮 3::21",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":289.5,\"anchoredPositionY\":-182.0,\"sizeDeltaX\":163.0,\"sizeDeltaY\":52.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"bb2794e666a482944bc54cc5b1d03331\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 6861757265489591432,
+            "layerId": 482,
+            "layerName": "购买按钮文本 300",
+            "path": "Room/房间::0/顶部::10/记牌器::5/购买按钮文本 300::22",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":322.5,\"anchoredPositionY\":-181.5,\"sizeDeltaX\":47.0,\"sizeDeltaY\":21.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"300\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":28,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.5451099872589111,\"colorG\":0.0,\"colorB\":0.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 1036545959893811609,
+            "layerId": 481,
+            "layerName": "购买按钮文本 50",
+            "path": "Room/房间::0/顶部::10/记牌器::5/购买按钮文本 50::20",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":16.5,\"anchoredPositionY\":-181.5,\"sizeDeltaX\":31.0,\"sizeDeltaY\":21.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"50\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":28,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.5451099872589111,\"colorG\":0.0,\"colorB\":0.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 3052996767517485203,
+            "layerId": 480,
+            "layerName": "购买按钮文本 500",
+            "path": "Room/房间::0/顶部::10/记牌器::5/购买按钮文本 500::18",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-270.5,\"anchoredPositionY\":-181.5,\"sizeDeltaX\":47.0,\"sizeDeltaY\":21.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Text\":{\"enabled\":true,\"text\":\"500\",\"fontGuid\":\"6070cc80e76923f49ac1a9bdf9320d15\",\"fontSize\":28,\"fontStyle\":0,\"resizeTextForBestFit\":false,\"alignment\":4,\"alignByGeometry\":false,\"lineSpacing\":1.0,\"supportRichText\":true,\"horizontalOverflow\":false,\"verticalOverflow\":false,\"colorR\":0.5451099872589111,\"colorG\":0.0,\"colorB\":0.0,\"colorA\":1.0,\"raycastTarget\":false,\"maskable\":true},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 4110613698420925332,
+            "layerId": 386,
+            "layerName": "购买记牌器弹窗_遮罩层",
+            "path": "Room/房间::0/顶部::10/记牌器::5/购买记牌器弹窗_遮罩层::3",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":0.0,\"anchoredPositionY\":0.0,\"sizeDeltaX\":1674.0,\"sizeDeltaY\":942.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"7ed689db7f350964db343c7994083392\",\"imageType\":1,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 5763792906513836447,
+            "layerId": 486,
+            "layerName": "金币",
+            "path": "Room/房间::0/顶部::10/记牌器::5/金币::25",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-333.0,\"anchoredPositionY\":-182.0,\"sizeDeltaX\":36.0,\"sizeDeltaY\":36.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"7ebaf7f67ceba8442901e16aa42950cf\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 7168040954841166815,
+            "layerId": 484,
+            "layerName": "钻石 1",
+            "path": "Room/房间::0/顶部::10/记牌器::5/钻石 1::23",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-37.0,\"anchoredPositionY\":-181.5,\"sizeDeltaX\":40.0,\"sizeDeltaY\":31.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"ae80f6e2e5279c34b95f0f6089fd5032\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 6147258956481647742,
+            "layerId": 485,
+            "layerName": "钻石 2",
+            "path": "Room/房间::0/顶部::10/记牌器::5/钻石 2::24",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":261.0,\"anchoredPositionY\":-181.5,\"sizeDeltaX\":40.0,\"sizeDeltaY\":31.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"ae80f6e2e5279c34b95f0f6089fd5032\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 1421668311517414289,
+            "layerId": 37,
+            "layerName": "设置图标",
+            "path": "Room/房间::0/顶部::10/设置图标::3",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":773.0,\"anchoredPositionY\":422.0,\"sizeDeltaX\":40.0,\"sizeDeltaY\":40.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"19d3ac76f1550a645a74697cab9538ad\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 1839636168473674311,
+            "layerId": 36,
+            "layerName": "设置底框按钮",
+            "path": "Room/房间::0/顶部::10/设置底框按钮::2",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":774.0,\"anchoredPositionY\":421.0,\"sizeDeltaX\":60.0,\"sizeDeltaY\":60.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"147eb8c3df4ab5f4b8f6398c9f14c209\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 6211185885058575437,
+            "layerId": 33,
+            "layerName": "返回图标",
+            "path": "Room/房间::0/顶部::10/返回图标::1",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-772.0,\"anchoredPositionY\":421.0,\"sizeDeltaX\":40.0,\"sizeDeltaY\":40.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"bb6968ce4651efd4ca9e16649ea5ee4d\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        },
+        {
+            "fileId": 5509654418991891500,
+            "layerId": 32,
+            "layerName": "返回底框按钮",
+            "path": "Room/房间::0/顶部::10/返回底框按钮::0",
+            "componentsJson": "{\"RectTransform\":{\"anchorMinX\":0.5,\"anchorMinY\":0.5,\"anchorMaxX\":0.5,\"anchorMaxY\":0.5,\"anchoredPositionX\":-772.0,\"anchoredPositionY\":423.0,\"sizeDeltaX\":60.0,\"sizeDeltaY\":60.0,\"pivotX\":0.5,\"pivotY\":0.5,\"localEulerX\":0.0,\"localEulerY\":0.0,\"localEulerZ\":0.0,\"localScaleX\":1.0,\"localScaleY\":1.0,\"localScaleZ\":1.0},\"Image\":{\"enabled\":true,\"colorR\":1.0,\"colorG\":1.0,\"colorB\":1.0,\"colorA\":1.0,\"raycastTarget\":true,\"maskable\":true,\"spriteGuid\":\"e970d9a6a15b2ca4186002aa0a90e5e6\",\"imageType\":0,\"preserveAspect\":false,\"fillCenter\":true,\"fillMethod\":4,\"fillAmount\":1.0,\"fillClockwise\":true,\"fillOrigin\":0,\"pixelsPerUnitMultiplier\":1.0,\"useSpriteMesh\":false},\"GameObject\":{\"activeSelf\":true},\"CanvasRenderer\":{\"enabled\":true}}"
+        }
+    ]
+}
