@@ -21,11 +21,11 @@ end
 local POKER_PREFAB = "Cards/Poker";
 local POKER_BUNDLE = "cardshared.ab";
 local POKER_PREFIX = "Assets/NiuMa/Game/CardShared/";
-local CARD_SCALE = 172 / 1000;   -- 显示宽度 172 设计单位 / 模板原始宽度 1000
+local CARD_SCALE = 198 / 1000;   -- 显示宽度 198 设计单位 / 模板原始宽度 1000
 
 function M.BuildHand(rootGo, font)
     local hand = NewNode(rootGo, "Hand");
-    SetRect(hand, 0, -236, 1500, 260);
+    SetRect(hand, 0, -271, 1722, 298);
 
     local poker = CS.NiuMa.ResourceManager.Instance:LoadResource(POKER_PREFAB, POKER_BUNDLE, POKER_PREFIX, ".prefab");
     if (poker ~= nil) then

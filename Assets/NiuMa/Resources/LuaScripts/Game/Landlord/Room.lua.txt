@@ -95,9 +95,8 @@ function _module:MoveCountdown(seat)
     end
 end
 
---- 房间自适应：PSD 是固定 1672x941（16:9），手机 20:9 时会被裁切且背景铺不满。
---- 根节点铺满父画布，内容按屏高缩放、横向铺开，贴边元素改锚点贴边。
---- 新导出把 玩家/打牌进行中/聊天弹窗/游戏结束弹窗 放在根节点下，运行时统一挂回「房间」。
+--- 房间自适应：新 PSD 设计 1920x1080（16:9）。根背景按 cover 铺满整屏；内容按 16:9 缩放居中，贴边元素改锚点贴边。
+--- 新导出把 玩家/打牌进行中/游戏结束弹窗 放在根节点下，运行时统一挂回「房间」。
 function _module:ApplyResponsive(obj, root)
     local myRt = obj:GetComponent(typeof(CS.UnityEngine.RectTransform));
     local parentTf = obj.transform.parent;
@@ -111,14 +110,14 @@ function _module:ApplyResponsive(obj, root)
     if (pw <= 0 or ph <= 0) then return; end
     local roomTf = root:Find("房间");
     if (roomTf == nil) then return; end
-    -- 根节点下的兄弟层统一挂到「房间」下，跟着一起缩放/贴边
-    for _, name in ipairs({ "玩家", "打牌进行中", "聊天弹窗", "游戏结束弹窗" }) do
+    -- 根节点下的兄弟层统一挂到「房间」下，跟着一起缩放/贴边（背景层留在根上铺满屏幕）
+    for _, name in ipairs({ "玩家", "打牌进行中", "游戏结束弹窗" }) do
         local tr = root:Find(name);
         if (tr ~= nil) then tr:SetParent(roomTf, false); end
     end
     local roomRt = roomTf:GetComponent(typeof(CS.UnityEngine.RectTransform));
-    local designW, designH = roomRt.rect.width, roomRt.rect.height;   -- 新导出约 1688 x 946
-    if (designW <= 0 or designH <= 0) then designW, designH = 1672, 941; end
+    local designW, designH = roomRt.rect.width, roomRt.rect.height;   -- 新导出 1920 x 1080
+    if (designW <= 0 or designH <= 0) then designW, designH = 1920, 1080; end
     local half = designW / 2;
     local s = ph / designH;
     if (pw / designW < s) then s = pw / designW; end
@@ -128,6 +127,21 @@ function _module:ApplyResponsive(obj, root)
     roomRt.sizeDelta = CS.UnityEngine.Vector2(pw / s, designH);
     roomRt.anchoredPosition = CS.UnityEngine.Vector2(0, 0);
     roomRt.localScale = CS.UnityEngine.Vector3(s, s, 1);
+
+    -- 根背景：等比 cover 铺满整屏（不拉伸变形、不上下留空）
+    local bgTf = root:Find("背景");
+    if (bgTf ~= nil) then
+        local bgRt = bgTf:GetComponent(typeof(CS.UnityEngine.RectTransform));
+        if (bgRt ~= nil) then
+            bgRt.anchorMin = CS.UnityEngine.Vector2(0.5, 0.5);
+            bgRt.anchorMax = CS.UnityEngine.Vector2(0.5, 0.5);
+            bgRt.pivot = CS.UnityEngine.Vector2(0.5, 0.5);
+            bgRt.sizeDelta = CS.UnityEngine.Vector2(1920, 1080);
+            bgRt.anchoredPosition = CS.UnityEngine.Vector2(0, 0);
+            local k = math.max(pw / 1920, ph / 1080);
+            bgRt.localScale = CS.UnityEngine.Vector3(k, k, 1);
+        end
+    end
 
     local function rtOf(path)
         local tr = root:Find(path);
@@ -165,28 +179,25 @@ function _module:ApplyResponsive(obj, root)
         rt.anchoredPosition = CS.UnityEngine.Vector2(x - half, y);
     end
 
-    -- 背景 / 底部栏 / 结算弹窗铺满
-    stretchFull("房间/背景");
-    stretchX("房间/底部功能栏", -421.5, 103);
+    -- 底部栏 / 结算弹窗铺满
+    stretchX("房间/底部功能栏", -490, 101);
     stretchFull("房间/游戏结束弹窗");
     stretchFull("房间/游戏结束弹窗/遮罩层");
-    -- 顶部按钮贴边（新导出已拆成独立节点，不再有“顶部”组）
-    pinLeft("房间/返回按钮", -742, 415);
-    pinRight("房间/设置按钮", 746, 419);
-    pinRight("房间/换桌器", 554, 414.5);
-    pinRight("房间/托管器", 637, 416.5);
-    -- 玩家层铺满 + 三个玩家贴边（坐标已换算为相对屏幕边缘的边距）
-    stretchX("房间/玩家", -92.5, 726);
-    pinLeft("房间/玩家/玩家_左", -726, 201);
-    pinLeft("房间/玩家/玩家_自己", -498.5, -302);
-    pinRight("房间/玩家/玩家_右_地主", 711, 201);
-    -- 聊天 / 倍率贴右
-    pinRight("房间/聊天弹窗", 631, -160.5);
-    pinRight("房间/倍率", 544, -423);
+    -- 顶部按钮贴边（1920x1080 设计坐标）
+    pinLeft("房间/返回按钮", -823.5, 428.5);
+    pinRight("房间/换桌器", 758.5, 450);
+    pinRight("房间/托管器", 843, 450);
+    -- 底部倍率 / 聊天贴右
+    pinRight("房间/倍数", 633, -488);
+    pinRight("房间/聊天弹窗", 678.5, -227.5);
+    -- 玩家层铺满 + 三个玩家贴边（y 为相对玩家组中心 -125 的偏移）
+    stretchX("房间/玩家", -125, 790);
+    pinLeft("房间/玩家/玩家_左", -815.5, 267.5);
+    pinLeft("房间/玩家/玩家_自己", -589, -345);
+    pinRight("房间/玩家/玩家_右_地主", 819.5, 267.5);
 
     -- PSD 里默认隐藏、运行时需要显示的节点
     for _, path in ipairs({ "房间/开始按钮/文字_开始游戏", "房间/托管器/文字_托管",
-                             "房间/牌卓/模式_unity需要处理各个房间的变量",
                              "房间/打牌进行中/按钮与文本", "房间/打牌进行中/地主标识",
                              "房间/玩家/玩家_左", "房间/玩家/玩家_右_地主" }) do
         local tr = root:Find(path);
@@ -267,6 +278,9 @@ function _module:Awake()
     -- 示例层（出牌区域）已从 prefab 删除；反馈层先隐藏
     self._grpFeedback = FindPath(root, "房间/打牌进行中/ui反馈效果");
     if (self._grpFeedback ~= nil) then self._grpFeedback.gameObject:SetActive(false); end
+    -- 静态出牌区域（PSD 示例层）隐藏；手牌/出牌用运行时动态生成的节点
+    local grpPlayedStatic = FindPath(root, "房间/打牌进行中/出牌区域");
+    if (grpPlayedStatic ~= nil) then grpPlayedStatic.gameObject:SetActive(false); end
 
     -- 结算弹窗
     self._grpOver = FindPath(root, "房间/游戏结束弹窗");
@@ -532,11 +546,11 @@ function _module:RenderHand(cards)
             rt.anchorMax = CS.UnityEngine.Vector2(0.5, 0);
             rt.pivot = CS.UnityEngine.Vector2(0.5, 0);
             local total = #self._hand;
-            local step = 86;
+            local step = 99;
             local x = (i - (total + 1) / 2) * step;
             self._cardBase = self._cardBase or {};
-            self._cardBase[i] = { x = x, y = 6 };
-            rt.anchoredPosition = CS.UnityEngine.Vector2(x, 6);
+            self._cardBase[i] = { x = x, y = 7 };
+            rt.anchoredPosition = CS.UnityEngine.Vector2(x, 7);
         end
         local index = i;
         BindClickRaw(go, function()
@@ -561,7 +575,7 @@ function _module:ToggleSelect(index, go)
     end
     local rt = go:GetComponent(typeof(CS.UnityEngine.RectTransform));
     if (rt ~= nil) then
-        rt.anchoredPosition = CS.UnityEngine.Vector2(base.x, base.y + (picked and 28 or 0));
+        rt.anchoredPosition = CS.UnityEngine.Vector2(base.x, base.y + (picked and 32 or 0));
     end
 end
 
