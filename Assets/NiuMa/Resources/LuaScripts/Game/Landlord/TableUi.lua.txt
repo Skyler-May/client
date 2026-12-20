@@ -48,7 +48,7 @@ function M.Create(rootGo, cardTemplate, font)
     self.cardTpl = cardTemplate;
     self.font = font;
     -- 新版模板牌面是 1000x1450 的预制体，用时按 w/1000 缩放；旧模板用 sizeDelta
-    self.isTemplateCard = (cardTemplate ~= nil and cardTemplate.transform:Find("点数") ~= nil);
+    self.isTemplateCard = (cardTemplate ~= nil and (cardTemplate.transform:Find("黑色点数") ~= nil or cardTemplate.transform:Find("点数") ~= nil));
 
     -- 底牌区（牌桌上方）
     self.bottomRow = NewNode(self.root, "BottomCards");

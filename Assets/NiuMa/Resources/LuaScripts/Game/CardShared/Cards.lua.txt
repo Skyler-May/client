@@ -86,31 +86,27 @@ local function applyTemplate(go, card)
     setActive(t, "牌背", false);
     if (point == 14) then
         -- 大小王：suit 5 = 小王(黑)，6 = 大王(红)
-        setActive(t, "点数", false);
         setActive(t, "花色", false);
-        local jk = setActive(t, "大小王", true);
-        if (jk ~= nil) then
-            setActive(jk, "大王", suit == 6);
-            setActive(jk, "小王", suit ~= 6);
-        end
+        setActive(t, "黑色点数", false);
+        setActive(t, "红色点数", false);
+        setActive(t, "大王", suit == 6);
+        setActive(t, "小王", suit ~= 6);
         return;
     end
-    setActive(t, "大小王", false);
-    local num = setActive(t, "点数", true);
-    if (num ~= nil) then
-        local black = setActive(num, "黑色点数", BLACK_SUITS[suit] == true);
-        local red   = setActive(num, "红色点数", RED_SUITS[suit] == true);
-        local rank = POINTS[point];
-        local function pick(group)
-            if (group == nil or rank == nil) then return; end
-            for i = 0, group.childCount - 1 do
-                local c = group:GetChild(i);
-                c.gameObject:SetActive(c.name == rank);
-            end
+    setActive(t, "大王", false);
+    setActive(t, "小王", false);
+    local black = setActive(t, "黑色点数", BLACK_SUITS[suit] == true);
+    local red   = setActive(t, "红色点数", RED_SUITS[suit] == true);
+    local rank = POINTS[point];
+    local function pick(group)
+        if (group == nil or rank == nil) then return; end
+        for i = 0, group.childCount - 1 do
+            local c = group:GetChild(i);
+            c.gameObject:SetActive(c.name == rank);
         end
-        pick(black);
-        pick(red);
     end
+    pick(black);
+    pick(red);
     local col = setActive(t, "花色", true);
     if (col ~= nil) then
         for _, name in ipairs({ "黑桃", "红桃", "梅花", "方块" }) do
@@ -228,7 +224,7 @@ end
 function _module.ApplyCard(go, cardId)
     if (go == nil) then return; end
     -- 新版模板牌面（Poker.prefab）有「点数」子节点；旧模板走 Face + Text
-    if (go.transform:Find("点数") ~= nil) then
+    if (go.transform:Find("黑色点数") ~= nil or go.transform:Find("点数") ~= nil) then
         applyTemplate(go, cardId);
         return;
     end
