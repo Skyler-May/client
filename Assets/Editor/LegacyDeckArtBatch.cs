@@ -40,6 +40,42 @@ public static class LegacyDeckArtBatch
         Debug.Log("[LegacyDeck] common pokers rebuilt: " + n);
     }
 
+    // 房间 PSD 重新导出后，给 Room.prefab 根节点补回 LuaMessageBehaviour 并归包 prefabs/landlord.ab
+    public static void PatchLandlordRoom()
+    {
+        const string path = "Assets/NiuMa/Game/Landlord/RoomPrefab/Room.prefab";
+        AssetDatabase.Refresh();
+        var root = PrefabUtility.LoadPrefabContents(path);
+        if (root == null)
+        {
+            Debug.LogError("[LandlordRoom] prefab not found: " + path);
+            return;
+        }
+        try
+        {
+            root.name = "Room";
+            // PSD 里现在是全部可见；旧配置残留的 visible=false 会让部分节点导出成隐藏，这里统一打开（运行时由 Room.lua 按状态隐藏）
+            foreach (var t in root.GetComponentsInChildren<Transform>(true))
+                t.gameObject.SetActive(true);
+            var lua = root.GetComponent<NiuMa.LuaMessageBehaviour>();
+            if (lua == null) lua = root.AddComponent<NiuMa.LuaMessageBehaviour>();
+            lua._luaScript = "Game.Landlord.Room";
+            PrefabUtility.SaveAsPrefabAsset(root, path);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+        AssetDatabase.Refresh();
+        var importer = AssetImporter.GetAtPath(path);
+        if (importer != null)
+        {
+            importer.assetBundleName = "prefabs/landlord.ab";
+            importer.SaveAndReimport();
+        }
+        Debug.Log("[LandlordRoom] patched LuaMessageBehaviour + bundle");
+    }
+
     private static bool CreateCardPrefab(string prefabName, string cardPng)
     {
         string spritePath = CardsDir + "/" + cardPng;
