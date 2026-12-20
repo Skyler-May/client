@@ -1,10 +1,7 @@
 fileFormatVersion: 2
-guid: c9a125bc693cdae42ac13b2c2e3067f4
-timeCreated: 1545747134
-licenseType: Free
-NativeFormatImporter:
+guid: 53665fa423ce55e44b686f257a5d2c70
+PrefabImporter:
   externalObjects: {}
-  mainObjectFileID: 100100000
   userData: 
   assetBundleName: prefabs/pokers.ab
   assetBundleVariant: 
