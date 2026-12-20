@@ -27,6 +27,16 @@ local function SetRect(go, x, y, w, h)
     rt.anchoredPosition = CS.UnityEngine.Vector2(x, y);
 end
 
+local function loadSprite(name, bundle, prefix)
+    local obj = CS.NiuMa.ResourceManager.Instance:LoadResource(name, bundle, prefix, ".png");
+    if (obj == nil) then return nil; end
+    local ok, tex = pcall(function() return obj.texture end);
+    if (ok and tex ~= nil) then return obj; end
+    local w, h = obj.width, obj.height;
+    if (w == nil or h == nil) then return nil; end
+    return CS.UnityEngine.Sprite.Create(obj, CS.UnityEngine.Rect(0, 0, w, h), CS.UnityEngine.Vector2(0.5, 0.5));
+end
+
 local function AddText(parent, name, text, size, color, font)
     local go = NewNode(parent, name);
     local t = go:AddComponent(typeof(CS.UnityEngine.UI.Text));
@@ -52,7 +62,7 @@ function M.Create(rootGo, cardTemplate, font)
 
     -- 底牌区（牌桌上方）
     self.bottomRow = NewNode(self.root, "BottomCards");
-    SetRect(self.bottomRow, 0, 420, 390, 161);
+    SetRect(self.bottomRow, 0, 300, 390, 161);
     self.bottomCards = {};
     for i = 1, 3 do
         local slot = NewNode(self.bottomRow, "Bottom" .. i);
@@ -60,7 +70,7 @@ function M.Create(rootGo, cardTemplate, font)
         self.bottomCards[i] = slot;
     end
     self.bottomLabel = AddText(self.root, "BottomLabel", "底牌", 28, COLOR_DIM, font);
-    SetRect(self.bottomLabel, -287, 427, 115, 37);
+    SetRect(self.bottomLabel, -287, 307, 115, 37);
 
     -- 桌面出牌区
     self.playedRow = NewNode(self.root, "PlayedCards");
@@ -69,14 +79,53 @@ function M.Create(rootGo, cardTemplate, font)
     self.playedLabel = AddText(self.root, "PlayedLabel", "", 28, COLOR_WHITE, font);
     SetRect(self.playedLabel, 0, 186, 574, 37);
 
-    -- 各家剩余牌数
-    self.countsLabel = AddText(self.root, "SeatCounts", "", 25, COLOR_DIM, font);
-    SetRect(self.countsLabel, 494, 455, 436, 37);
+    -- 各家剩余牌数：显示在每个玩家面板头像/金币下方的牌背小牌上
+    self.tileLeft, self.tileLeftText = self:CreateCountTile("玩家/玩家_左", "CountLeft");
+    self.tileRight, self.tileRightText = self:CreateCountTile("玩家/玩家_右_地主", "CountRight");
 
     -- 底牌先隐藏，等发牌消息
     self.bottomRow:SetActive(false);
     self.bottomLabel:SetActive(false);
     return self;
+end
+
+--- 玩家面板头像/金币下方：牌背底 + 剩余张数
+function M:CreateCountTile(panelPath, name)
+    local panel = self.root:Find(panelPath);
+    if (panel == nil) then return nil, nil; end
+    local tile = NewNode(panel, name);
+    SetRect(tile, 0, -88, 46, 58);
+    local img = tile:AddComponent(typeof(CS.UnityEngine.UI.Image));
+    local sp = loadSprite("bg_back", "images/pokers.ab", "Assets/NiuMa/Images/poker/");
+    if (sp ~= nil) then
+        img.sprite = sp;
+        img.preserveAspect = true;
+    else
+        img.color = CS.UnityEngine.Color(0.08, 0.13, 0.28, 0.9);
+    end
+    img.raycastTarget = false;
+    local go, tx = AddText(tile, "Count", "", 30, COLOR_WHITE, self.font);
+    SetRect(go, 0, 0, 46, 58);
+    tx.fontStyle = CS.UnityEngine.FontStyle.Bold;
+    local ol = go:AddComponent(typeof(CS.UnityEngine.UI.Outline));
+    ol.effectColor = CS.UnityEngine.Color(0, 0, 0, 0.85);
+    ol.effectDistance = CS.UnityEngine.Vector2(1.5, -1.5);
+    return tile, tx;
+end
+
+function M:RefreshCountTiles()
+    if (self._seatLeft == nil) then return; end
+    local my = tonumber(self._mySeat) or 0;
+    local leftSeat = (my + 2) % 3;
+    local rightSeat = (my + 1) % 3;
+    if (self.tileLeftText ~= nil) then
+        local v = self._seatLeft[leftSeat];
+        CS.NiuMa.LuaUGUI.SetText(self.tileLeftText.gameObject, (v ~= nil) and tostring(v) or "-");
+    end
+    if (self.tileRightText ~= nil) then
+        local v = self._seatLeft[rightSeat];
+        CS.NiuMa.LuaUGUI.SetText(self.tileRightText.gameObject, (v ~= nil) and tostring(v) or "-");
+    end
 end
 
 --- 生成一张小牌（复用牌面；没有模板就退化成文字）
@@ -165,33 +214,29 @@ local function pickNum(nums, seat)
     return nums[seat];
 end
 
-function M:SetSeatCounts(nums)
+function M:SetSeatCounts(nums, mySeat)
     if (nums == nil) then return; end
+    if (mySeat ~= nil) then self._mySeat = tonumber(mySeat); end
     self._seatLeft = {};
-    local parts = {};
     for i = 0, 2 do
-        local v = pickNum(nums, i);
-        self._seatLeft[i] = v;
-        table.insert(parts, tostring(v or "-"));
+        self._seatLeft[i] = pickNum(nums, i);
     end
-    CS.NiuMa.LuaUGUI.SetText(self.countsLabel, "剩余牌数  " .. table.concat(parts, " / "));
+    self:RefreshCountTiles();
 end
 
-function M:SetSeatCount(seat, leftNums)
+function M:SetSeatCount(seat, leftNums, mySeat)
     if (seat == nil or leftNums == nil) then return; end
+    if (mySeat ~= nil) then self._mySeat = tonumber(mySeat); end
     self._seatLeft = self._seatLeft or {};
     self._seatLeft[seat] = leftNums;
-    local parts = {};
-    for i = 0, 2 do
-        table.insert(parts, tostring(self._seatLeft[i] or "-"));
-    end
-    CS.NiuMa.LuaUGUI.SetText(self.countsLabel, "剩余牌数  " .. table.concat(parts, " / "));
+    self:RefreshCountTiles();
 end
 
 function M:Reset()
     self:ClearPlayed();
     self._seatLeft = nil;
-    CS.NiuMa.LuaUGUI.SetText(self.countsLabel, "");
+    if (self.tileLeftText ~= nil) then CS.NiuMa.LuaUGUI.SetText(self.tileLeftText.gameObject, ""); end
+    if (self.tileRightText ~= nil) then CS.NiuMa.LuaUGUI.SetText(self.tileRightText.gameObject, ""); end
 end
 
 return M;

@@ -43,6 +43,45 @@ local function FindPath(root, path)
     return cur;
 end
 
+--- 记牌器 15 格顺序（与 PSD 记牌器弹窗一致）
+local REC_ORDER = { "大王", "小王", "2", "A", "K", "Q", "J", "10", "9", "8", "7", "6", "5", "4", "3" };
+local REC_TOTAL = { 1, 1, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4 };
+local function cardPointSuit(card)
+    if (type(card) == "table") then
+        local p = tonumber(card.point); local s = tonumber(card.suit);
+        if (p ~= nil and s ~= nil) then return p, s; end
+        local id = tonumber(card.id);
+        if (id ~= nil) then return math.floor(id / 256) % 256, id % 256; end
+        return nil, nil;
+    end
+    local id = tonumber(card);
+    if (id == nil) then return nil, nil; end
+    return math.floor(id / 256) % 256, id % 256;
+end
+local function recIndex(card)
+    local p, s = cardPointSuit(card);
+    if (p == nil) then return nil; end
+    if (p == 14) then return (s == 6) and 1 or 2; end
+    if (p == 2) then return 3; end
+    if (p == 1) then return 4; end
+    if (p >= 3 and p <= 13) then return 18 - p; end
+    return nil;
+end
+local function NewNode(parent, name)
+    local go = CS.UnityEngine.GameObject(name, typeof(CS.UnityEngine.RectTransform));
+    if (parent ~= nil and parent.transform ~= nil) then parent = parent.transform; end
+    go.transform:SetParent(parent, false);
+    return go;
+end
+local function SetRect(go, x, y, w, h)
+    local rt = go:GetComponent(typeof(CS.UnityEngine.RectTransform));
+    rt.anchorMin = CS.UnityEngine.Vector2(0.5, 0.5);
+    rt.anchorMax = CS.UnityEngine.Vector2(0.5, 0.5);
+    rt.pivot = CS.UnityEngine.Vector2(0.5, 0.5);
+    rt.sizeDelta = CS.UnityEngine.Vector2(w, h);
+    rt.anchoredPosition = CS.UnityEngine.Vector2(x, y);
+end
+
 local function BindClick(go, cb)
     if (go == nil or cb == nil) then return; end
     -- 两条路都绑：Unity Button.onClick + 自算命中路由，带去抖
@@ -86,13 +125,32 @@ function _module:MoveCountdown(seat)
     if (s ~= nil and s ~= my) then
         if (s == (my + 1) % 3) then key = "right" else key = "left" end
     end
-    local avatar = FindPath(self.gameObject.transform, COUNTDOWN_AVATAR[key]);
-    if (avatar == nil) then return; end
     local rt = self._grpCountdown:GetComponent(typeof(CS.UnityEngine.RectTransform));
-    if (rt ~= nil) then
-        rt.position = avatar.position;
-        rt.localScale = CS.UnityEngine.Vector3(0.62, 0.62, 1);
+    if (rt == nil) then return; end
+    rt.localScale = CS.UnityEngine.Vector3(0.62, 0.62, 1);
+    if (key == "self") then
+        -- 自己：放在发牌（手牌）区域的上部，不压头像
+        local hand = self._handParent;
+        if (hand ~= nil) then
+            local k = hand.transform.lossyScale.x;
+            if (k == nil or k == 0) then k = self._roomScale or 1; end
+            local p = hand.transform.position;
+            rt.position = CS.UnityEngine.Vector3(p.x, p.y + (298 * 0.5 + 8 + 32) * k, p.z);
+            return;
+        end
+    else
+        -- 左/右玩家：放在头像旁边（左家在头像右侧，右家在头像左侧）
+        local avatar = FindPath(self.gameObject.transform, COUNTDOWN_AVATAR[key]);
+        if (avatar ~= nil) then
+            local k = avatar.lossyScale.x;
+            if (k == nil or k == 0) then k = self._roomScale or 1; end
+            local dx = (key == "left") and (50 + 10 + 31) or -(50 + 10 + 31);
+            rt.position = avatar.position + CS.UnityEngine.Vector3(dx * k, 0, 0);
+            return;
+        end
     end
+    local avatar = FindPath(self.gameObject.transform, COUNTDOWN_AVATAR[key]);
+    if (avatar ~= nil) then rt.position = avatar.position; end
 end
 
 --- 房间自适应：新 PSD 设计 1920x1080（16:9）。根背景按 cover 铺满整屏；内容按 16:9 缩放居中，贴边元素改锚点贴边。
@@ -127,6 +185,7 @@ function _module:ApplyResponsive(obj, root)
     roomRt.sizeDelta = CS.UnityEngine.Vector2(pw / s, designH);
     roomRt.anchoredPosition = CS.UnityEngine.Vector2(0, 0);
     roomRt.localScale = CS.UnityEngine.Vector3(s, s, 1);
+    self._roomScale = s;
 
     -- 根背景：等比 cover 铺满整屏（不拉伸变形、不上下留空）
     local bgTf = root:Find("背景");
@@ -290,13 +349,12 @@ function _module:Awake()
     self._btnContinueText = FindPath(root, "房间/游戏结束弹窗/继续游戏");
     if (self._grpOver ~= nil) then self._grpOver.gameObject:SetActive(false); end
 
-    -- 顶部按钮（新导出拆成独立节点）/ 记牌器整组（功能未做，先隐藏）
+    -- 顶部按钮（新导出拆成独立节点）；记牌器由 InitRecorder 统一管理
     self._btnBackBg = FindPath(root, "房间/返回按钮/返回底框按钮");
     self._btnBackIcon = FindPath(root, "房间/返回按钮/返回图标");
     self._btnSettingBg = FindPath(root, "房间/设置按钮/设置底框按钮");
     self._btnSettingIcon = FindPath(root, "房间/设置按钮/设置图标");
     self._grpCardRecorder = FindPath(root, "房间/记牌器");
-    if (self._grpCardRecorder ~= nil) then self._grpCardRecorder.gameObject:SetActive(false); end
 
     -- 初始状态：隐藏倒计时、地主标识
     if (self._grpCountdown ~= nil) then self._grpCountdown.gameObject:SetActive(false); end
@@ -311,8 +369,8 @@ function _module:Awake()
         return function() _module:SetInfo(msg); end
     end
 
-    pc(self._btnReadyBg, self.OnReadyClick);
-    pc(self._btnReadyText, self.OnReadyClick);
+    pc(self._btnReadyBg, function() self:OnReadyClick() end);
+    pc(self._btnReadyText, function() self:OnReadyClick() end);
 
     pc(self._btnPlayBg, self.OnPlayClick);
     pc(self._btnPlayText, self.OnPlayClick);
@@ -332,9 +390,9 @@ function _module:Awake()
     pc(FindPath(root, "房间/换桌器/换桌"), unavailable("换桌未开放"));
     pc(FindPath(root, "房间/托管器/托管图标"), unavailable("托管未开放"));
     pc(FindPath(root, "房间/托管器/文字_托管"), unavailable("托管未开放"));
-    pc(FindPath(root, "房间/聊天弹窗/聊天按钮/按钮"), self.ToggleChat);
-    pc(FindPath(root, "房间/聊天弹窗/聊天按钮/文字_聊天"), self.ToggleChat);
-    pc(FindPath(root, "房间/聊天弹窗/聊天按钮/图标"), self.ToggleChat);
+    pc(FindPath(root, "房间/聊天弹窗/聊天按钮/按钮"), function() self:ToggleChat() end);
+    pc(FindPath(root, "房间/聊天弹窗/聊天按钮/文字_聊天"), function() self:ToggleChat() end);
+    pc(FindPath(root, "房间/聊天弹窗/聊天按钮/图标"), function() self:ToggleChat() end);
 
     -- 牌桌显示层：底牌 / 出牌区 / 剩余牌数（PSD 里没有这几样动态内容）
     if (self._font ~= nil) then
@@ -357,6 +415,9 @@ function _module:Awake()
     pc(self._chatTabEmoji, self.SelectChatEmoji);
     pc(self._chatTabEmojiOff, self.SelectChatEmoji);
     self:SelectChatContent();
+
+    -- 记牌器：开局前可购买；开局后点击弹出剩余牌
+    self:InitRecorder(root);
 
     self:EnableButtons(false);
     self:ShowReady(true);
@@ -411,6 +472,7 @@ function _module:OnContinueClick()
     local self = _module;
     if (self._grpOver ~= nil) then self._grpOver.gameObject:SetActive(false); end
     self:ShowReady(true);
+    self:SetRecorderPhase(false);
     print("[LL] 继续游戏");
 end
 
@@ -558,6 +620,7 @@ function _module:RenderHand(cards)
         end);
     end
     self:SetInfo("手牌 " .. tostring(#self._hand) .. " 张");
+    self:UpdateRecorder();
 end
 
 function _module:ToggleSelect(index, go)
@@ -616,6 +679,201 @@ function _module:OnPassClick()
     print("[Landlord] 不出");
 end
 
+--- ======================= 记牌器 =======================
+function _module:AddPlayedCards(cards)
+    if (cards == nil) then return; end
+    for _, c in ipairs(cards) do
+        local idx = recIndex(c);
+        if (idx ~= nil) then
+            self._recPlayed[idx] = (self._recPlayed[idx] or 0) + 1;
+        end
+    end
+end
+
+function _module:InitRecorder(root)
+    self._recOwned = false;
+    self._recCount = 0;
+    self._recPlayed = {};
+    self._recBottom = {};
+    self._recInGame = false;
+    self._recBarOpen = false;
+    self._recTexts = nil;
+    self._recBottomImgs = nil;
+    if (self._grpCardRecorder == nil) then return; end
+    self._recBuyBtn = FindPath(root, "房间/记牌器/购买记牌器按钮");
+    self._recBuyIcon = FindPath(root, "房间/记牌器/购买记牌器按钮/购买记牌器图标");
+    self._recBadge = FindPath(root, "房间/记牌器/购买记牌器按钮/记牌器数量徽章");
+    self._recBadgeText = FindPath(root, "房间/记牌器/购买记牌器按钮/99+个");
+    self._recShowBtn = FindPath(root, "房间/记牌器/显示记牌器按钮");
+    self._recBar = FindPath(root, "房间/记牌器/显示记牌器按钮/记牌器弹窗");
+    self._recArrow = FindPath(root, "房间/记牌器/显示记牌器按钮/记牌器_弹窗按钮");
+    self._recPopup = FindPath(root, "房间/记牌器/购买记牌器弹窗");
+    self._recPopupMask = FindPath(root, "房间/记牌器/购买记牌器弹窗/购买记牌器弹窗_遮罩层");
+    self._recPopupClose = FindPath(root, "房间/记牌器/购买记牌器弹窗/关闭按钮");
+    self:BuildRecorderBar();
+    -- 初始：隐藏价格弹窗 / 运行按钮 / 数量徽章
+    if (self._recPopup ~= nil) then self._recPopup.gameObject:SetActive(false); end
+    if (self._recBadge ~= nil) then self._recBadge.gameObject:SetActive(false); end
+    if (self._recBadgeText ~= nil) then self._recBadgeText.gameObject:SetActive(false); end
+    if (self._recArrow ~= nil) then self._recArrow.gameObject:SetActive(false); end
+    if (self._recBar ~= nil) then self._recBar.gameObject:SetActive(false); end
+    if (self._recShowBtn ~= nil) then self._recShowBtn.gameObject:SetActive(false); end
+    local function pc(n, cb)
+        if (n ~= nil) then BindClick(n.gameObject, cb); end
+    end
+    pc(self._recBuyBtn, function() self:OnRecorderIconClick() end);
+    pc(self._recBuyIcon, function() self:OnRecorderIconClick() end);
+    pc(self._recBadge, function() self:OnRecorderIconClick() end);
+    pc(self._recBadgeText, function() self:OnRecorderIconClick() end);
+    pc(self._recArrow, function() self:ToggleRecorderBar() end);
+    pc(self._recPopupClose, function() self:CloseRecorderPopup() end);
+    pc(self._recPopupMask, function() self:CloseRecorderPopup() end);
+    for i = 1, 3 do
+        local btn = FindPath(root, "房间/记牌器/购买记牌器弹窗/购买按钮 " .. i);
+        pc(btn, function() self:OnRecorderBuy(i) end);
+    end
+    local buyTexts = { ["购买按钮文本 500"] = 1, ["购买按钮文本 50"] = 2, ["购买按钮文本 300"] = 3 };
+    for nm, idx in pairs(buyTexts) do
+        local tx = FindPath(root, "房间/记牌器/购买记牌器弹窗/" .. nm);
+        pc(tx, function() self:OnRecorderBuy(idx) end);
+    end
+    self:SetRecorderPhase(false);
+end
+
+--- 运行时生成记牌器面板：盖掉 PSD 里的示例数字/示例底牌，再写动态数字 + 底牌小图
+function _module:BuildRecorderBar()
+    if (self._recBar == nil or self._font == nil) then return; end
+    local bar = self._recBar;
+    -- PSD 面板 598x75 映射到节点 601x75
+    local KX = 601 / 598;
+    local BG = CS.UnityEngine.Color(247 / 255, 248 / 255, 243 / 255, 1);
+    local CELLS = { 23.5, 68.0, 105.0, 136.0, 166.5, 197.0, 227.5, 258.0, 289.0, 319.0, 350.0, 380.5, 411.0, 441.5, 472.5 };
+    local WIDTHS = { 40, 34, 28, 28, 28, 28, 28, 30, 28, 28, 28, 28, 28, 28, 28 };
+    local function AddCover(x, y, w, h)
+        local go = NewNode(bar, "Cover");
+        SetRect(go, x, y, w, h);
+        local img = go:AddComponent(typeof(CS.UnityEngine.UI.Image));
+        img.color = BG;
+        img.raycastTarget = false;
+        return go;
+    end
+    self._recTexts = {};
+    for i, cx in ipairs(CELLS) do
+        local lx = (cx - 299) * KX;
+        AddCover(lx, -17.5, WIDTHS[i], 30);
+    end
+    for i, cx in ipairs(CELLS) do
+        local lx = (cx - 299) * KX;
+        local go = NewNode(bar, "RecNum" .. i);
+        SetRect(go, lx, -17.5, WIDTHS[i], 30);
+        local tx = go:AddComponent(typeof(CS.UnityEngine.UI.Text));
+        tx.font = self._font;
+        tx.fontSize = 22;
+        tx.fontStyle = CS.UnityEngine.FontStyle.Bold;
+        tx.color = CS.UnityEngine.Color(232 / 255, 140 / 255, 44 / 255, 1);
+        tx.alignment = CS.UnityEngine.TextAnchor.MiddleCenter;
+        tx.raycastTarget = false;
+        tx.text = "";
+        self._recTexts[i] = tx;
+    end
+    -- 右侧 3 张底牌区域：盖掉示例牌，底牌用 TableUi 的牌模板动态生成
+    AddCover((543 - 299) * KX, -0.5, 100, 68);
+    self._recBottomObjs = {};
+end
+
+function _module:UpdateRecorder()
+    if (self._recTexts == nil) then return; end
+    local remain = {};
+    for i = 1, 15 do remain[i] = REC_TOTAL[i]; end
+    local function dec(card)
+        local idx = recIndex(card);
+        if (idx ~= nil and remain[idx] ~= nil) then remain[idx] = remain[idx] - 1; end
+    end
+    for _, c in ipairs(self._hand or {}) do dec(c); end
+    for i, n in pairs(self._recPlayed or {}) do
+        if (remain[i] ~= nil) then remain[i] = remain[i] - (tonumber(n) or 0); end
+    end
+    for i = 1, 15 do
+        local v = remain[i];
+        if (v == nil) then v = 0; end
+        if (v < 0) then v = 0; end
+        if (self._recTexts[i] ~= nil) then
+            CS.NiuMa.LuaUGUI.SetText(self._recTexts[i].gameObject, tostring(v));
+        end
+    end
+    -- 底牌小图：用牌模板生成 3 张
+    if (self._recBottomObjs ~= nil) then
+        for _, o in ipairs(self._recBottomObjs) do
+            if (o ~= nil) then CS.UnityEngine.Object.Destroy(o); end
+        end
+    end
+    self._recBottomObjs = {};
+    if (self._tableUi ~= nil and self._recBar ~= nil) then
+        local slots = { 214, 240, 266 };
+        for i = 1, 3 do
+            local c = self._recBottom and self._recBottom[i];
+            if (c ~= nil) then
+                local ok, go = pcall(function() return self._tableUi:MakeCard(self._recBar, c, 30, 42) end);
+                if (ok and go ~= nil) then
+                    local rt = go:GetComponent(typeof(CS.UnityEngine.RectTransform));
+                    if (rt ~= nil) then
+                        rt.anchorMin = CS.UnityEngine.Vector2(0.5, 0.5);
+                        rt.anchorMax = CS.UnityEngine.Vector2(0.5, 0.5);
+                        rt.anchoredPosition = CS.UnityEngine.Vector2(slots[i], 0.5);
+                    end
+                    self._recBottomObjs[i] = go;
+                end
+            end
+        end
+    end
+end
+
+--- 记牌器阶段：inGame=false 显示购买按钮；inGame=true 且已购买显示运行按钮
+function _module:SetRecorderPhase(inGame)
+    self._recInGame = (inGame == true);
+    self._recBarOpen = false;
+    if (self._recPopup ~= nil) then self._recPopup.gameObject:SetActive(false); end
+    if (self._recBuyBtn ~= nil) then self._recBuyBtn.gameObject:SetActive(not self._recInGame); end
+    local available = (self._recInGame and self._recOwned == true);
+    if (self._recShowBtn ~= nil) then self._recShowBtn.gameObject:SetActive(available); end
+    if (self._recArrow ~= nil) then self._recArrow.gameObject:SetActive(available); end
+    if (self._recBar ~= nil) then self._recBar.gameObject:SetActive(available and self._recBarOpen == true); end
+    if (self._recInGame) then self:UpdateRecorder(); end
+end
+
+function _module:OnRecorderIconClick()
+    if (self._recOwned == true) then
+        self:SetInfo("已拥有记牌器，开局后点击使用");
+        return;
+    end
+    if (self._recPopup ~= nil) then self._recPopup.gameObject:SetActive(true); end
+end
+
+function _module:CloseRecorderPopup()
+    if (self._recPopup ~= nil) then self._recPopup.gameObject:SetActive(false); end
+end
+
+function _module:OnRecorderBuy(idx)
+    -- 服务端暂无记牌器购买接口：先本地购买（不扣钻/金币），拥有后开局可用
+    self._recOwned = true;
+    self._recCount = 99;
+    if (self._recBadge ~= nil) then self._recBadge.gameObject:SetActive(true); end
+    if (self._recBadgeText ~= nil) then
+        self._recBadgeText.gameObject:SetActive(true);
+        CS.NiuMa.LuaUGUI.SetText(self._recBadgeText.gameObject, "99+个");
+    end
+    self:CloseRecorderPopup();
+    self:SetInfo("购买记牌器成功");
+    print("[LL] 记牌器购买(本地) 档位=" .. tostring(idx));
+end
+
+function _module:ToggleRecorderBar()
+    if (not self._recInGame or not self._recOwned) then return; end
+    self._recBarOpen = not self._recBarOpen;
+    if (self._recBar ~= nil) then self._recBar.gameObject:SetActive(self._recBarOpen); end
+    if (self._recBarOpen) then self:UpdateRecorder(); end
+end
+
 function _module:OnMessage(msgType, json)
     local msg = rapidjson.decode(json or "{}");
     if (msgType == "MsgLandlordSyncResp") then
@@ -624,6 +882,8 @@ function _module:OnMessage(msgType, json)
         self._diZhu = msg.diZhu or self._diZhu;
         -- 只有牌局真正开始（Playing=2）才显示手牌；Waiting 时不能露牌
         local st = tonumber(msg.gameState) or 0;
+        self._recPlayed = {};
+        if (st == 2 and msg.playedCards ~= nil) then self:AddPlayedCards(msg.playedCards); end
         if (st == 2 and msg.handCards ~= nil and #msg.handCards > 0) then
             self:RenderHand(msg.handCards);
             self:ShowReady(false);
@@ -636,12 +896,13 @@ function _module:OnMessage(msgType, json)
             if (self._badgeSelf ~= nil) then self._badgeSelf.gameObject:SetActive(false); end
             if (self._badgeOther ~= nil) then self._badgeOther.gameObject:SetActive(false); end
         end
+        self:SetRecorderPhase(st == 2);
         if (st == 2) then self:EnableButtons(self._myTurn); end
         self:SetModeText(msg.diZhu);
         self:SetInfo("房间 " .. tostring(msg.number) .. " 底注 " .. tostring(msg.diZhu));
         if (msg.landlord ~= nil and tonumber(msg.landlord) >= 0) then self:SetLandlord(msg.landlord); end
         if (self._tableUi ~= nil) then
-            if (msg.handCardNums ~= nil) then self._tableUi:SetSeatCounts(msg.handCardNums); end
+            if (msg.handCardNums ~= nil) then self._tableUi:SetSeatCounts(msg.handCardNums, self._mySeat); end
             if (msg.playedCards ~= nil and #msg.playedCards > 0) then
                 self._tableUi:ShowPlayed(msg.playedSeat, msg.playedCards, false);
             else
@@ -654,13 +915,16 @@ function _module:OnMessage(msgType, json)
         self:SetLandlord(msg.landlord);
         self:SetCountdown(0);
         self:SetInfo("发牌中，地主座位 " .. tostring(msg.landlord));
+        self._recPlayed = {};
+        self._recBottom = msg.bottomCards or {};
+        self:SetRecorderPhase(true);
         if (self._tableUi ~= nil) then
             self._tableUi:Reset();
             self._tableUi:ShowBottom(msg.bottomCards);
             -- 三家手牌 17 张，地主 +3 底牌
-            self._tableUi:SetSeatCounts({ 17, 17, 17 });
+            self._tableUi:SetSeatCounts({ 17, 17, 17 }, self._mySeat);
             local ls = tonumber(msg.landlord);
-            if (ls ~= nil and ls >= 0) then self._tableUi:SetSeatCount(ls, 20); end
+            if (ls ~= nil and ls >= 0) then self._tableUi:SetSeatCount(ls, 20, self._mySeat); end
         end
     elseif (msgType == "MsgLandlordHandCard") then
         self:RenderHand(msg.cards);
@@ -708,11 +972,14 @@ function _module:OnMessage(msgType, json)
             end
         else
             self:SetInfo((msg.passed and "不出" or "出牌") .. "，剩余 " .. tostring(msg.leftNums));
+            if (not msg.passed and msg.cards ~= nil) then
+                self:AddPlayedCards(msg.cards);
+            end
             if (self._tableUi ~= nil) then
                 self._tableUi:ShowPlayed(msg.seat, msg.cards, msg.passed);
                 -- 不出时服务端 leftNums 为 0，不能覆盖剩余牌数
                 if (not msg.passed and msg.leftNums ~= nil) then
-                    self._tableUi:SetSeatCount(msg.seat, msg.leftNums);
+                    self._tableUi:SetSeatCount(msg.seat, msg.leftNums, self._mySeat);
                 end
             end
             if (not msg.passed and msg.cards ~= nil and self._hand ~= nil) then
@@ -734,6 +1001,7 @@ function _module:OnMessage(msgType, json)
                 end
                 self:RenderHand(rest);
             end
+            self:UpdateRecorder();
         end
     elseif (msgType == "MsgLandlordGameOver") then
         self:EnableButtons(false);
